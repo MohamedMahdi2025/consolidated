@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DipIFRS Consolidation — 30-Question Exam Bank with Ideal Solutions</title>
+<style>
+:root{
+  --paper:#F7F5EF; --card:#FFFFFF; --ink:#21272E; --oxford:#23415E; --oxford-d:#182E44;
+  --red:#A63D2F; --red-bg:#FBF0ED; --green:#2F6B4E; --green-bg:#EFF5F1;
+  --rule:#D8D2C4; --soft:#6B7280; --gold:#8F6B24;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 "Iowan Old Style",Charter,Georgia,"Times New Roman",serif;padding-bottom:80px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.eyebrow{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600}
+header.hero{background:var(--oxford-d);color:#EDE9DF;padding:56px 0 44px;border-bottom:6px double var(--gold)}
+header.hero .eyebrow{color:#A98A47}
+header.hero h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;font-weight:700;margin:14px 0 10px;letter-spacing:-.01em}
+header.hero p.sub{color:#B9C4D2;max-width:640px;font-size:17px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;font-family:"Segoe UI",system-ui,sans-serif;font-size:12.5px}
+.badges span{border:1px solid #3A5578;padding:5px 12px;border-radius:3px;color:#D6DEE9}
+h2.sec{font-size:26px;color:var(--oxford);margin:56px 0 6px;padding-top:10px}
+h2.sec + p.lede{color:var(--soft);margin-bottom:24px;max-width:700px}
+.q{background:var(--card);border:1px solid var(--rule);border-top:4px solid var(--oxford);margin:34px 0;box-shadow:0 1px 3px rgba(33,39,46,.06)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--oxford);color:#fff;padding:12px 22px;flex-wrap:wrap}
+.qhead h3{font-size:18px;font-weight:700}
+.qhead .marks{font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#C9D5E4;white-space:nowrap}
+.qbody{padding:22px 26px 26px}
+.tag{display:inline-block;font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:#EEF2F7;color:var(--oxford);padding:3px 9px;border-radius:2px;margin:0 6px 14px 0;border:1px solid #D5DEE9}
+.req{border:1px solid var(--oxford);background:#F4F7FA;padding:14px 18px;margin:18px 0;font-size:15.5px}
+.req b{color:var(--oxford)}
+.sol-label{font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:700;border-bottom:2px solid var(--green);display:inline-block;margin:26px 0 12px;padding-bottom:3px}
+table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:14.5px;background:#fff}
+table caption{text-align:left;font-family:"Segoe UI",system-ui,sans-serif;font-size:12.5px;font-weight:600;color:var(--oxford);letter-spacing:.06em;text-transform:uppercase;padding:0 0 6px}
+th,td{border:1px solid var(--rule);padding:6px 10px;text-align:left;vertical-align:top}
+th{background:#F1EEE5;font-family:"Segoe UI",system-ui,sans-serif;font-size:12.5px;letter-spacing:.04em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;font-family:"Segoe UI",system-ui,sans-serif;font-size:14px;white-space:nowrap}
+tr.tot td{border-top:2px solid var(--ink);font-weight:700;background:#FBFAF5}
+tr.sub td{font-weight:600;background:#F8F7F2}
+.wk h4{font-family:"Segoe UI",system-ui,sans-serif;font-size:13.5px;color:var(--oxford);letter-spacing:.05em;text-transform:uppercase;margin:20px 0 4px}
+.trap{border-left:4px solid var(--red);background:var(--red-bg);padding:12px 16px;margin:16px 0;font-size:15px}
+.trap b:first-child{font-family:"Segoe UI",system-ui,sans-serif;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:4px}
+.ms{border:1px solid var(--green);margin:18px 0 4px}
+.ms .ms-h{background:var(--green);color:#fff;font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;font-weight:700}
+.ms table{margin:0;border:none}
+.ms td,.ms th{border-color:#CBDCD2}
+.ms tr.tot td{border-top:2px solid var(--green)}
+.ms td.n{color:var(--green);font-weight:600}
+.note{background:#FBF8EF;border:1px solid #E3D9BE;padding:12px 16px;margin:14px 0;font-size:14.5px}
+.note b{color:var(--gold)}
+.jrn{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:13.5px;background:#F4F3EE;border:1px solid var(--rule);padding:12px 16px;margin:10px 0 18px;white-space:pre;overflow-x:auto;line-height:1.7}
+.toc{background:var(--card);border:1px solid var(--rule);padding:24px 28px;margin:28px 0}
+.toc h3{color:var(--oxford);margin-bottom:12px;font-size:18px}
+.toc ol{margin-left:22px;columns:2;column-gap:40px;font-size:14.5px}
+.toc li{margin:4px 0;break-inside:avoid}
+.toc a{color:var(--oxford);text-decoration:none;border-bottom:1px dotted var(--rule)}
+.toc a:hover{color:var(--red)}
+.method{background:var(--card);border:1px solid var(--rule);padding:24px 28px;margin:24px 0}
+.method h3{color:var(--oxford);font-size:19px;margin-bottom:10px}
+.method ol{margin:10px 0 10px 24px}
+.method li{margin:8px 0}
+p{margin:8px 0}
+ul.plain{margin:8px 0 8px 24px}
+ul.plain li{margin:5px 0}
+.kicker{font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;color:var(--soft);margin-top:4px}
+@media print{
+  body{background:#fff;font-size:12.5px}
+  .q{break-inside:avoid-page;box-shadow:none}
+  header.hero{background:#fff;color:var(--ink);border-bottom:3px double var(--ink)}
+  header.hero p.sub,.badges span{color:var(--ink)}
+  .qhead{background:#fff;color:var(--oxford);border-bottom:2px solid var(--oxford)}
+}
+@media(max-width:640px){.toc ol{columns:1}.qbody{padding:16px 14px}}
+
+/* ============ MOTION LAYER ============ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes trackIn{from{opacity:0;letter-spacing:.6em;transform:translateY(-6px)}to{opacity:1;letter-spacing:.22em;transform:none}}
+@keyframes ruleDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes stampIn{0%{opacity:0;transform:scale(1.8) rotate(-7deg)}60%{opacity:1;transform:scale(.94) rotate(1.5deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes sheen{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes floatPulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+
+/* Hero — orchestrated 7.2s opening sequence */
+header.hero{position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(201,165,92,.04) 48%,rgba(201,165,92,.07) 50%,rgba(201,165,92,.04) 52%,transparent 70%);
+  background-size:220% 100%;animation:sheen 16s linear 3s infinite}
+header.hero .eyebrow{opacity:0;animation:trackIn 1.4s cubic-bezier(.22,1,.36,1) .25s forwards}
+header.hero h1{opacity:0;animation:fadeUp 1.3s cubic-bezier(.22,1,.36,1) 1.1s forwards}
+header.hero p.sub{opacity:0;animation:fadeUp 1.2s cubic-bezier(.22,1,.36,1) 2.5s forwards}
+header.hero .rule-anim{height:3px;background:var(--gold);margin:18px 0 0;transform:scaleX(0);transform-origin:left;
+  animation:ruleDraw 1.6s cubic-bezier(.65,0,.35,1) 2s forwards;max-width:420px}
+header.hero .badges span{opacity:0;animation:stampIn .8s cubic-bezier(.34,1.56,.64,1) forwards}
+header.hero .badges span:nth-child(1){animation-delay:4.0s}
+header.hero .badges span:nth-child(2){animation-delay:4.8s}
+header.hero .badges span:nth-child(3){animation-delay:5.6s}
+header.hero .badges span:nth-child(4){animation-delay:6.4s}
+header.hero .badges span:hover{border-color:#A98A47;color:#E8DCC2;transition:border-color .3s,color .3s}
+
+/* Reading progress */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:99;transition:width .12s linear;box-shadow:none}
+
+/* Scroll reveals */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+h2.sec.rv{transform:translateX(-26px)}
+h2.sec.rv.in{transform:none}
+h2.sec{position:relative;padding-bottom:8px}
+h2.sec::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:64px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.65,0,.35,1) .35s}
+h2.sec.in::after{transform:scaleX(1)}
+
+/* Question cards — lift & sweep */
+.q{transition:box-shadow .45s,transform .45s,border-color .45s}
+.q:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(24,46,68,.12);border-top-color:var(--gold)}
+.qhead{position:relative;overflow:hidden}
+.qhead::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.65,0,.35,1)}
+.q:hover .qhead::after{transform:scaleX(1)}
+.qhead .marks{transition:color .4s}
+.q:hover .qhead .marks{color:#D6C089}
+.tag{transition:background .35s,color .35s,transform .35s}
+.tag:hover{background:var(--oxford);color:#fff;transform:translateY(-2px)}
+.trap,.ms,.note,.jrn{transition:box-shadow .4s}
+.trap:hover{box-shadow:0 4px 16px rgba(166,61,47,.14)}
+
+/* Collapsible ideal solutions */
+.solbtn{display:flex;align-items:center;gap:10px;width:100%;margin:26px 0 0;padding:13px 18px;cursor:pointer;
+  border:1px solid var(--green);background:var(--green-bg);color:var(--green);
+  font-family:"Segoe UI",system-ui,sans-serif;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;
+  transition:background .4s,color .4s,letter-spacing .4s}
+.solbtn:hover{background:var(--green);color:#fff;letter-spacing:.26em}
+.solbtn .chev{display:inline-block;transition:transform .5s cubic-bezier(.22,1,.36,1);font-size:14px}
+.solbtn[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.solpanel{overflow:hidden}
+.solpanel>.solinner{overflow:hidden}
+.solpanel .sol-label{display:none}
+.solpanel.open .solinner{animation:fadeIn .9s ease .15s both}
+
+/* Back to top */
+#totop{position:fixed;right:22px;bottom:24px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);
+  background:var(--oxford-d);color:#D6C089;font-size:19px;cursor:pointer;z-index:98;
+  opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .5s,transform .5s,background .3s;
+  }
+#totop.show{opacity:1;pointer-events:auto;transform:none}
+#totop:hover{background:var(--oxford)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  header.hero .eyebrow,header.hero h1,header.hero p.sub,header.hero .badges span{opacity:1}
+  .rv{opacity:1;transform:none}
+}
+@media print{
+  #progress,#totop,.solbtn{display:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  .solpanel{max-height:none!important;opacity:1!important}
+  .solpanel .sol-label{display:inline-block!important}
+  header.hero .eyebrow,header.hero h1,header.hero p.sub,header.hero .badges span{opacity:1!important;animation:none!important}
+}
+
+/* ============ APP SHELL & VIEW TRANSITIONS ============ */
+#appnav{position:sticky;top:0;z-index:97;background:var(--oxford-d);border-bottom:2px solid var(--gold);box-shadow:0 4px 18px rgba(24,46,68,.3)}
+#appnav .navrow{max-width:920px;margin:0 auto;padding:0 20px;display:flex;align-items:center;position:relative;flex-wrap:wrap}
+.tabbtn{position:relative;overflow:hidden;background:none;border:none;color:#9FB0C4;font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:15px 15px;cursor:pointer;transition:color .35s}
+.tabbtn:hover{color:#F3E9D4}
+.tabbtn.active{color:#F3E9D4}
+#tabind{position:absolute;bottom:0;left:0;height:3px;width:0;background:var(--gold);transition:left .55s cubic-bezier(.65,0,.35,1),width .55s cubic-bezier(.65,0,.35,1)}
+#qbar{background:var(--oxford);border-bottom:1px solid #3A5578}
+#qbar .qrow{max-width:920px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:12px}
+.navbtn{position:relative;overflow:hidden;width:36px;height:36px;flex:none;border-radius:50%;border:1px solid #4A6788;background:transparent;color:#D6DEE9;font-size:17px;line-height:1;cursor:pointer;transition:background .35s,border-color .35s,transform .25s}
+.navbtn:hover{background:var(--gold);border-color:var(--gold);color:#F5EFE0;transform:scale(1.1)}
+#qpos{font-family:"Segoe UI",system-ui,sans-serif;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#C9D5E4;white-space:nowrap}
+#pills{display:flex;gap:6px;overflow-x:auto;padding:3px 2px;flex:1;scrollbar-width:thin;scrollbar-color:#4A6788 transparent}
+.pill{position:relative;overflow:hidden;min-width:34px;height:29px;flex:none;border:1px solid #3A5578;background:transparent;color:#B9C8D9;font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:border-color .3s,color .3s,background .3s,transform .3s}
+.pill.drill{border-style:dashed}
+.pill:hover{border-color:var(--gold);color:#F3E9D4;transform:translateY(-2px)}
+.pill.active{background:var(--gold);border-color:var(--gold);color:#F5EFE0;transform:scale(1.12)}
+body.inview header.hero{max-height:0;padding-top:0;padding-bottom:0;opacity:0;border-bottom-width:0}
+header.hero{transition:max-height .8s cubic-bezier(.65,0,.35,1),padding .8s cubic-bezier(.65,0,.35,1),opacity .55s,border-bottom-width .8s;max-height:640px}
+
+#stage{perspective:1700px;position:relative}
+.view{display:none;transform-origin:50% 18%;will-change:transform,opacity,filter}
+.view.active{display:block}
+.veyebrow{font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin:30px 0 -18px}
+
+@keyframes vSlideOutL{to{opacity:0;transform:translateX(-90px)}}
+@keyframes vSlideInR{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+@keyframes vSlideOutR{to{opacity:0;transform:translateX(90px)}}
+@keyframes vSlideInL{from{opacity:0;transform:translateX(-90px)}to{opacity:1;transform:none}}
+@keyframes vZoomOut{to{opacity:0;transform:scale(.9)}}
+@keyframes vZoomIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:none}}
+@keyframes vFlipOut{to{opacity:0;transform:rotateY(-65deg) translateX(-60px)}}
+@keyframes vFlipIn{from{opacity:0;transform:rotateY(55deg) translateX(60px)}to{opacity:1;transform:none}}
+@keyframes vWipeOut{to{clip-path:inset(0 0 0 100%);opacity:.25}}
+@keyframes vWipeIn{from{clip-path:inset(0 100% 0 0);opacity:.35}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes vBlurOut{to{opacity:0;filter:blur(12px);transform:translateY(46px)}}
+@keyframes vBlurIn{from{opacity:0;filter:blur(12px);transform:translateY(-46px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes vTiltOut{to{opacity:0;transform:rotate(-2.6deg) translateY(70px) scale(.96)}}
+@keyframes vTiltIn{from{opacity:0;transform:rotate(2.6deg) translateY(-70px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes vDropOut{to{opacity:0;transform:translateY(120px) scale(.97)}}
+@keyframes vDropIn{from{opacity:0;transform:translateY(-140px)}60%{opacity:1;transform:translateY(12px)}100%{opacity:1;transform:none}}
+.v-out{animation-duration:.45s;animation-timing-function:cubic-bezier(.55,0,.85,.36);animation-fill-mode:forwards}
+.v-in{animation-duration:.75s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:both}
+.out-slideL{animation-name:vSlideOutL}.in-slideR{animation-name:vSlideInR}
+.out-slideR{animation-name:vSlideOutR}.in-slideL{animation-name:vSlideInL}
+.out-zoom{animation-name:vZoomOut}.in-zoom{animation-name:vZoomIn}
+.out-flip{animation-name:vFlipOut}.in-flip{animation-name:vFlipIn}
+.out-wipe{animation-name:vWipeOut}.in-wipe{animation-name:vWipeIn}
+.out-blur{animation-name:vBlurOut}.in-blur{animation-name:vBlurIn}
+.out-tilt{animation-name:vTiltOut}.in-tilt{animation-name:vTiltIn}
+.out-drop{animation-name:vDropOut}.in-drop{animation-name:vDropIn;animation-duration:.85s}
+
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+.solbtn .ripple{background:rgba(47,107,78,.35)}
+@keyframes rip{to{transform:scale(3.4);opacity:0}}
+
+@media print{
+  #appnav,#qbar{display:none!important}
+  .view{display:block!important;animation:none!important}
+  body.inview header.hero{max-height:none;opacity:1;padding:56px 0 44px}
+}
+@media(prefers-reduced-motion:reduce){.v-out,.v-in{animation-duration:.01ms!important}}
+@media(max-width:640px){.tabbtn{padding:12px 9px;font-size:11px}}
+
+/* ============ MOBILE LAYER ============ */
+body{overflow-x:hidden}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0 18px}
+.tscroll table{margin:0}
+@media(max-width:720px){
+  body{font-size:15px}
+  header.hero{padding:34px 0 28px}
+  header.hero p.sub{font-size:15px}
+  header.hero .rule-anim{margin-top:14px}
+  .badges{gap:7px;font-size:11px;margin-top:16px}
+  .badges span{padding:4px 9px}
+  #appnav .navrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 12px}
+  #appnav .navrow::-webkit-scrollbar{display:none}
+  .tabbtn{padding:13px 10px;font-size:10.5px;letter-spacing:.08em;white-space:nowrap}
+  #qbar .qrow{padding:8px 12px;gap:8px}
+  .navbtn{width:32px;height:32px;font-size:15px}
+  #qpos{display:none}
+  .qbody{padding:16px 12px}
+  .qhead{padding:10px 14px}
+  .qhead h3{font-size:15.5px}
+  .qhead .marks{font-size:10px;letter-spacing:.08em}
+  .veyebrow{font-size:10px;letter-spacing:.15em;margin:22px 0 -14px}
+  .method,.toc{padding:18px 14px}
+  h2.sec{font-size:21px;margin:38px 0 6px}
+  table{font-size:13px}
+  th,td{padding:5px 7px}
+  td.n,th.n{font-size:12.5px}
+  .jrn{font-size:11.5px;padding:10px 10px}
+  .trap,.req,.note{padding:10px 12px;font-size:14px}
+  .solbtn{padding:11px 12px;font-size:11px;letter-spacing:.12em}
+  #totop{width:40px;height:40px;right:14px;bottom:16px;font-size:16px}
+  .tag{font-size:10px;padding:3px 7px;margin:0 5px 10px 0}
+  .wrap{padding:0 14px}
+  @keyframes vSlideOutL{to{opacity:0;transform:translateX(-46px)}}
+  @keyframes vSlideInR{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+  @keyframes vSlideOutR{to{opacity:0;transform:translateX(46px)}}
+  @keyframes vSlideInL{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+}
+
+/* ============ SIDEBAR · QUESTION COLLAPSE · SCROLL REVEALS ============ */
+#sbtoggle{position:relative;overflow:hidden;width:40px;height:42px;margin-right:4px;flex:none;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:10px}
+#sbtoggle span{display:block;height:2px;background:#C9D5E4;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s}
+#sbtoggle:hover span{background:#fff}
+body.sbopen #sbtoggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+body.sbopen #sbtoggle span:nth-child(2){opacity:0}
+body.sbopen #sbtoggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#sidebar{position:fixed;top:0;left:0;bottom:0;width:320px;max-width:86vw;background:var(--oxford-d);z-index:120;transform:translateX(-103%);transition:transform .55s cubic-bezier(.22,1,.36,1);box-shadow:8px 0 30px rgba(15,26,40,.4);overflow-y:auto;padding-bottom:30px;scrollbar-width:thin;scrollbar-color:#33507A transparent}
+body.sbopen #sidebar{transform:none}
+#sbback{position:fixed;inset:0;background:rgba(16,26,40,.55);z-index:119;opacity:0;pointer-events:none;transition:opacity .5s}
+body.sbopen #sbback{opacity:1;pointer-events:auto}
+.sbhead{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 14px;color:#E8DCC2;font-family:"Segoe UI",system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:12px;font-weight:700;border-bottom:1px solid #2C4666}
+#sbclose{background:none;border:none;color:#9FB0C4;font-size:22px;cursor:pointer;transition:color .3s,transform .45s;line-height:1}
+#sbclose:hover{color:#fff;transform:rotate(90deg)}
+.sgroup{border-bottom:1px solid #223A57}
+.sgh{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;width:100%;padding:13px 18px;background:none;border:none;color:#D6DEE9;font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:background .3s;text-align:left}
+.sgh:hover{background:rgba(255,255,255,.05)}
+.sgh .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.lv1 .dot{background:#3E8A66}.lv2 .dot{background:#A98A47}.lv3 .dot{background:#B3543F}
+.sgh .cnt{margin-left:auto;font-size:10.5px;color:#8CA0B8;border:1px solid #33507A;padding:1px 7px;border-radius:10px}
+.sgh .gchev{font-size:11px;color:#8CA0B8;transition:transform .5s cubic-bezier(.22,1,.36,1)}
+.sgroup.gclosed .gchev{transform:rotate(-90deg)}
+.sgl{overflow:hidden}
+.sgli{overflow:hidden}
+.sitem{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;width:100%;padding:9px 18px 9px 22px;background:none;border:none;border-left:3px solid transparent;color:#B9C8D9;font-family:"Iowan Old Style",Charter,Georgia,serif;font-size:13.5px;text-align:left;cursor:pointer;transition:background .3s,color .3s,border-color .3s,padding-left .3s}
+.sitem:hover{background:rgba(255,255,255,.06);color:#fff;padding-left:27px}
+.sitem.active{border-left-color:#A98A47;color:#F0E7D2;background:rgba(143,107,36,.18)}
+.sitem .sq{flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:1px solid #33507A;font-family:"Segoe UI",system-ui,sans-serif;font-size:11px;font-weight:700}
+.lv1 .sitem .sq{border-color:#3E8A66}.lv2 .sitem .sq{border-color:#A98A47}.lv3 .sitem .sq{border-color:#B3543F}
+.sitem.sroot{padding:13px 18px;font-family:"Segoe UI",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:11px;font-weight:700;color:#C9D5E4;border-bottom:1px solid #223A57}
+@keyframes sbItem{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+
+.qhead{cursor:pointer;user-select:none}
+.qchev{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid #4A6788;border-radius:50%;font-size:12px;color:#D6DEE9;transition:transform .5s cubic-bezier(.22,1,.36,1),background .3s,border-color .3s,color .3s}
+.qhead:hover .qchev,.qhead:active .qchev{background:var(--gold);border-color:var(--gold);color:#F5EFE0}
+.qhead h3{flex:1 1 auto;min-width:0}
+.qhead.closed .qchev{transform:rotate(-90deg)}
+.qwrap{overflow:hidden}
+.qinner{overflow:hidden}
+
+.srv{opacity:0;transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.srv-up{transform:translateY(58px)}
+.srv-left{transform:translateX(-66px)}
+.srv-right{transform:translateX(66px)}
+.srv-zoom{transform:scale(.88)}
+.srv.in{opacity:1;transform:none}
+@keyframes cascIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.casc{animation:cascIn .6s cubic-bezier(.22,1,.36,1) both}
+
+@media print{
+  #sidebar,#sbback,#sbtoggle{display:none!important}
+  .qwrap{max-height:none!important;opacity:1!important}
+  .srv{opacity:1!important;transform:none!important}
+  .qhead .qchev{display:none}
+}
+@media(prefers-reduced-motion:reduce){.srv{opacity:1;transform:none}.casc{animation:none}}
+
+/* mobile: title + chevron on row 1, marks on row 2; sound button */
+@media(max-width:720px){
+  .qchev{width:34px;height:34px;font-size:13px}
+  .qhead h3{flex:1 1 calc(100% - 50px)}
+  .qhead .marks{order:4;width:100%;letter-spacing:.06em}
+}
+.sndbtn{font-size:15px;line-height:1}
+.sndbtn.off{opacity:.4}
+
+#vchip{margin-left:auto;align-self:center;font-family:"Segoe UI",system-ui,sans-serif;font-size:10px;letter-spacing:.14em;color:#8CA0B8;border:1px solid #33507A;padding:2px 8px;border-radius:10px;flex:none}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,22px);background:var(--oxford-d);color:#E8DCC2;border:1px solid var(--gold);padding:9px 18px;font-family:"Segoe UI",system-ui,sans-serif;font-size:12px;letter-spacing:.08em;z-index:130;opacity:0;transition:opacity .6s,transform .6s;pointer-events:none;border-radius:3px;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ============ DESKTOP DOCKED SIDEBAR (rail · hover · pin) ============ */
+.sbtools{display:flex;gap:6px;align-items:center}
+#sbpinbtn,#sbarrow{display:none;background:none;border:1px solid #33507A;color:#9FB0C4;width:26px;height:26px;border-radius:4px;cursor:pointer;font-size:12px;line-height:1;align-items:center;justify-content:center;transition:color .3s,border-color .3s,background .3s,transform .45s cubic-bezier(.22,1,.36,1)}
+#sbpinbtn:hover,#sbarrow:hover{color:#fff;border-color:#A98A47}
+body.sbpin #sbpinbtn{background:var(--gold);border-color:var(--gold);color:#F5EFE0;transform:rotate(45deg)}
+body.sbhover #sbarrow,body.sbpin #sbarrow{transform:rotate(180deg)}
+.sitem .st,.sgh .lbl,.sgh .cnt,.sgh .gchev,.sbhead .ttl{transition:opacity .35s}
+
+@media(min-width:1025px){
+  #sbtoggle,#sbback,#sbclose{display:none!important}
+  #sbpinbtn,#sbarrow{display:flex}
+  body{padding-left:64px;transition:padding-left .5s cubic-bezier(.22,1,.36,1)}
+  body.sbpin{padding-left:322px}
+  #sidebar{transform:none;width:64px;transition:width .5s cubic-bezier(.22,1,.36,1);overflow-x:hidden;box-shadow:none;border-right:1px solid #223A57}
+  body.sbhover #sidebar,body.sbpin #sidebar{width:322px;box-shadow:8px 0 30px rgba(15,26,40,.28)}
+  #sidebar .sitem,#sidebar .sgh{white-space:nowrap}
+  .sbhead{padding:14px 13px;gap:8px}
+  .sbhead .ttl{max-width:0;overflow:hidden}
+  body.sbhover .sbhead .ttl,body.sbpin .sbhead .ttl{max-width:200px}
+  body:not(.sbhover):not(.sbpin) #sidebar .st,
+  body:not(.sbhover):not(.sbpin) #sidebar .lbl,
+  body:not(.sbhover):not(.sbpin) #sidebar .cnt,
+  body:not(.sbhover):not(.sbpin) #sidebar .gchev,
+  body:not(.sbhover):not(.sbpin) #sidebar .ttl,
+  body:not(.sbhover):not(.sbpin) #sidebar #sbpinbtn{opacity:0;pointer-events:none}
+  body:not(.sbhover):not(.sbpin) .sbhead{justify-content:center}
+  .sitem{padding-left:20px}
+  .sitem:hover{padding-left:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">ACCA DipIFRS · Question 1 Territory · IFRS 3 / IFRS 10 / IFRS 11 / IAS 28</div>
+    <h1>Consolidation: the 30-Question Exam Bank</h1>
+    <p class="sub">Every recurring examiner trick from DipIFRS consolidation questions, rebuilt as full practice questions — with ideal solutions, complete W1–W5 workings, and mark-by-mark marking guidelines. Every statement in this document balances; every figure is traceable.</p>
+    <div class="badges">
+      <span>8 full statement questions</span><span>22 targeted trap drills</span><span>Marking schemes throughout</span><span>Prepared for Mahdi · July 2026</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<h2 class="sec">Read this first: how the 25 marks are actually awarded</h2>
+<p class="lede">Understanding the marking mechanics is worth 3–4 marks by itself, because it tells you where to spend time and where not to.</p>
+
+<div class="method">
+  <h3>The exam format</h3>
+  <p>Question 1 of DipIFRS is <b>25 marks</b> and is almost always a consolidated statement of financial position (CSOFP) <em>or</em> a consolidated statement of profit or loss and OCI (CSOPL), for a parent + one subsidiary, frequently plus an associate. The marker awards marks for <b>method, not just the final answer</b>:</p>
+  <ul class="plain">
+    <li><b>≈ ½ mark per line</b> of the consolidated statement correctly aggregated (parent + sub, 100% line-by-line even for an 80% sub).</li>
+    <li><b>≈ 1 mark per adjustment</b> correctly processed through the right working (PURP, fair value depreciation, unwinding, impairment…).</li>
+    <li><b>Full marks flow from workings.</b> If your goodwill is wrong but your NCI working correctly uses your goodwill figure, you still earn the NCI marks (the "own figure rule"). Always show W1–W5 — a correct final number with no working can score less than a wrong number with perfect method.</li>
+  </ul>
+  <h3 style="margin-top:22px">The five standard workings — write them in this order, every time</h3>
+  <ol>
+    <li><b>W1 — Group structure.</b> A one-line diagram: % owned, acquisition date, how long owned in the period (for CSOPL time-apportionment). One easy mark, often forgotten.</li>
+    <li><b>W2 — Net assets of the subsidiary</b> at two dates: acquisition and reporting date. Rows: share capital, retained earnings, each fair value adjustment, post-acquisition movements on FVAs (extra depreciation, amortisation), sub-as-seller PURP, deferred tax on FVAs. The difference between the two columns = <b>post-acquisition profit</b> — the number that drives both W4 and W5.</li>
+    <li><b>W3 — Goodwill.</b> Consideration (cash + fair value of shares issued + PV of deferred + FV of contingent) + NCI at acquisition − FV of net assets at acquisition (from W2), less any impairment to date.</li>
+    <li><b>W4 — Non-controlling interest.</b> NCI at acquisition + NCI% × post-acquisition profit (W2) − NCI% × impairment (<em>only</em> if NCI is at fair value) − dividends paid to NCI.</li>
+    <li><b>W5 — Group retained earnings.</b> Parent's RE, minus parent-side adjustments (parent-seller PURP, unwinding of discount, acquisition fees wrongly capitalised, contingent-consideration remeasurement), plus P% × post-acquisition profit of the sub (W2), plus share of associate's post-acquisition profit less associate PURP and impairment, minus goodwill impairment (parent's share, or 100% if NCI is proportionate).</li>
+  </ol>
+  <div class="trap"><b>⚑ The single biggest mark-loser in this exam</b>Adjusting the right amount in the wrong column. Every adjustment has an <em>owner</em>: if the <b>subsidiary</b> was the seller / holds the FVA asset, the adjustment goes in <b>W2</b> (so both parent and NCI share it). If the <b>parent</b> was the seller / owes the consideration, it goes straight to <b>W5</b> only. Drill this with Q16 and Q29 below until it is reflexive.</div>
+</div>
+
+<div class="toc">
+  <h3>Contents</h3>
+  <ol>
+    <li><a href="#q1">CSOFP — deferred consideration, land FVA, PURP, impairment (NCI at FV)</a></li>
+    <li><a href="#q2">CSOFP — proportionate NCI, plant FVA + depreciation, sub-seller PURP, grossed-up impairment</a></li>
+    <li><a href="#q3">CSOFP — unrecorded share exchange, mid-year acquisition, brand, contingent consideration</a></li>
+    <li><a href="#q4">CSOFP with an associate — equity method, downstream PURP, dividend</a></li>
+    <li><a href="#q5">CSOPL — mid-year acquisition, intra-group trading, FVA depreciation, impairment</a></li>
+    <li><a href="#q6">CSOPL with an associate — dividends, sub-seller PURP, associate impairment</a></li>
+    <li><a href="#q7">CSOFP — cash in transit, intra-group loan &amp; interest, deferred tax on FVA</a></li>
+    <li><a href="#q8">Disposal of a subsidiary — the group gain</a></li>
+    <li><a href="#q9">Goodwill with every form of consideration at once</a></li>
+    <li><a href="#q10">Bargain purchase (negative goodwill)</a></li>
+    <li><a href="#q11">NCI at fair value from a share price</a></li>
+    <li><a href="#q12">Deferred consideration across two years</a></li>
+    <li><a href="#q13">Contingent consideration — three different aftermaths</a></li>
+    <li><a href="#q14">Acquisition-related costs — four flavours</a></li>
+    <li><a href="#q15">Margin vs mark-up PURP drill</a></li>
+    <li><a href="#q16">PURP: who bears it — seller identity</a></li>
+    <li><a href="#q17">Intra-group transfer of PPE</a></li>
+    <li><a href="#q18">Mid-year acquisition: net assets at the acquisition date</a></li>
+    <li><a href="#q19">Fair value adjustments at the reporting date — the four classics</a></li>
+    <li><a href="#q20">Acquiree's contingent liability — the IFRS 3 exception</a></li>
+    <li><a href="#q21">Deferred tax on fair value adjustments</a></li>
+    <li><a href="#q22">Goodwill impairment: full vs proportionate NCI, side by side</a></li>
+    <li><a href="#q23">Intra-group dividends</a></li>
+    <li><a href="#q24">Current accounts: cash in transit and goods in transit</a></li>
+    <li><a href="#q25">Intra-group loan notes and interest</a></li>
+    <li><a href="#q26">Investment in associate — the full build-up</a></li>
+    <li><a href="#q27">Subsidiary, associate or joint arrangement? (written)</a></li>
+    <li><a href="#q28">The W5 master working — everything at once</a></li>
+    <li><a href="#q29">CSOPL NCI — which adjustments touch it (decision drill)</a></li>
+    <li><a href="#q30">NCI measurement choice and its consequences (written)</a></li>
+  </ol>
+  <p class="kicker">Appendix: the full-marks battle plan — order of attack and the half-mark leak list.</p>
+</div>
+
+<h2 class="sec">Section A — Full statement questions</h2>
+<p class="lede">Each is a complete Question-1-style scenario. Attempt it on paper against the clock (≈ 45 minutes), then mark yourself line by line against the scheme. All figures in $'000.</p>
+
+<!-- ============ Q1 ============ -->
+<div class="q" id="q1">
+<div class="qhead"><h3>Question 1 — Alpha and Beta (CSOFP)</h3><span class="marks">25 marks · ~45 min</span></div>
+<div class="qbody">
+<span class="tag">Deferred consideration</span><span class="tag">Land FVA</span><span class="tag">Parent-seller PURP</span><span class="tag">Impairment · NCI at FV</span><span class="tag">Intra-group balance</span>
+
+<p>On 1 January 20X5 Alpha acquired 80% of the equity shares of Beta. Alpha paid $400 cash on that date and agreed to pay a further <b>$121 on 1 January 20X7</b>. Alpha's cost of capital is <b>10%</b>. Alpha has recorded <b>only the cash element</b> of the consideration. At 1 January 20X5 Beta's retained earnings were $250, and the fair value of Beta's <b>land</b> exceeded its carrying amount by $50 (still held at year end). It is group policy to measure NCI at fair value, which was <b>$150</b> at the acquisition date.</p>
+<p>During the year Alpha sold goods to Beta for <b>$40 at a margin of 25%</b>; all of these goods remain in Beta's inventory at 31 December 20X5. At that date Beta owed Alpha <b>$25</b>, included in both companies' balances below. An impairment review at 31 December 20X5 showed that goodwill was impaired by <b>$20</b>.</p>
+
+<table>
+<caption>Statements of financial position at 31 December 20X5</caption>
+<thead><tr><th></th><th class="n">Alpha</th><th class="n">Beta</th></tr></thead>
+<tbody>
+<tr><td>Property, plant and equipment</td><td class="n">800</td><td class="n">350</td></tr>
+<tr><td>Investment in Beta</td><td class="n">400</td><td class="n">–</td></tr>
+<tr><td>Inventories</td><td class="n">120</td><td class="n">110</td></tr>
+<tr><td>Trade receivables</td><td class="n">90</td><td class="n">70</td></tr>
+<tr><td>Cash</td><td class="n">40</td><td class="n">30</td></tr>
+<tr class="tot"><td>Total assets</td><td class="n">1,450</td><td class="n">560</td></tr>
+<tr><td>Share capital ($1)</td><td class="n">500</td><td class="n">200</td></tr>
+<tr><td>Retained earnings</td><td class="n">700</td><td class="n">310</td></tr>
+<tr><td>Trade payables</td><td class="n">250</td><td class="n">50</td></tr>
+<tr class="tot"><td>Total equity and liabilities</td><td class="n">1,450</td><td class="n">560</td></tr>
+</tbody></table>
+
+<div class="req"><b>Required:</b> Prepare the consolidated statement of financial position of the Alpha group at 31 December 20X5. <b>(25 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>W1 — Group structure</h4>
+<p>Alpha → 80% of Beta, acquired 1 January 20X5 (owned 12 months). NCI = 20%, measured at fair value.</p>
+
+<h4>W2 — Net assets of Beta</h4>
+<table><thead><tr><th></th><th class="n">At acquisition</th><th class="n">At reporting date</th></tr></thead>
+<tbody>
+<tr><td>Share capital</td><td class="n">200</td><td class="n">200</td></tr>
+<tr><td>Retained earnings</td><td class="n">250</td><td class="n">310</td></tr>
+<tr><td>FVA — land</td><td class="n">50</td><td class="n">50</td></tr>
+<tr class="tot"><td></td><td class="n">500</td><td class="n">560</td></tr>
+</tbody></table>
+<p>Post-acquisition profit = 560 − 500 = <b>60</b>. (The PURP is <em>not</em> here — Alpha was the seller, so it belongs in W5.)</p>
+
+<h4>W3 — Goodwill</h4>
+<table><tbody>
+<tr><td>Cash consideration</td><td class="n">400</td></tr>
+<tr><td>Deferred consideration: 121 ÷ 1.10² </td><td class="n">100</td></tr>
+<tr><td>NCI at fair value</td><td class="n">150</td></tr>
+<tr class="sub"><td>Total</td><td class="n">650</td></tr>
+<tr><td>Less: FV of net assets at acquisition (W2)</td><td class="n">(500)</td></tr>
+<tr class="sub"><td>Goodwill at acquisition</td><td class="n">150</td></tr>
+<tr><td>Impairment</td><td class="n">(20)</td></tr>
+<tr class="tot"><td>Goodwill at 31 Dec 20X5</td><td class="n">130</td></tr>
+</tbody></table>
+<div class="jrn">Fixing Alpha's books (unrecorded deferred consideration):
+Dr  Cost of investment            100
+    Cr  Deferred consideration liability   100
+Unwinding for 20X5 (100 × 10%):
+Dr  Finance costs (retained earnings)      10
+    Cr  Deferred consideration liability   10   → liability at year end = 110</div>
+
+<h4>W4 — Non-controlling interest</h4>
+<table><tbody>
+<tr><td>NCI at acquisition (fair value)</td><td class="n">150</td></tr>
+<tr><td>NCI share of post-acquisition profit: 20% × 60</td><td class="n">12</td></tr>
+<tr><td>NCI share of impairment (NCI at FV): 20% × 20</td><td class="n">(4)</td></tr>
+<tr class="tot"><td>NCI at 31 Dec 20X5</td><td class="n">158</td></tr>
+</tbody></table>
+
+<h4>W5 — Group retained earnings</h4>
+<table><tbody>
+<tr><td>Alpha</td><td class="n">700</td></tr>
+<tr><td>PURP (Alpha the seller): 40 × 25% margin</td><td class="n">(10)</td></tr>
+<tr><td>Unwinding of discount (finance cost)</td><td class="n">(10)</td></tr>
+<tr><td>Impairment — parent's share: 80% × 20</td><td class="n">(16)</td></tr>
+<tr><td>Share of Beta's post-acquisition profit: 80% × 60</td><td class="n">48</td></tr>
+<tr class="tot"><td>Group retained earnings</td><td class="n">712</td></tr>
+</tbody></table>
+
+<h4>Consolidated statement of financial position at 31 December 20X5</h4>
+<table><tbody>
+<tr><td>Goodwill (W3)</td><td class="n">130</td></tr>
+<tr><td>Property, plant and equipment (800 + 350 + 50)</td><td class="n">1,200</td></tr>
+<tr><td>Inventories (120 + 110 − 10 PURP)</td><td class="n">220</td></tr>
+<tr><td>Trade receivables (90 + 70 − 25)</td><td class="n">135</td></tr>
+<tr><td>Cash (40 + 30)</td><td class="n">70</td></tr>
+<tr class="tot"><td>Total assets</td><td class="n">1,755</td></tr>
+<tr><td>Share capital (parent only)</td><td class="n">500</td></tr>
+<tr><td>Group retained earnings (W5)</td><td class="n">712</td></tr>
+<tr><td>Non-controlling interest (W4)</td><td class="n">158</td></tr>
+<tr><td>Deferred consideration (100 + 10)</td><td class="n">110</td></tr>
+<tr><td>Trade payables (250 + 50 − 25)</td><td class="n">275</td></tr>
+<tr class="tot"><td>Total equity and liabilities</td><td class="n">1,755</td></tr>
+</tbody></table>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 25 marks</div>
+<table><tbody>
+<tr><td>W1 group structure identified</td><td class="n">1</td></tr>
+<tr><td>W2 net assets table: SC, RE at both dates, land FVA in both columns, post-acq profit</td><td class="n">4</td></tr>
+<tr><td>W3: cash ½, discounting deferred consideration to 100 (1½), NCI at FV ½, net assets ½, impairment deducted 1</td><td class="n">4</td></tr>
+<tr><td>Recording the missing liability and unwinding 10 to finance costs</td><td class="n">2</td></tr>
+<tr><td>W4: opening FV + 20% post-acq + 20% impairment share</td><td class="n">3</td></tr>
+<tr><td>W5: PURP correctly at margin (1½), unwind (1), 80% impairment (1), 80% post-acq (1), parent RE (½)</td><td class="n">5</td></tr>
+<tr><td>PPE including land uplift; inventory net of PURP</td><td class="n">2</td></tr>
+<tr><td>Elimination of intra-group receivable/payable 25 both sides</td><td class="n">1½</td></tr>
+<tr><td>Deferred consideration at 110 in liabilities; remaining aggregation; statement presentation</td><td class="n">2½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">25</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps in this question</b>
+(1) "$40 at a margin of 25%" → PURP = 40 × 25% = 10. If it had said <em>mark-up</em> of 25%, PURP = 40 × 25/125 = 8. Read the word twice.
+(2) The deferred consideration was <b>unrecorded</b> — you must both add it to the goodwill computation at present value <em>and</em> create the liability, then unwind one year's discount through retained earnings.
+(3) NCI at FV → the impairment is shared 80/20. Candidates who charge all 20 to W5 lose a mark in W4 <em>and</em> W5.
+(4) The parent was the seller, so the PURP never touches W2/W4 — NCI is unaffected.</div>
+</div></div>
+
+<!-- ============ Q2 ============ -->
+<div class="q" id="q2">
+<div class="qhead"><h3>Question 2 — Pi and Sigma (CSOFP)</h3><span class="marks">25 marks · ~45 min</span></div>
+<div class="qbody">
+<span class="tag">Proportionate NCI</span><span class="tag">Plant FVA + extra depreciation</span><span class="tag">Sub-seller PURP</span><span class="tag">Grossed-up impairment test</span>
+
+<p>Pi acquired 75% of Sigma on 1 January 20X5 for cash of $600 when Sigma's retained earnings were $180. At that date the fair value of Sigma's <b>plant</b> exceeded carrying amount by $40; remaining useful life <b>four years</b>, straight line. Group policy is to measure NCI at its <b>proportionate share of net assets</b>.</p>
+<p>During the year <b>Sigma sold goods to Pi</b> for $60 at a <b>margin of 25%</b>; half remain in Pi's inventory at year end. At 31 December 20X5 the directors estimated the recoverable amount of Sigma (a single cash-generating unit) at <b>$790</b>.</p>
+
+<table>
+<caption>Statements of financial position at 31 December 20X5</caption>
+<thead><tr><th></th><th class="n">Pi</th><th class="n">Sigma</th></tr></thead>
+<tbody>
+<tr><td>Property, plant and equipment</td><td class="n">900</td><td class="n">400</td></tr>
+<tr><td>Investment in Sigma</td><td class="n">600</td><td class="n">–</td></tr>
+<tr><td>Inventories</td><td class="n">150</td><td class="n">90</td></tr>
+<tr><td>Trade receivables</td><td class="n">100</td><td class="n">60</td></tr>
+<tr><td>Cash</td><td class="n">50</td><td class="n">20</td></tr>
+<tr class="tot"><td>Total assets</td><td class="n">1,800</td><td class="n">570</td></tr>
+<tr><td>Share capital ($1)</td><td class="n">600</td><td class="n">300</td></tr>
+<tr><td>Retained earnings</td><td class="n">800</td><td class="n">240</td></tr>
+<tr><td>Trade payables</td><td class="n">400</td><td class="n">30</td></tr>
+<tr class="tot"><td>Total equity and liabilities</td><td class="n">1,800</td><td class="n">570</td></tr>
+</tbody></table>
+
+<div class="req"><b>Required:</b> Prepare the consolidated statement of financial position of the Pi group at 31 December 20X5. <b>(25 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>W1 — Group structure</h4>
+<p>Pi → 75% of Sigma from 1 January 20X5 (12 months). NCI 25%, proportionate method.</p>
+
+<h4>W2 — Net assets of Sigma</h4>
+<table><thead><tr><th></th><th class="n">At acquisition</th><th class="n">At reporting date</th></tr></thead>
+<tbody>
+<tr><td>Share capital</td><td class="n">300</td><td class="n">300</td></tr>
+<tr><td>Retained earnings</td><td class="n">180</td><td class="n">240</td></tr>
+<tr><td>FVA — plant</td><td class="n">40</td><td class="n">40</td></tr>
+<tr><td>Extra depreciation (40 ÷ 4 × 1 yr)</td><td class="n">–</td><td class="n">(10)</td></tr>
+<tr><td>PURP — Sigma the seller: 60 × 25% × ½</td><td class="n">–</td><td class="n">(6)</td></tr>
+<tr class="tot"><td></td><td class="n">520</td><td class="n">564</td></tr>
+</tbody></table>
+<p>Post-acquisition profit = 564 − 520 = <b>44</b>.</p>
+
+<h4>W3 — Goodwill and impairment</h4>
+<table><tbody>
+<tr><td>Cash consideration</td><td class="n">600</td></tr>
+<tr><td>NCI at acquisition: 25% × 520</td><td class="n">130</td></tr>
+<tr><td>Less: FV of net assets at acquisition</td><td class="n">(520)</td></tr>
+<tr class="sub"><td>Goodwill (parent's share only)</td><td class="n">210</td></tr>
+</tbody></table>
+<p><b>Impairment test</b> (NCI proportionate → gross up):</p>
+<table><tbody>
+<tr><td>Notional 100% goodwill: 210 × 100/75</td><td class="n">280</td></tr>
+<tr><td>Sigma's net assets at 31 Dec 20X5 (300 + 240 + 40 − 10)*</td><td class="n">570</td></tr>
+<tr class="sub"><td>Notional carrying amount of the CGU</td><td class="n">850</td></tr>
+<tr><td>Recoverable amount</td><td class="n">(790)</td></tr>
+<tr class="sub"><td>Notional impairment (all against goodwill)</td><td class="n">60</td></tr>
+<tr class="tot"><td>Impairment recognised: 60 × 75%</td><td class="n">45</td></tr>
+</tbody></table>
+<p style="font-size:14px">*The $6 PURP inventory is physically held by <b>Pi</b>, so it is not part of the Sigma CGU being tested.</p>
+<p>Goodwill in the CSOFP = 210 − 45 = <b>165</b>.</p>
+
+<h4>W4 — Non-controlling interest</h4>
+<table><tbody>
+<tr><td>NCI at acquisition (25% × 520)</td><td class="n">130</td></tr>
+<tr><td>25% × post-acquisition profit 44</td><td class="n">11</td></tr>
+<tr><td>Impairment — <b>none to NCI</b> (proportionate method)</td><td class="n">–</td></tr>
+<tr class="tot"><td>NCI at 31 Dec 20X5</td><td class="n">141</td></tr>
+</tbody></table>
+
+<h4>W5 — Group retained earnings</h4>
+<table><tbody>
+<tr><td>Pi</td><td class="n">800</td></tr>
+<tr><td>Share of Sigma's post-acquisition profit: 75% × 44</td><td class="n">33</td></tr>
+<tr><td>Goodwill impairment (100% to parent — proportionate NCI)</td><td class="n">(45)</td></tr>
+<tr class="tot"><td>Group retained earnings</td><td class="n">788</td></tr>
+</tbody></table>
+
+<h4>Consolidated statement of financial position at 31 December 20X5</h4>
+<table><tbody>
+<tr><td>Goodwill (210 − 45)</td><td class="n">165</td></tr>
+<tr><td>Property, plant and equipment (900 + 400 + 40 − 10)</td><td class="n">1,330</td></tr>
+<tr><td>Inventories (150 + 90 − 6)</td><td class="n">234</td></tr>
+<tr><td>Trade receivables (100 + 60)</td><td class="n">160</td></tr>
+<tr><td>Cash (50 + 20)</td><td class="n">70</td></tr>
+<tr class="tot"><td>Total assets</td><td class="n">1,959</td></tr>
+<tr><td>Share capital</td><td class="n">600</td></tr>
+<tr><td>Group retained earnings (W5)</td><td class="n">788</td></tr>
+<tr><td>Non-controlling interest (W4)</td><td class="n">141</td></tr>
+<tr><td>Trade payables (400 + 30)</td><td class="n">430</td></tr>
+<tr class="tot"><td>Total equity and liabilities</td><td class="n">1,959</td></tr>
+</tbody></table>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 25 marks</div>
+<table><tbody>
+<tr><td>W1</td><td class="n">1</td></tr>
+<tr><td>W2 incl. FVA both columns, extra depreciation 1 yr, sub-seller PURP placed in W2</td><td class="n">5</td></tr>
+<tr><td>W3 goodwill 210 (proportionate NCI correctly at 25% × net assets)</td><td class="n">3</td></tr>
+<tr><td>Impairment: gross-up to 280 (2), CGU carrying amount excl. PURP (1½), recognise 75% only (1½)</td><td class="n">5</td></tr>
+<tr><td>W4: no impairment share to NCI (1), rest of build-up (2)</td><td class="n">3</td></tr>
+<tr><td>W5: 100% impairment to parent (1½), 75% share (1), parent RE (½)</td><td class="n">3</td></tr>
+<tr><td>PPE with FVA net of depreciation; inventory net of 6</td><td class="n">2½</td></tr>
+<tr><td>Aggregation and presentation</td><td class="n">2½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">25</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps in this question</b>
+(1) <b>Sigma</b> sold the goods → PURP sits in W2, reduces post-acquisition profit, and NCI absorbs 25% of it. Putting it in W5 costs marks in three places.
+(2) Proportionate NCI → the impairment test needs the <b>notional gross-up</b> (× 100/75), but you only recognise the parent's 75% of the notional impairment, and it hits <b>W5 in full</b> — none to NCI.
+(3) Depreciating FVAs: only <b>one year's</b> extra depreciation here. In a question two years after acquisition, it's two years' worth in the reporting-date column.
+(4) The unrealised profit inventory sits in the <b>parent's</b> warehouse, so exclude it from the subsidiary CGU's carrying amount in the impairment test — a subtle point that distinguishes a pass from full marks.</div>
+</div></div>
+
+<!-- ============ Q3 ============ -->
+<div class="q" id="q3">
+<div class="qhead"><h3>Question 3 — Hydra and Nix (CSOFP)</h3><span class="marks">25 marks · ~45 min</span></div>
+<div class="qbody">
+<span class="tag">Mid-year acquisition</span><span class="tag">Unrecorded share exchange</span><span class="tag">Contingent consideration remeasured</span><span class="tag">Acquired brand</span><span class="tag">Fees expensed</span>
+
+<p>On <b>1 July 20X5</b> Hydra acquired 160,000 of Nix's 200,000 $1 equity shares (80%) by way of a share exchange of <b>three Hydra shares for every four Nix shares</b> acquired. The market value of a Hydra share on 1 July 20X5 was <b>$3.50</b>. In addition Hydra will pay $100 on 30 June 20X7 <b>if</b> Nix's cumulative profits exceed a target; the fair value of this contingent consideration was <b>$60</b> at acquisition and <b>$75</b> at 31 December 20X5 (the increase arises from Nix's post-acquisition trading performance). The <b>only entry</b> Hydra has made is to record $10 of professional fees for the acquisition as part of "Investment in Nix".</p>
+<p>Nix's retained earnings were $130 at 1 January 20X5, and its profit of <b>$46 for 20X5 accrued evenly</b>. At 1 July 20X5 Nix had an internally generated <b>brand</b>, not recognised in its books, with a reliable fair value of <b>$60</b> and a remaining life of <b>10 years</b>. NCI is measured at fair value: <b>$90</b> at acquisition.</p>
+
+<table>
+<caption>Statements of financial position at 31 December 20X5</caption>
+<thead><tr><th></th><th class="n">Hydra</th><th class="n">Nix</th></tr></thead>
+<tbody>
+<tr><td>Property, plant and equipment</td><td class="n">700</td><td class="n">380</td></tr>
+<tr><td>Investment in Nix</td><td class="n">10</td><td class="n">–</td></tr>
+<tr><td>Inventories</td><td class="n">130</td><td class="n">70</td></tr>
+<tr><td>Trade receivables</td><td class="n">110</td><td class="n">60</td></tr>
+<tr><td>Cash</td><td class="n">50</td><td class="n">15</td></tr>
+<tr class="tot"><td>Total assets</td><td class="n">1,000</td><td class="n">525</td></tr>
+<tr><td>Share capital ($1)</td><td class="n">400</td><td class="n">200</td></tr>
+<tr><td>Share premium</td><td class="n">100</td><td class="n">–</td></tr>
+<tr><td>Retained earnings</td><td class="n">350</td><td class="n">176</td></tr>
+<tr><td>Trade payables</td><td class="n">150</td><td class="n">149</td></tr>
+<tr class="tot"><td>Total equity and liabilities</td><td class="n">1,000</td><td class="n">525</td></tr>
+</tbody></table>
+
+<div class="req"><b>Required:</b> Prepare the consolidated statement of financial position of the Hydra group at 31 December 20X5. <b>(25 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>W1 — Group structure</h4>
+<p>Hydra → 80% of Nix from 1 July 20X5 (6 months of ownership). NCI 20% at fair value.</p>
+
+<h4>Step 0 — fix Hydra's books</h4>
+<p>Shares issued: 160,000 × 3/4 = <b>120,000 shares</b> at $3.50 = <b>$420</b> fair value.</p>
+<div class="jrn">Dr  Investment in Nix                       420
+    Cr  Share capital (120,000 × $1)              120
+    Cr  Share premium (120,000 × $2.50)           300
+Dr  Investment in Nix (contingent, at FV)    60
+    Cr  Contingent consideration liability        60
+Dr  Profit or loss — acquisition fees        10
+    Cr  Investment in Nix                          10   (IFRS 3: expense)
+Dr  Profit or loss — remeasurement           15
+    Cr  Contingent consideration liability        15   (75 − 60, post-acq events → P&amp;L)</div>
+
+<h4>W2 — Net assets of Nix</h4>
+<p>Retained earnings at 1 July 20X5 = 130 + (46 × 6/12) = <b>153</b>.</p>
+<table><thead><tr><th></th><th class="n">At acquisition (1 Jul X5)</th><th class="n">At reporting date</th></tr></thead>
+<tbody>
+<tr><td>Share capital</td><td class="n">200</td><td class="n">200</td></tr>
+<tr><td>Retained earnings</td><td class="n">153</td><td class="n">176</td></tr>
+<tr><td>FVA — brand</td><td class="n">60</td><td class="n">60</td></tr>
+<tr><td>Brand amortisation (60 ÷ 10 × 6/12)</td><td class="n">–</td><td class="n">(3)</td></tr>
+<tr class="tot"><td></td><td class="n">413</td><td class="n">433</td></tr>
+</tbody></table>
+<p>Post-acquisition profit = 433 − 413 = <b>20</b>.</p>
+
+<h4>W3 — Goodwill</h4>
+<table><tbody>
+<tr><td>Share exchange (120,000 × $3.50)</td><td class="n">420</td></tr>
+<tr><td>Contingent consideration at acquisition-date fair value</td><td class="n">60</td></tr>
+<tr><td>NCI at fair value</td><td class="n">90</td></tr>
+<tr><td>Less: FV of net assets at acquisition (W2)</td><td class="n">(413)</td></tr>
+<tr class="tot"><td>Goodwill</td><td class="n">157</td></tr>
+</tbody></table>
+
+<h4>W4 — Non-controlling interest</h4>
+<table><tbody>
+<tr><td>NCI at acquisition</td><td class="n">90</td></tr>
+<tr><td>20% × 20</td><td class="n">4</td></tr>
+<tr class="tot"><td>NCI</td><td class="n">94</td></tr>
+</tbody></table>
+
+<h4>W5 — Group retained earnings</h4>
+<table><tbody>
+<tr><td>Hydra</td><td class="n">350</td></tr>
+<tr><td>Acquisition fees expensed</td><td class="n">(10)</td></tr>
+<tr><td>Contingent consideration remeasurement (75 − 60)</td><td class="n">(15)</td></tr>
+<tr><td>80% × 20</td><td class="n">16</td></tr>
+<tr class="tot"><td>Group retained earnings</td><td class="n">341</td></tr>
+</tbody></table>
+
+<h4>Consolidated statement of financial position at 31 December 20X5</h4>
+<table><tbody>
+<tr><td>Goodwill (W3)</td><td class="n">157</td></tr>
+<tr><td>Brand (60 − 3)</td><td class="n">57</td></tr>
+<tr><td>Property, plant and equipment (700 + 380)</td><td class="n">1,080</td></tr>
+<tr><td>Inventories (130 + 70)</td><td class="n">200</td></tr>
+<tr><td>Trade receivables (110 + 60)</td><td class="n">170</td></tr>
+<tr><td>Cash (50 + 15)</td><td class="n">65</td></tr>
+<tr class="tot"><td>Total assets</td><td class="n">1,729</td></tr>
+<tr><td>Share capital (400 + 120)</td><td class="n">520</td></tr>
+<tr><td>Share premium (100 + 300)</td><td class="n">400</td></tr>
+<tr><td>Group retained earnings (W5)</td><td class="n">341</td></tr>
+<tr><td>Non-controlling interest (W4)</td><td class="n">94</td></tr>
+<tr><td>Contingent consideration (60 + 15)</td><td class="n">75</td></tr>
+<tr><td>Trade payables (150 + 149)</td><td class="n">299</td></tr>
+<tr class="tot"><td>Total equity and liabilities</td><td class="n">1,729</td></tr>
+</tbody></table>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 25 marks</div>
+<table><tbody>
+<tr><td>W1 including six-month ownership</td><td class="n">1</td></tr>
+<tr><td>Share exchange: number of shares (1), fair value 420 (1), split $120 capital / $300 premium (2)</td><td class="n">4</td></tr>
+<tr><td>Contingent consideration at FV 60 in goodwill (1½); remeasurement 15 to P&amp;L not goodwill (2)</td><td class="n">3½</td></tr>
+<tr><td>Fees 10 expensed, removed from investment</td><td class="n">1½</td></tr>
+<tr><td>RE at acquisition 130 + 6/12 × 46 = 153</td><td class="n">2</td></tr>
+<tr><td>Brand recognised at 60 (1½); amortisation 3 for six months in W2 and asset 57 (2)</td><td class="n">3½</td></tr>
+<tr><td>W3 goodwill 157</td><td class="n">2</td></tr>
+<tr><td>W4 (own-figure rule applies)</td><td class="n">2</td></tr>
+<tr><td>W5 all four components</td><td class="n">3</td></tr>
+<tr><td>Consolidated share capital/premium = parent's post-issue only; aggregation; presentation</td><td class="n">2½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">25</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps in this question</b>
+(1) The share exchange is <b>always</b> unrecorded in these questions — that is the point. Compute shares issued from the ratio, value at the <b>parent's</b> share price at the <b>acquisition date</b>, split into capital and premium, and remember consolidated share capital = the parent's (enlarged) share capital, never the sub's.
+(2) Contingent consideration: at acquisition it goes into goodwill at fair value; a later change caused by <b>post-acquisition events</b> is remeasured through <b>P&amp;L</b>, never goodwill (goodwill is only revisited for measurement-period corrections about facts existing at acquisition — see Q13).
+(3) Acquisition fees are an <b>expense</b> under IFRS 3 — a half-mark gift the examiner includes almost every sitting.
+(4) The acquired brand fails IAS 38 in Nix's own books (internally generated) but <b>is recognised</b> in the consolidation because IFRS 3 measures identifiable intangibles at fair value. Amortise from the acquisition date only — six months.
+(5) Mid-year acquisition: retained earnings at acquisition = opening RE + time-apportioned profit. Using year-end RE destroys W2, W3, W4 and W5 together.</div>
+</div></div>
+
+<!-- ============ Q4 ============ -->
+<div class="q" id="q4">
+<div class="qhead"><h3>Question 4 — Pavo, Serpens and Ara (CSOFP with associate)</h3><span class="marks">25 marks · ~45 min</span></div>
+<div class="qbody">
+<span class="tag">Associate · equity method</span><span class="tag">Downstream PURP with associate</span><span class="tag">Dividend from associate</span>
+
+<p>Pavo acquired 80% of Serpens on 1 January 20X4 for $500 when Serpens' retained earnings were $150. NCI was measured at fair value, $120. No fair value adjustments were required and goodwill is not impaired.</p>
+<p>On 1 January 20X5 Pavo acquired <b>30% of Ara for $90</b>, giving it significant influence. Ara's retained earnings were $100 at that date and $140 at 31 December 20X5. During 20X5 Ara paid a total dividend of $10; Pavo has credited its $3 share to profit or loss. Also during 20X5 <b>Pavo sold goods to Ara for $20 at a margin of 50%</b>; all remain in Ara's inventory at the year end.</p>
+
+<table>
+<caption>Statements of financial position at 31 December 20X5</caption>
+<thead><tr><th></th><th class="n">Pavo</th><th class="n">Serpens</th></tr></thead>
+<tbody>
+<tr><td>Property, plant and equipment</td><td class="n">600</td><td class="n">320</td></tr>
+<tr><td>Investment in Serpens</td><td class="n">500</td><td class="n">–</td></tr>
+<tr><td>Investment in Ara</td><td class="n">90</td><td class="n">–</td></tr>
+<tr><td>Inventories</td><td class="n">100</td><td class="n">90</td></tr>
+<tr><td>Trade receivables</td><td class="n">80</td><td class="n">60</td></tr>
+<tr><td>Cash</td><td class="n">30</td><td class="n">30</td></tr>
+<tr class="tot"><td>Total assets</td><td class="n">1,400</td><td class="n">500</td></tr>
+<tr><td>Share capital ($1)</td><td class="n">500</td><td class="n">200</td></tr>
+<tr><td>Retained earnings</td><td class="n">600</td><td class="n">250</td></tr>
+<tr><td>Trade payables</td><td class="n">300</td><td class="n">50</td></tr>
+<tr class="tot"><td>Total equity and liabilities</td><td class="n">1,400</td><td class="n">500</td></tr>
+</tbody></table>
+
+<div class="req"><b>Required:</b> Prepare the consolidated statement of financial position of the Pavo group at 31 December 20X5. <b>(25 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>W1 — Group structure</h4>
+<p>Pavo → 80% Serpens (subsidiary, from 1 Jan 20X4); Pavo → 30% Ara (associate, from 1 Jan 20X5). Serpens is consolidated line by line; Ara is equity accounted — <b>one line</b> in assets, never aggregated, and balances with Ara are <b>not</b> eliminated.</p>
+
+<h4>W2 — Net assets of Serpens</h4>
+<table><thead><tr><th></th><th class="n">At acquisition</th><th class="n">At reporting date</th></tr></thead>
+<tbody>
+<tr><td>Share capital</td><td class="n">200</td><td class="n">200</td></tr>
+<tr><td>Retained earnings</td><td class="n">150</td><td class="n">250</td></tr>
+<tr class="tot"><td></td><td class="n">350</td><td class="n">450</td></tr>
+</tbody></table>
+<p>Post-acquisition profit = <b>100</b>.</p>
+
+<h4>W3 — Goodwill (Serpens)</h4>
+<table><tbody>
+<tr><td>Consideration</td><td class="n">500</td></tr>
+<tr><td>NCI at fair value</td><td class="n">120</td></tr>
+<tr><td>Less: net assets at acquisition</td><td class="n">(350)</td></tr>
+<tr class="tot"><td>Goodwill</td><td class="n">270</td></tr>
+</tbody></table>
+
+<h4>W4 — Non-controlling interest</h4>
+<table><tbody>
+<tr><td>At acquisition</td><td class="n">120</td></tr>
+<tr><td>20% × 100</td><td class="n">20</td></tr>
+<tr class="tot"><td>NCI</td><td class="n">140</td></tr>
+</tbody></table>
+
+<h4>W6 — Investment in associate (Ara)</h4>
+<table><tbody>
+<tr><td>Cost</td><td class="n">90</td></tr>
+<tr><td>Share of post-acquisition <em>retained</em> earnings: 30% × (140 − 100)</td><td class="n">12</td></tr>
+<tr><td>PURP (Pavo → Ara, downstream): 20 × 50% × 30%</td><td class="n">(3)</td></tr>
+<tr class="tot"><td>Investment in associate</td><td class="n">99</td></tr>
+</tbody></table>
+<div class="note"><b>Why the dividend needs no further adjustment here:</b> Ara's profit for 20X5 was 140 − 100 + 10 = 50. Pavo's share of profit is 15; the dividend received (3) simply converts part of that into cash. Using the movement in <em>retained</em> earnings (40 × 30% = 12) automatically nets the dividend out of the investment — and Pavo's own RE already contains the 3 of dividend income, so W5 adds only the remaining 12. Add 15 <em>and</em> keep the 3 and you have double counted.</div>
+
+<h4>W5 — Group retained earnings</h4>
+<table><tbody>
+<tr><td>Pavo (already includes 3 dividend from Ara)</td><td class="n">600</td></tr>
+<tr><td>Share of Serpens post-acquisition: 80% × 100</td><td class="n">80</td></tr>
+<tr><td>Share of Ara post-acquisition retained: 30% × 40</td><td class="n">12</td></tr>
+<tr><td>PURP with associate</td><td class="n">(3)</td></tr>
+<tr class="tot"><td>Group retained earnings</td><td class="n">689</td></tr>
+</tbody></table>
+
+<h4>Consolidated statement of financial position at 31 December 20X5</h4>
+<table><tbody>
+<tr><td>Goodwill</td><td class="n">270</td></tr>
+<tr><td>Property, plant and equipment (600 + 320)</td><td class="n">920</td></tr>
+<tr><td>Investment in associate (W6)</td><td class="n">99</td></tr>
+<tr><td>Inventories (100 + 90)</td><td class="n">190</td></tr>
+<tr><td>Trade receivables (80 + 60)</td><td class="n">140</td></tr>
+<tr><td>Cash (30 + 30)</td><td class="n">60</td></tr>
+<tr class="tot"><td>Total assets</td><td class="n">1,679</td></tr>
+<tr><td>Share capital</td><td class="n">500</td></tr>
+<tr><td>Group retained earnings (W5)</td><td class="n">689</td></tr>
+<tr><td>Non-controlling interest (W4)</td><td class="n">140</td></tr>
+<tr><td>Trade payables (300 + 50)</td><td class="n">350</td></tr>
+<tr class="tot"><td>Total equity and liabilities</td><td class="n">1,679</td></tr>
+</tbody></table>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 25 marks</div>
+<table><tbody>
+<tr><td>W1: subsidiary vs associate treatment distinguished</td><td class="n">2</td></tr>
+<tr><td>W2 / W3 / W4 for Serpens</td><td class="n">6</td></tr>
+<tr><td>Associate: equity method one-line presentation (2), cost + share of post-acq retained (2½)</td><td class="n">4½</td></tr>
+<tr><td>Dividend from associate handled without double counting</td><td class="n">2½</td></tr>
+<tr><td>PURP with associate at investor's share only (30%)</td><td class="n">2½</td></tr>
+<tr><td>W5 all components</td><td class="n">3</td></tr>
+<tr><td>No line-by-line aggregation of Ara; no elimination of associate balances</td><td class="n">2</td></tr>
+<tr><td>Aggregation and presentation</td><td class="n">2½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">25</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps in this question</b>
+(1) An associate is never consolidated line by line and never generates NCI. It is <b>one line</b> in non-current assets and one line in the CSOPL.
+(2) PURP with an associate is restricted to the <b>investor's share</b> (30% × 10 = 3), whether the sale is downstream (as here) or upstream. With a subsidiary you eliminate 100%.
+(3) Balances and trading with an associate are <b>not eliminated</b> — Ara is outside the group boundary.
+(4) The dividend double-count is the killer: either add share of <em>profit</em> and remove dividend income, or add share of post-acquisition <em>retained</em> earnings and leave the dividend income alone. Never mix the two routes.</div>
+</div></div>
+
+<!-- ============ Q5 ============ -->
+<div class="q" id="q5">
+<div class="qhead"><h3>Question 5 — Perseus and Scorpio (CSOPL)</h3><span class="marks">25 marks · ~45 min</span></div>
+<div class="qbody">
+<span class="tag">Mid-year acquisition · time apportionment</span><span class="tag">Intra-group sales</span><span class="tag">FVA depreciation</span><span class="tag">Impairment · NCI at FV</span>
+
+<p>Perseus acquired <b>80% of Scorpio on 1 July 20X5</b>. Both prepare accounts to 31 December 20X5, and Scorpio's results accrued evenly. At acquisition the fair value of Scorpio's plant exceeded book value by <b>$40</b> (remaining life five years; depreciation to cost of sales). NCI is measured at fair value; an impairment of goodwill of <b>$16</b> arose by the year end (charge to operating expenses).</p>
+<p>After acquisition Perseus sold goods to Scorpio for <b>$60 at a margin of 25%</b>; one third remain in Scorpio's inventory at the year end.</p>
+
+<table>
+<caption>Statements of profit or loss — year ended 31 December 20X5</caption>
+<thead><tr><th></th><th class="n">Perseus</th><th class="n">Scorpio</th></tr></thead>
+<tbody>
+<tr><td>Revenue</td><td class="n">1,200</td><td class="n">600</td></tr>
+<tr><td>Cost of sales</td><td class="n">(720)</td><td class="n">(360)</td></tr>
+<tr class="sub"><td>Gross profit</td><td class="n">480</td><td class="n">240</td></tr>
+<tr><td>Operating expenses</td><td class="n">(180)</td><td class="n">(96)</td></tr>
+<tr><td>Finance costs</td><td class="n">(20)</td><td class="n">(8)</td></tr>
+<tr class="sub"><td>Profit before tax</td><td class="n">280</td><td class="n">136</td></tr>
+<tr><td>Income tax</td><td class="n">(70)</td><td class="n">(36)</td></tr>
+<tr class="tot"><td>Profit for the year</td><td class="n">210</td><td class="n">100</td></tr>
+</tbody></table>
+
+<div class="req"><b>Required:</b> Prepare the consolidated statement of profit or loss of the Perseus group for the year ended 31 December 20X5, including the split of profit between owners of the parent and NCI. <b>(25 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>W1 — Group structure</h4>
+<p>80% from 1 July 20X5 → consolidate Scorpio's results for <b>6/12 only</b>. Scorpio 6-month figures: revenue 300, cost of sales 180, opex 48, finance 4, tax 18, profit <b>50</b>.</p>
+
+<h4>Adjustments</h4>
+<ul class="plain">
+<li>Intra-group revenue/purchases: eliminate <b>60</b> from revenue and from cost of sales (all post-acquisition).</li>
+<li>PURP (Perseus the seller): 60 × 25% × 1/3 = <b>5</b> → add to cost of sales. Parent-side, so no NCI effect.</li>
+<li>Extra depreciation: 40 ÷ 5 = 8 p.a. × 6/12 = <b>4</b> → cost of sales; owned by Scorpio → affects NCI.</li>
+<li>Impairment <b>16</b> → operating expenses; NCI at FV → affects NCI.</li>
+</ul>
+
+<h4>Consolidated statement of profit or loss — year ended 31 December 20X5</h4>
+<table><tbody>
+<tr><td>Revenue (1,200 + 300 − 60)</td><td class="n">1,440</td></tr>
+<tr><td>Cost of sales (720 + 180 − 60 + 5 + 4)</td><td class="n">(849)</td></tr>
+<tr class="sub"><td>Gross profit</td><td class="n">591</td></tr>
+<tr><td>Operating expenses (180 + 48 + 16)</td><td class="n">(244)</td></tr>
+<tr><td>Finance costs (20 + 4)</td><td class="n">(24)</td></tr>
+<tr class="sub"><td>Profit before tax</td><td class="n">323</td></tr>
+<tr><td>Income tax (70 + 18)</td><td class="n">(88)</td></tr>
+<tr class="tot"><td>Profit for the year</td><td class="n">235</td></tr>
+<tr><td>Attributable to owners of the parent (balancing)</td><td class="n">229</td></tr>
+<tr><td>Attributable to NCI (W)</td><td class="n">6</td></tr>
+</tbody></table>
+
+<h4>W — NCI in profit</h4>
+<table><tbody>
+<tr><td>Scorpio post-acquisition profit (6 months)</td><td class="n">50</td></tr>
+<tr><td>Extra depreciation</td><td class="n">(4)</td></tr>
+<tr><td>Impairment (NCI at fair value)</td><td class="n">(16)</td></tr>
+<tr class="sub"><td>Adjusted</td><td class="n">30</td></tr>
+<tr class="tot"><td>NCI: 20% × 30</td><td class="n">6</td></tr>
+</tbody></table>
+<p>Proof of parent's share: 210 − 5 (PURP) + 80% × 30 = <b>229</b>. ✓</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 25 marks</div>
+<table><tbody>
+<tr><td>Time apportionment of every Scorpio line (6/12)</td><td class="n">5</td></tr>
+<tr><td>Intra-group sales eliminated from both revenue and cost of sales</td><td class="n">2½</td></tr>
+<tr><td>PURP 5: fraction unsold (1), margin basis (1), added to cost of sales (1)</td><td class="n">3</td></tr>
+<tr><td>Extra depreciation 4 (half year only) in cost of sales</td><td class="n">2½</td></tr>
+<tr><td>Impairment 16 in operating expenses</td><td class="n">1½</td></tr>
+<tr><td>NCI working: starts from six-month profit (1), deducts depreciation (1), deducts impairment because NCI at FV (1½), excludes parent-seller PURP (1½), 20% (1)</td><td class="n">6</td></tr>
+<tr><td>Attribution split presented; each remaining line correctly aggregated</td><td class="n">4½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">25</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps in this question</b>
+(1) Mid-year: time-apportion <b>every</b> line of the subsidiary, not just revenue and profit.
+(2) Eliminate the <b>whole</b> intra-group sale (60), but only the <b>unsold fraction's profit</b> (5) is a PURP.
+(3) NCI is calculated on the sub's <em>adjusted post-acquisition</em> profit: include extra depreciation and (because NCI is at FV) impairment; exclude the parent-seller PURP. This exact decision set is drilled in Q29.
+(4) Half a year of extra depreciation, not a full year — the mirror of the same trap in the CSOFP.</div>
+</div></div>
+
+<!-- ============ Q6 ============ -->
+<div class="q" id="q6">
+<div class="qhead"><h3>Question 6 — Pictor, Sculptor and Aquila (CSOPL with associate)</h3><span class="marks">25 marks · ~45 min</span></div>
+<div class="qbody">
+<span class="tag">Dividends from sub and associate</span><span class="tag">Sub-seller PURP</span><span class="tag">Share of associate less impairment</span>
+
+<p>Pictor has owned 75% of Sculptor and 30% of Aquila for several years. During the year ended 31 December 20X5: Sculptor paid a dividend of <b>$20</b>; Aquila paid a dividend of which Pictor's share was <b>$3</b>; both are included in Pictor's investment income of $20 (the remaining $2 is from unrelated equity investments). Aquila's profit for the year was <b>$40</b>, and an impairment loss of <b>$2</b> arose on the investment in Aquila. <b>Sculptor sold goods to Pictor for $80 at a margin of 25%</b>; a quarter remain in Pictor's inventory at the year end.</p>
+
+<table>
+<caption>Statements of profit or loss — year ended 31 December 20X5</caption>
+<thead><tr><th></th><th class="n">Pictor</th><th class="n">Sculptor</th></tr></thead>
+<tbody>
+<tr><td>Revenue</td><td class="n">900</td><td class="n">400</td></tr>
+<tr><td>Cost of sales</td><td class="n">(540)</td><td class="n">(240)</td></tr>
+<tr class="sub"><td>Gross profit</td><td class="n">360</td><td class="n">160</td></tr>
+<tr><td>Operating expenses</td><td class="n">(150)</td><td class="n">(60)</td></tr>
+<tr><td>Investment income</td><td class="n">20</td><td class="n">–</td></tr>
+<tr><td>Finance costs</td><td class="n">(10)</td><td class="n">–</td></tr>
+<tr class="sub"><td>Profit before tax</td><td class="n">220</td><td class="n">100</td></tr>
+<tr><td>Income tax</td><td class="n">(60)</td><td class="n">(32)</td></tr>
+<tr class="tot"><td>Profit for the year</td><td class="n">160</td><td class="n">68</td></tr>
+</tbody></table>
+
+<div class="req"><b>Required:</b> Prepare the consolidated statement of profit or loss of the Pictor group for the year ended 31 December 20X5, including the attribution of profit. <b>(25 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>Adjustments</h4>
+<ul class="plain">
+<li>Eliminate intra-group sale <b>80</b> from revenue and cost of sales.</li>
+<li>PURP (Sculptor the seller): 80 × 25% × ¼ = <b>4</b> → add to cost of sales; sub-side → hits NCI.</li>
+<li>Remove intra-group dividends from investment income: 15 (75% × 20 from Sculptor) + 3 (Aquila) = 18; leave the external <b>2</b>.</li>
+<li>Share of associate: 30% × 40 = 12, less impairment 2 → present <b>10</b> as one line.</li>
+</ul>
+
+<h4>Consolidated statement of profit or loss — year ended 31 December 20X5</h4>
+<table><tbody>
+<tr><td>Revenue (900 + 400 − 80)</td><td class="n">1,220</td></tr>
+<tr><td>Cost of sales (540 + 240 − 80 + 4)</td><td class="n">(704)</td></tr>
+<tr class="sub"><td>Gross profit</td><td class="n">516</td></tr>
+<tr><td>Operating expenses (150 + 60)</td><td class="n">(210)</td></tr>
+<tr><td>Investment income (20 − 15 − 3)</td><td class="n">2</td></tr>
+<tr><td>Share of profit of associate (12 − 2 impairment)</td><td class="n">10</td></tr>
+<tr><td>Finance costs</td><td class="n">(10)</td></tr>
+<tr class="sub"><td>Profit before tax</td><td class="n">308</td></tr>
+<tr><td>Income tax (60 + 32)</td><td class="n">(92)</td></tr>
+<tr class="tot"><td>Profit for the year</td><td class="n">216</td></tr>
+<tr><td>Attributable to owners of the parent</td><td class="n">200</td></tr>
+<tr><td>Attributable to NCI: 25% × (68 − 4)</td><td class="n">16</td></tr>
+</tbody></table>
+<p>Proof of parent's share: (160 − 18 intra-group dividends) + 75% × 64 + 10 = 142 + 48 + 10 = <b>200</b>. ✓</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 25 marks</div>
+<table><tbody>
+<tr><td>Intra-group sale eliminated both sides</td><td class="n">3</td></tr>
+<tr><td>PURP 4 at margin × fraction remaining, in cost of sales</td><td class="n">3</td></tr>
+<tr><td>Dividend from subsidiary removed (2½); dividend from associate removed (2); external income retained (1)</td><td class="n">5½</td></tr>
+<tr><td>Share of associate 12 net of impairment 2, single line after operating result</td><td class="n">4</td></tr>
+<tr><td>Associate's revenue/costs NOT aggregated</td><td class="n">1½</td></tr>
+<tr><td>NCI on adjusted sub profit (68 − 4) × 25%</td><td class="n">4</td></tr>
+<tr><td>Attribution presentation and remaining aggregation</td><td class="n">4</td></tr>
+<tr class="tot"><td>Total</td><td class="n">25</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps in this question</b>
+(1) In a CSOPL, dividends received from the subsidiary and the associate are <b>eliminated</b> — group income cannot include distributions from within the group's own earnings. Leaving 18 in investment income is one of the most common errors in real scripts.
+(2) The impairment of an associate is netted against the "share of profit of associate" line (or shown adjacent) — it is not the goodwill-impairment mechanic used for subsidiaries.
+(3) Sculptor is the seller → the PURP reduces the profit on which NCI is calculated.
+(4) The dividend paid by Sculptor does not appear anywhere in the CSOPL — the NCI's 25% share (5) affects only the SOCIE/NCI balance, not profit.</div>
+</div></div>
+
+<!-- ============ Q7 ============ -->
+<div class="q" id="q7">
+<div class="qhead"><h3>Question 7 — Phoenix and Sagitta (CSOFP)</h3><span class="marks">25 marks · ~45 min</span></div>
+<div class="qbody">
+<span class="tag">Cash in transit</span><span class="tag">Intra-group loan + unaccrued interest</span><span class="tag">Deferred tax on FVA</span>
+
+<p>Phoenix acquired 70% of Sagitta on 1 January 20X5 for cash of $700, when Sagitta's retained earnings were $200. At that date the fair value of Sagitta's <b>land</b> exceeded book value by $100 (still held). The tax rate is 25%, and IAS 12 requires <b>deferred tax on the fair value adjustment</b>. NCI is measured at fair value, $240 at acquisition.</p>
+<p>On 1 July 20X5 Phoenix lent Sagitta <b>$100 at 8%</b> interest per annum. Phoenix has accrued its interest receivable, but <b>Sagitta has recorded no interest expense</b>. At the year end Phoenix's receivables include <b>$30</b> due from Sagitta (trading) plus $4 accrued interest; Sagitta's payables include only <b>$22</b> due to Phoenix, because a cheque for <b>$8</b> posted by Sagitta on 30 December was received by Phoenix in January. During the year Phoenix sold goods to Sagitta for $50 at a <b>margin of 20%</b>; 40% remain in inventory.</p>
+
+<table>
+<caption>Statements of financial position at 31 December 20X5</caption>
+<thead><tr><th></th><th class="n">Phoenix</th><th class="n">Sagitta</th></tr></thead>
+<tbody>
+<tr><td>Property, plant and equipment</td><td class="n">800</td><td class="n">500</td></tr>
+<tr><td>Investment in Sagitta</td><td class="n">700</td><td class="n">–</td></tr>
+<tr><td>Loan to Sagitta</td><td class="n">100</td><td class="n">–</td></tr>
+<tr><td>Inventories</td><td class="n">140</td><td class="n">90</td></tr>
+<tr><td>Trade receivables (incl. amounts above)</td><td class="n">120</td><td class="n">70</td></tr>
+<tr><td>Cash</td><td class="n">40</td><td class="n">21</td></tr>
+<tr class="tot"><td>Total assets</td><td class="n">1,900</td><td class="n">681</td></tr>
+<tr><td>Share capital ($1)</td><td class="n">600</td><td class="n">300</td></tr>
+<tr><td>Retained earnings</td><td class="n">800</td><td class="n">254</td></tr>
+<tr><td>Loan from Phoenix</td><td class="n">–</td><td class="n">100</td></tr>
+<tr><td>Trade payables (incl. amount above)</td><td class="n">500</td><td class="n">27</td></tr>
+<tr class="tot"><td>Total equity and liabilities</td><td class="n">1,900</td><td class="n">681</td></tr>
+</tbody></table>
+
+<div class="req"><b>Required:</b> Prepare the consolidated statement of financial position of the Phoenix group at 31 December 20X5. <b>(25 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>Step 0 — complete Sagitta's books</h4>
+<div class="jrn">Accrue the missing loan interest (100 × 8% × 6/12):
+Dr  Finance costs (retained earnings)   4
+    Cr  Interest payable                     4
+Sagitta RE becomes 254 − 4 = 250.
+Cash in transit (record where it is going):
+Dr  Cash                                8
+    Cr  Trade receivables (Phoenix's books)  8
+Phoenix's receivable from Sagitta: 30 − 8 = 22 → now agrees with Sagitta's payable 22 → eliminate.</div>
+
+<h4>W2 — Net assets of Sagitta</h4>
+<table><thead><tr><th></th><th class="n">At acquisition</th><th class="n">At reporting date</th></tr></thead>
+<tbody>
+<tr><td>Share capital</td><td class="n">300</td><td class="n">300</td></tr>
+<tr><td>Retained earnings (adjusted)</td><td class="n">200</td><td class="n">250</td></tr>
+<tr><td>FVA — land</td><td class="n">100</td><td class="n">100</td></tr>
+<tr><td>Deferred tax on FVA: 25% × 100</td><td class="n">(25)</td><td class="n">(25)</td></tr>
+<tr class="tot"><td></td><td class="n">575</td><td class="n">625</td></tr>
+</tbody></table>
+<p>Post-acquisition profit = <b>50</b>.</p>
+
+<h4>W3 — Goodwill</h4>
+<table><tbody>
+<tr><td>Consideration</td><td class="n">700</td></tr>
+<tr><td>NCI at fair value</td><td class="n">240</td></tr>
+<tr><td>Less: net assets at acquisition (W2)</td><td class="n">(575)</td></tr>
+<tr class="tot"><td>Goodwill</td><td class="n">365</td></tr>
+</tbody></table>
+
+<h4>W4 — NCI: 240 + 30% × 50 = <b>255</b></h4>
+
+<h4>W5 — Group retained earnings</h4>
+<table><tbody>
+<tr><td>Phoenix (its interest income of 4 is correctly earned — it offsets Sagitta's now-recorded expense on consolidation)</td><td class="n">800</td></tr>
+<tr><td>PURP: 50 × 20% × 40%</td><td class="n">(4)</td></tr>
+<tr><td>70% × 50</td><td class="n">35</td></tr>
+<tr class="tot"><td>Group retained earnings</td><td class="n">831</td></tr>
+</tbody></table>
+
+<h4>Consolidated statement of financial position at 31 December 20X5</h4>
+<table><tbody>
+<tr><td>Goodwill</td><td class="n">365</td></tr>
+<tr><td>Property, plant and equipment (800 + 500 + 100)</td><td class="n">1,400</td></tr>
+<tr><td>Inventories (140 + 90 − 4)</td><td class="n">226</td></tr>
+<tr><td>Trade receivables (120 + 70 − 8 CIT − 22 − 4 interest)</td><td class="n">156</td></tr>
+<tr><td>Cash (40 + 21 + 8)</td><td class="n">69</td></tr>
+<tr class="tot"><td>Total assets</td><td class="n">2,216</td></tr>
+<tr><td>Share capital</td><td class="n">600</td></tr>
+<tr><td>Group retained earnings (W5)</td><td class="n">831</td></tr>
+<tr><td>Non-controlling interest (W4)</td><td class="n">255</td></tr>
+<tr><td>Deferred tax liability</td><td class="n">25</td></tr>
+<tr><td>Trade payables (500 + 27 − 22)</td><td class="n">505</td></tr>
+<tr class="tot"><td>Total equity and liabilities</td><td class="n">2,216</td></tr>
+</tbody></table>
+<p style="font-size:14px">The loan (100), the interest receivable/payable (4) and the agreed current account (22) all cancel to nil on consolidation.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 25 marks</div>
+<table><tbody>
+<tr><td>Accruing Sagitta's missing interest (½ year at 8%) and reducing its RE</td><td class="n">3</td></tr>
+<tr><td>Cash in transit: cash up 8, receivable down 8, then eliminating agreed 22/22</td><td class="n">3½</td></tr>
+<tr><td>Loan 100 and interest 4 eliminated both sides</td><td class="n">2½</td></tr>
+<tr><td>Deferred tax 25 in W2 both columns and as a liability; effect on goodwill</td><td class="n">4</td></tr>
+<tr><td>W2 post-acq 50 from adjusted RE</td><td class="n">2½</td></tr>
+<tr><td>W3 goodwill 365</td><td class="n">2</td></tr>
+<tr><td>W4</td><td class="n">1½</td></tr>
+<tr><td>W5 incl. PURP at margin × fraction unsold</td><td class="n">3</td></tr>
+<tr><td>Aggregation and presentation</td><td class="n">3</td></tr>
+<tr class="tot"><td>Total</td><td class="n">25</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps in this question</b>
+(1) When one side hasn't recorded intra-group interest, you cannot simply eliminate — first <b>complete the incomplete books</b> (accrue the expense), <em>then</em> eliminate. The accrual reduces the sub's post-acquisition profit, so NCI feels 30% of it.
+(2) Interest for <b>six months</b> (loan advanced 1 July), not a full year.
+(3) Cash in transit: always adjust to follow the cash to its destination — Dr Cash, Cr Receivables — then the two current accounts agree and cancel.
+(4) Deferred tax on the FVA <b>reduces net assets at acquisition and therefore increases goodwill</b> (Q21 drills this in isolation). It appears in <em>both</em> W2 columns while the land is held.
+(5) Half the interest elimination is in the SOFP (receivable vs payable); the P&amp;L income/expense offset happens automatically once both sides have recorded it.</div>
+</div></div>
+
+<!-- ============ Q8 ============ -->
+<div class="q" id="q8">
+<div class="qhead"><h3>Question 8 — Disposal of a subsidiary</h3><span class="marks">10 marks · ~18 min</span></div>
+<div class="qbody">
+<span class="tag">Group profit on disposal</span><span class="tag">IFRS 10 / IFRS 5</span>
+
+<p>Polaris has owned 80% of Sirius for several years (NCI at fair value). On 31 December 20X5, the last day of its reporting period, Polaris sold its <b>entire holding for $900</b> cash. At that date the consolidated carrying amounts were: Sirius's net assets <b>$620</b>, goodwill relating to Sirius <b>$100</b>, and the NCI in Sirius <b>$190</b>. In Polaris's own books the investment was carried at cost of $500. Sirius represented a separate major line of business.</p>
+
+<div class="req"><b>Required:</b> (a) Calculate the profit on disposal that will appear in the <b>consolidated</b> statement of profit or loss, and contrast it with the profit in Polaris's <b>own</b> financial statements. (b) Explain how the disposal is presented in the consolidated statement of profit or loss. <b>(10 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>(a) Group profit on disposal</h4>
+<table><tbody>
+<tr><td>Proceeds</td><td class="n">900</td></tr>
+<tr><td>Less: net assets derecognised</td><td class="n">(620)</td></tr>
+<tr><td>Less: goodwill derecognised</td><td class="n">(100)</td></tr>
+<tr><td>Add: NCI derecognised</td><td class="n">190</td></tr>
+<tr class="tot"><td>Group profit on disposal</td><td class="n">370</td></tr>
+</tbody></table>
+<p>In Polaris's <b>separate</b> financial statements the gain is simply proceeds less cost: 900 − 500 = <b>400</b>. The two never agree, because the group has been recognising Sirius's post-acquisition profits (and impairments) year by year rather than holding the investment at cost. Quoting 400 as the group gain is the classic error.</p>
+<h4>(b) Presentation</h4>
+<p>Control is lost, so Sirius is deconsolidated from the disposal date (IFRS 10). Because Sirius is a separate major line of business, it is a <b>discontinued operation</b> under IFRS 5: the CSOPL presents a single line, "profit for the year from discontinued operations", comprising Sirius's profit for the year up to disposal <em>plus</em> the 370 gain, with comparatives re-presented. Sirius's results are consolidated up to 31 December 20X5 (the whole year here, as disposal was on the last day).</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 10 marks</div>
+<table><tbody>
+<tr><td>Proceeds ½; net assets 1; goodwill 1; <b>adding back NCI</b> 1½; gain 370 ½</td><td class="n">4½</td></tr>
+<tr><td>Separate-entity gain 400 and why it differs</td><td class="n">2</td></tr>
+<tr><td>Deconsolidation from date control lost</td><td class="n">1</td></tr>
+<tr><td>Discontinued operation single-line presentation + comparatives re-presented</td><td class="n">2½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">10</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+(1) NCI is <b>added</b> in the disposal calculation — the group sheds an obligation to outside shareholders, which increases the gain. Signing it the wrong way is fatal and common.
+(2) Goodwill must be derecognised too; forgetting it overstates the gain by 100.
+(3) If only <em>part</em> of the holding were sold and control retained (e.g. 80% → 60%), there is <b>no gain in P&amp;L at all</b> — it is a transaction between owners, adjusted directly in equity. State this if the question hints at a partial disposal.</div>
+</div></div>
+
+<h2 class="sec">Section B — The 22 trap drills</h2>
+<p class="lede">Each drill isolates one examiner trick. These are the marks that separate 50% from 85%. All figures in $'000 unless stated.</p>
+
+<!-- ============ Q9 ============ -->
+<div class="q" id="q9">
+<div class="qhead"><h3>Question 9 — Goodwill with every form of consideration at once</h3><span class="marks">10 marks · ~18 min</span></div>
+<div class="qbody">
+<span class="tag">Share exchange</span><span class="tag">Deferred · PV</span><span class="tag">Contingent · FV</span><span class="tag">Acquisition costs</span>
+
+<p>On 1 January 20X5 Pandora acquired 75% of the 4,000 $1 equity shares of Styx. The purchase agreement provided for:</p>
+<ul class="plain">
+<li>Cash of <b>$2,000</b>, paid on the acquisition date;</li>
+<li>A share exchange of <b>2 Pandora shares for every 3 Styx shares acquired</b>. Pandora's shares ($1 nominal) had a market value of <b>$2.40</b> on 1 January 20X5. <b>Pandora has not recorded this share issue.</b></li>
+<li><b>$1,331 payable on 1 January 20X8</b>. Pandora's cost of capital is 10%;</li>
+<li>A further payment contingent on Styx's cumulative profits, whose <b>fair value at 1 January 20X5 was $400</b>.</li>
+</ul>
+<p>Pandora also paid legal and due-diligence fees of <b>$150</b> and costs of issuing its own shares of <b>$60</b>, debiting all $210 to the cost of investment. The fair value of Styx's identifiable net assets at acquisition was <b>$8,800</b>. It is group policy to measure NCI at the <b>proportionate share</b> of net assets.</p>
+
+<div class="req"><b>Required:</b> Calculate goodwill at acquisition, and state the journal entries needed to correct Pandora's records. <b>(10 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>Step 1 — Shares issued</h4>
+<p>Shares acquired = 75% × 4,000 = 3,000. Shares issued = 3,000 × 2/3 = <b>2,000 shares</b> at $2.40 = <b>$4,800</b> (share capital $2,000; share premium $2,800).</p>
+
+<h4>Step 2 — Goodwill (W3)</h4>
+<table><tbody>
+<tr><td>Cash</td><td class="n">2,000</td></tr>
+<tr><td>Shares: 2,000 × $2.40</td><td class="n">4,800</td></tr>
+<tr><td>Deferred: 1,331 ÷ 1.10³</td><td class="n">1,000</td></tr>
+<tr><td>Contingent consideration at fair value</td><td class="n">400</td></tr>
+<tr class="sub"><td>Total consideration</td><td class="n">8,200</td></tr>
+<tr><td>NCI: 25% × 8,800</td><td class="n">2,200</td></tr>
+<tr><td>Less: FV of identifiable net assets</td><td class="n">(8,800)</td></tr>
+<tr class="tot"><td>Goodwill at acquisition</td><td class="n">1,600</td></tr>
+</tbody></table>
+
+<h4>Step 3 — The costs are not consideration</h4>
+<div class="jrn">Correcting the $210 wrongly capitalised:
+Dr  Profit or loss (admin expenses)     150   ← legal & due diligence
+Dr  Share premium                        60   ← share issue costs
+    Cr  Cost of investment              210
+
+Recording the unrecorded share issue:
+Dr  Cost of investment                4,800
+    Cr  Share capital                 2,000
+    Cr  Share premium                 2,800
+
+Recording deferred and contingent elements:
+Dr  Cost of investment                1,400
+    Cr  Deferred consideration        1,000
+    Cr  Contingent consideration        400</div>
+<p>Net share premium movement = 2,800 − 60 = <b>2,740 credit</b>.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 10 marks</div>
+<table><tbody>
+<tr><td>Number of shares issued (via shares <em>acquired</em>, not total shares)</td><td class="n">1½</td></tr>
+<tr><td>Shares at market value $4,800</td><td class="n">1</td></tr>
+<tr><td>Deferred consideration discounted three years to 1,000</td><td class="n">1½</td></tr>
+<tr><td>Contingent consideration at acquisition-date fair value 400</td><td class="n">1</td></tr>
+<tr><td>Fees 150 expensed; issue costs 60 against share premium</td><td class="n">2</td></tr>
+<tr><td>NCI at 25% of net assets (2,200)</td><td class="n">1</td></tr>
+<tr><td>Goodwill 1,600; journals</td><td class="n">2</td></tr>
+<tr class="tot"><td>Total</td><td class="n">10</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+(1) The exchange ratio applies to shares <b>acquired</b> (3,000), not Styx's total 4,000 — using 4,000 gives 2,667 shares and wrecks everything downstream.
+(2) Three years of discounting: ÷1.331, not ÷1.10.
+(3) <b>No acquisition cost ever enters goodwill</b> under IFRS 3 (revised): professional fees → expense; share issue costs → equity; debt issue costs → deducted from the liability.
+(4) Contingent consideration goes in at fair value <em>even if payment is not probable</em> — probability is inside the fair value, not a recognition filter.</div>
+</div></div>
+
+<!-- ============ Q10 ============ -->
+<div class="q" id="q10">
+<div class="qhead"><h3>Question 10 — Bargain purchase (negative goodwill)</h3><span class="marks">6 marks · ~11 min</span></div>
+<div class="qbody">
+<span class="tag">IFRS 3</span><span class="tag">Gain on bargain purchase</span>
+
+<p>On 1 July 20X5 Perch acquired 90% of Smelt, a distressed seller, for cash of <b>$3,200</b>. The fair value of Smelt's identifiable net assets at that date was <b>$4,000</b>, and the fair value of the NCI was <b>$430</b>. Group policy is to measure NCI at fair value.</p>
+
+<div class="req"><b>Required:</b> Calculate the goodwill or gain arising, and explain how IFRS 3 requires it to be treated. <b>(6 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<table><tbody>
+<tr><td>Consideration</td><td class="n">3,200</td></tr>
+<tr><td>NCI at fair value</td><td class="n">430</td></tr>
+<tr class="sub"><td></td><td class="n">3,630</td></tr>
+<tr><td>Less: FV of identifiable net assets</td><td class="n">(4,000)</td></tr>
+<tr class="tot"><td>Gain on bargain purchase</td><td class="n">(370)</td></tr>
+</tbody></table>
+<p>Before recognising the gain, IFRS 3 requires the acquirer to <b>reassess</b>: has every identifiable asset and liability been correctly identified and measured at fair value, and are the consideration and NCI measurements right? A "bargain" is unusual, so the standard treats it with suspicion — most apparent bargains are measurement errors.</p>
+<p>If the reassessment confirms the numbers, the whole <b>$370 is recognised immediately in profit or loss</b> of the acquirer (Perch). It is <em>never</em> carried as negative goodwill on the statement of financial position, never credited to equity, and never amortised.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 6 marks</div>
+<table><tbody>
+<tr><td>Computation set up as consideration + NCI − FVNA</td><td class="n">2</td></tr>
+<tr><td>Gain of 370 (correct direction)</td><td class="n">1</td></tr>
+<tr><td>Reassessment step required first</td><td class="n">1½</td></tr>
+<tr><td>Immediate recognition in P/L; not a balance-sheet credit or equity item</td><td class="n">1½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">6</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+(1) The NCI is still <b>added</b> — a bargain purchase does not change the formula's shape.
+(2) Writing "credit negative goodwill to reserves" is the pre-2004 UK GAAP answer and scores zero for treatment.
+(3) In a CSOFP question set later in the same year, remember the 370 has already flowed into the parent's retained earnings via P/L — don't add it twice.</div>
+</div></div>
+
+<!-- ============ Q11 ============ -->
+<div class="q" id="q11">
+<div class="qhead"><h3>Question 11 — NCI at fair value from a share price</h3><span class="marks">5 marks · ~9 min</span></div>
+<div class="qbody">
+<span class="tag">Full goodwill</span><span class="tag">Control premium</span>
+
+<p>On 1 January 20X5 Pike acquired 1,600 of the 2,000 $1 equity shares of Sole (80%), paying <b>$3.10 per share</b>. The quoted market price of a Sole share immediately before the acquisition was <b>$2.50</b>. The fair value of Sole's identifiable net assets at acquisition was <b>$5,000</b>. Group policy is to measure NCI at fair value.</p>
+
+<div class="req"><b>Required:</b> Calculate goodwill at acquisition. <b>(5 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<p>NCI shares = 2,000 − 1,600 = 400. The NCI's fair value comes from the <b>market price</b> of the shares the NCI actually holds — the outside shareholders have no control, so their shares are not worth the price Pike paid for a controlling stake:</p>
+<table><tbody>
+<tr><td>Consideration: 1,600 × $3.10</td><td class="n">4,960</td></tr>
+<tr><td>NCI at fair value: 400 × $2.50</td><td class="n">1,000</td></tr>
+<tr class="sub"><td></td><td class="n">5,960</td></tr>
+<tr><td>Less: FV of identifiable net assets</td><td class="n">(5,000)</td></tr>
+<tr class="tot"><td>Goodwill at acquisition</td><td class="n">960</td></tr>
+</tbody></table>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 5 marks</div>
+<table><tbody>
+<tr><td>Consideration 4,960</td><td class="n">1</td></tr>
+<tr><td>NCI share count 400</td><td class="n">1</td></tr>
+<tr><td>NCI valued at the <em>market</em> price $2.50, with reason (control premium)</td><td class="n">2</td></tr>
+<tr><td>Goodwill 960</td><td class="n">1</td></tr>
+<tr class="tot"><td>Total</td><td class="n">5</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+Valuing NCI at 400 × $3.10 = 1,240 (goodwill 1,200) is <b>the</b> designed error: the parent's price per share includes a control premium the NCI does not enjoy. When the question quotes two prices, the lower market price is for the NCI.</div>
+</div></div>
+
+<!-- ============ Q12 ============ -->
+<div class="q" id="q12">
+<div class="qhead"><h3>Question 12 — Deferred consideration across two years</h3><span class="marks">6 marks · ~11 min</span></div>
+<div class="qbody">
+<span class="tag">Present value</span><span class="tag">Unwinding</span><span class="tag">Finance cost</span>
+
+<p>On 1 January 20X5 Puffin acquired a subsidiary, agreeing to pay <b>$1,210 on 1 January 20X7</b>. Puffin's cost of capital is 10%. Puffin recorded the deferred consideration correctly at acquisition and made no further entries in either year.</p>
+
+<div class="req"><b>Required:</b> Show the amounts to be recognised for the deferred consideration in the consolidated financial statements for the years ended 31 December 20X5 and 20X6, with journals. <b>(6 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<table><thead><tr><th>Year</th><th class="n">Opening liability</th><th class="n">Unwinding @ 10% (finance cost)</th><th class="n">Closing liability</th></tr></thead>
+<tbody>
+<tr><td>20X5</td><td class="n">1,000</td><td class="n">100</td><td class="n">1,100</td></tr>
+<tr><td>20X6</td><td class="n">1,100</td><td class="n">110</td><td class="n">1,210 → settled 1 Jan 20X7</td></tr>
+</tbody></table>
+<p>PV at acquisition = 1,210 ÷ 1.10² = <b>1,000</b> — this is the amount frozen into goodwill, forever.</p>
+<div class="jrn">Each year:
+Dr  Finance costs (P/L → group RE)      100 / 110
+    Cr  Deferred consideration          100 / 110</div>
+<p>Presentation: at 31 December 20X5 the liability (1,100) is due on 1 January 20X7 — <b>non-current</b>. At 31 December 20X6 (1,210) it is due within 12 months — <b>current</b>.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 6 marks</div>
+<table><tbody>
+<tr><td>PV 1,000 using two-year discounting</td><td class="n">1½</td></tr>
+<tr><td>Unwinding 100 then 110 (on the growing balance) to finance costs</td><td class="n">2</td></tr>
+<tr><td>Goodwill uses 1,000 and is never revised for unwinding</td><td class="n">1½</td></tr>
+<tr><td>Current / non-current presentation</td><td class="n">1</td></tr>
+<tr class="tot"><td>Total</td><td class="n">6</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+(1) Year 2 unwinding is 10% × 1,100 = 110, not another 100 — the discount compounds.
+(2) The unwinding is a <b>finance cost of the parent</b>: it hits W5 only, never W2, never NCI, never goodwill.
+(3) If the reporting date in the question is mid-way (e.g. 30 June 20X5), time-apportion: 1,000 × 10% × 6/12 = 50.</div>
+</div></div>
+
+<!-- ============ Q13 ============ -->
+<div class="q" id="q13">
+<div class="qhead"><h3>Question 13 — Contingent consideration: three different aftermaths</h3><span class="marks">8 marks · ~14 min</span></div>
+<div class="qbody">
+<span class="tag">Measurement period</span><span class="tag">Remeasurement</span><span class="tag">Equity-classified</span>
+
+<p>On 1 January 20X5 Petrel acquired a subsidiary. Part of the deal was contingent consideration whose fair value at that date was <b>$600</b>. Explain the accounting at 31 December 20X5 in each independent case:</p>
+<ul class="plain">
+<li><b>(a)</b> The contingent amount is payable in cash. By year end, the subsidiary's post-acquisition performance has exceeded the targets and the fair value of the obligation is <b>$750</b>.</li>
+<li><b>(b)</b> The contingent amount is payable in cash. In November 20X5 (within the measurement period) Petrel obtained new information showing that <b>facts existing at the acquisition date</b> meant the acquisition-date fair value should have been <b>$700</b>.</li>
+<li><b>(c)</b> The contingent consideration is a <b>fixed number of Petrel's own shares</b>; its acquisition-date fair value was $600 and the shares' value has since risen.</li>
+</ul>
+
+<div class="req"><b>Required:</b> Explain, with amounts, the treatment in each case. <b>(8 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>(a) Post-acquisition events — remeasure through P/L</h4>
+<p>The change is caused by events <em>after</em> acquisition (performance). Cash-settled contingent consideration is a financial liability remeasured to fair value with changes in <b>profit or loss</b>: Dr P/L 150, Cr liability 150. <b>Goodwill is untouched.</b> In W5, group RE falls by 150.</p>
+<h4>(b) Measurement-period adjustment — restate goodwill</h4>
+<p>New information about conditions that <em>existed at the acquisition date</em>, obtained within the measurement period (maximum 12 months from acquisition), adjusts the acquisition accounting <b>retrospectively</b>: consideration becomes 700, so goodwill increases by 100. Dr Goodwill 100, Cr liability 100. Nothing in P/L.</p>
+<h4>(c) Equity-classified — never remeasured</h4>
+<p>An obligation to deliver a <b>fixed number of own shares</b> is classified as equity. Equity-classified contingent consideration is <b>not remeasured</b>; settlement is accounted for within equity. The rise in Petrel's share price is ignored.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 8 marks</div>
+<table><tbody>
+<tr><td>(a) driver = post-acquisition events; +150 to P/L; goodwill frozen</td><td class="n">3</td></tr>
+<tr><td>(b) measurement period ≤ 12 months; retrospective; goodwill +100</td><td class="n">3</td></tr>
+<tr><td>(c) fixed-for-fixed → equity; no remeasurement</td><td class="n">2</td></tr>
+<tr class="tot"><td>Total</td><td class="n">8</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+The exam decides which case you are in with a single sentence — "as a result of the subsidiary's performance since acquisition" points to (a); "information about circumstances existing at the acquisition date" points to (b). Underline that phrase before writing. Adjusting goodwill in case (a) is the classic mark-loser.</div>
+</div></div>
+
+<!-- ============ Q14 ============ -->
+<div class="q" id="q14">
+<div class="qhead"><h3>Question 14 — Acquisition-related costs: four flavours</h3><span class="marks">6 marks · ~11 min</span></div>
+<div class="qbody">
+<span class="tag">IFRS 3</span><span class="tag">Costs</span>
+
+<p>In acquiring 100% of a subsidiary on 1 January 20X5, Plover incurred: legal and due-diligence fees <b>$250</b>; costs of issuing the shares given as consideration <b>$90</b>; costs of issuing loan notes given as consideration <b>$40</b>; an allocation of the time of Plover's own M&amp;A department <b>$60</b>; and Plover intends to spend <b>$300</b> restructuring the subsidiary after acquisition (no obligation existed at the acquisition date). Plover's bookkeeper debited all $740 to goodwill.</p>
+
+<div class="req"><b>Required:</b> State the correct treatment of each amount and quantify the correction to goodwill. <b>(6 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<table><thead><tr><th>Item</th><th class="n">$</th><th>Correct treatment</th></tr></thead>
+<tbody>
+<tr><td>Legal &amp; due-diligence fees</td><td class="n">250</td><td>Expense in P/L when incurred</td></tr>
+<tr><td>Share issue costs</td><td class="n">90</td><td>Deduct from equity (share premium)</td></tr>
+<tr><td>Loan-note issue costs</td><td class="n">40</td><td>Deduct from the liability's carrying amount; amortised through the effective interest rate</td></tr>
+<tr><td>Internal department time</td><td class="n">60</td><td>Expense (an internal cost, not incremental consideration)</td></tr>
+<tr><td>Planned restructuring</td><td class="n">300</td><td>Not a liability at acquisition (no IAS 37 obligation existed); expense post-acquisition as incurred</td></tr>
+</tbody></table>
+<p><b>None</b> of the $740 belongs in goodwill; goodwill is reduced by the full 740.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 6 marks</div>
+<table><tbody>
+<tr><td>Fees and internal time expensed</td><td class="n">2</td></tr>
+<tr><td>Share issue costs to equity; debt issue costs against the liability</td><td class="n">2</td></tr>
+<tr><td>Restructuring intention is not an acquisition-date liability</td><td class="n">1½</td></tr>
+<tr><td>Goodwill reduced 740</td><td class="n">½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">6</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+A <em>planned</em> restructuring is the acquirer's intention, not the acquiree's obligation — so it fails IFRS 3's recognition condition even though real cash will be spent. Only a restructuring <b>liability that already existed in the acquiree</b> at the acquisition date (an IAS 37 constructive obligation, announced and detailed) is assumed in the acquisition accounting.</div>
+</div></div>
+
+<!-- ============ Q15 ============ -->
+<div class="q" id="q15">
+<div class="qhead"><h3>Question 15 — Margin vs mark-up: the PURP drill</h3><span class="marks">6 marks · ~11 min</span></div>
+<div class="qbody">
+<span class="tag">PURP arithmetic</span>
+
+<p>Compute the unrealised profit to eliminate in each independent case (seller identity is not needed here — only the arithmetic).</p>
+<ul class="plain">
+<li><b>(a)</b> Intra-group sales in the year $2,400 at a <b>margin of 25%</b>; one-third of the goods remain in inventory.</li>
+<li><b>(b)</b> Intra-group sales in the year $2,400 at a <b>mark-up on cost of 25%</b>; one-third of the goods remain in inventory.</li>
+<li><b>(c)</b> Closing inventory includes $780 of goods bought from a group company which invoices at <b>cost plus 30%</b>.</li>
+<li><b>(d)</b> Closing inventory includes $450 of goods bought from a group company which sells at a <b>gross margin of 20%</b>.</li>
+</ul>
+
+<div class="req"><b>Required:</b> Calculate each PURP. <b>(6 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<table><thead><tr><th></th><th>Computation</th><th class="n">PURP</th></tr></thead>
+<tbody>
+<tr><td>(a)</td><td>2,400 × 25% × ⅓ — margin applies straight to selling price</td><td class="n">200</td></tr>
+<tr><td>(b)</td><td>2,400 × 25/125 × ⅓ — mark-up must be converted to a fraction of selling price</td><td class="n">160</td></tr>
+<tr><td>(c)</td><td>780 × 30/130 — the $780 is <em>inventory value</em> (selling price of the seller), no "still held" fraction needed</td><td class="n">180</td></tr>
+<tr><td>(d)</td><td>450 × 20% — inventory value × margin</td><td class="n">90</td></tr>
+</tbody></table>
+<p>Rule of thumb: <b>margin ⇒ multiply by m%. Mark-up ⇒ multiply by m/(100+m).</b> Then ask: does the figure given represent total sales in the year (apply the fraction still held) or the closing inventory itself (use it directly)?</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 6 marks</div>
+<table><tbody>
+<tr><td>(a) 200</td><td class="n">1</td></tr>
+<tr><td>(b) 160 — mark-up fraction 25/125</td><td class="n">2</td></tr>
+<tr><td>(c) 180 — no further apportionment</td><td class="n">2</td></tr>
+<tr><td>(d) 90</td><td class="n">1</td></tr>
+<tr class="tot"><td>Total</td><td class="n">6</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+Two words, two fractions: they will phrase two adjustments differently <em>in the same paper</em> hoping you use the same fraction for both. Also watch whether the figure given is "sales during the year" (apportion) or "included in closing inventory" (don't).</div>
+</div></div>
+
+<!-- ============ Q16 ============ -->
+<div class="q" id="q16">
+<div class="qhead"><h3>Question 16 — PURP: who bears it (seller identity)</h3><span class="marks">6 marks · ~11 min</span></div>
+<div class="qbody">
+<span class="tag">Downstream vs upstream</span><span class="tag">NCI effect</span>
+
+<p>Panon owns 80% of Sanon. The unrealised profit in closing inventory from intra-group trading is <b>$120</b>. Consider two independent cases: <b>(a)</b> Panon was the seller (downstream); <b>(b)</b> Sanon was the seller (upstream).</p>
+
+<div class="req"><b>Required:</b> For each case, state where the $120 is adjusted in the consolidation workings and quantify the effect on group retained earnings and NCI. <b>(6 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<table><thead><tr><th></th><th>(a) Parent seller</th><th>(b) Subsidiary seller</th></tr></thead>
+<tbody>
+<tr><td>Where adjusted</td><td>W5 directly (deduct 120 from parent's RE)</td><td>W2, reporting-date column (reduces post-acquisition profit by 120)</td></tr>
+<tr><td>Group RE effect</td><td class="n">(120)</td><td class="n">80% × 120 = (96)</td></tr>
+<tr><td>NCI effect</td><td class="n">nil</td><td class="n">20% × 120 = (24)</td></tr>
+<tr><td>Inventory in CSOFP</td><td class="n">(120)</td><td class="n">(120)</td></tr>
+</tbody></table>
+<p>The <b>asset</b> adjustment is identical in both cases (group inventory falls 120). What changes is <b>whose equity</b> absorbs it — the profit sits in the seller's books, so it is the seller's owners who bear the elimination.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 6 marks</div>
+<table><tbody>
+<tr><td>(a) W5 only; NCI nil</td><td class="n">2</td></tr>
+<tr><td>(b) W2 reporting column; 96/24 split</td><td class="n">3</td></tr>
+<tr><td>Inventory reduced 120 in both cases</td><td class="n">1</td></tr>
+<tr class="tot"><td>Total</td><td class="n">6</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+In a CSOPL the same logic drives the NCI line: an upstream PURP reduces the subsidiary's profit used for the NCI computation; a downstream PURP does not. Q29 drills this. Ask one question of every adjustment: <em>whose books does this profit sit in?</em></div>
+</div></div>
+
+<!-- ============ Q17 ============ -->
+<div class="q" id="q17">
+<div class="qhead"><h3>Question 17 — Intra-group transfer of PPE</h3><span class="marks">7 marks · ~13 min</span></div>
+<div class="qbody">
+<span class="tag">PPE PURP</span><span class="tag">Excess depreciation</span><span class="tag">Upstream</span>
+
+<p>On 1 January 20X5 Sarga (an 80% subsidiary of Parga) sold an item of plant to Parga for <b>$900</b>. Its carrying amount in Sarga's books was <b>$700</b>, and its remaining useful life was <b>four years</b>. Both companies depreciate plant on a straight-line basis. The group's year end is 31 December 20X5.</p>
+
+<div class="req"><b>Required:</b> Calculate the adjustment required in the consolidated financial statements at 31 December 20X5, state where it goes in the workings, and give the journal. <b>(7 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<table><tbody>
+<tr><td>Profit on transfer (900 − 700)</td><td class="n">200</td></tr>
+<tr><td>Excess depreciation: 200 ÷ 4 years × 1 year</td><td class="n">(50)</td></tr>
+<tr class="tot"><td>Net unrealised profit at 31 Dec 20X5</td><td class="n">150</td></tr>
+</tbody></table>
+<p>Parga is depreciating a $900 asset; the group should be depreciating $700. Each year's depreciation therefore <em>realises</em> $50 of the profit — the elimination shrinks over the asset's life and reaches nil after four years.</p>
+<div class="jrn">Dr  Retained earnings — seller (Sarga → W2)   150
+    Cr  Property, plant and equipment           150</div>
+<p>Sarga was the seller, so the 150 is deducted in the <b>reporting-date column of W2</b>: group RE bears 80% × 150 = 120; NCI bears 20% × 150 = 30. In a CSOPL for 20X5: remove the 200 profit on disposal, and reduce depreciation (cost of sales / operating costs) by 50.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 7 marks</div>
+<table><tbody>
+<tr><td>Profit on transfer 200</td><td class="n">1</td></tr>
+<tr><td>Excess depreciation 50 added back</td><td class="n">2</td></tr>
+<tr><td>Net 150 against PPE</td><td class="n">1</td></tr>
+<tr><td>Seller = subsidiary → W2, with 120/30 split</td><td class="n">2</td></tr>
+<tr><td>Journal / CSOPL presentation</td><td class="n">1</td></tr>
+<tr class="tot"><td>Total</td><td class="n">7</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+(1) Eliminating the full 200 and forgetting the 50 depreciation add-back overstates the adjustment.
+(2) If the transfer happened mid-year, the excess depreciation is time-apportioned (e.g. 200/4 × 6/12 = 25).
+(3) Direction check: had <em>Parga</em> been the seller (downstream), the whole 150 would sit in W5 and NCI would be untouched.</div>
+</div></div>
+
+<!-- ============ Q18 ============ -->
+<div class="q" id="q18">
+<div class="qhead"><h3>Question 18 — Mid-year acquisition: net assets at the acquisition date</h3><span class="marks">6 marks · ~11 min</span></div>
+<div class="qbody">
+<span class="tag">Time apportionment</span><span class="tag">One-off items</span>
+
+<p>Prax acquired 75% of Strix on <b>1 October 20X5</b>. Strix's retained earnings were $7,200 at 1 January 20X5 and its profit for the year ended 31 December 20X5 was <b>$2,400</b>. That profit includes a <b>$400 gain on a property disposal completed in February 20X5</b>; apart from this, profit accrued evenly. Strix paid no dividends.</p>
+
+<div class="req"><b>Required:</b> Calculate Strix's retained earnings at the acquisition date, and the post-acquisition profit for the consolidation workings. <b>(6 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<table><tbody>
+<tr><td>Retained earnings, 1 January 20X5</td><td class="n">7,200</td></tr>
+<tr><td>One-off disposal gain (arose pre-acquisition, February)</td><td class="n">400</td></tr>
+<tr><td>Underlying profit to 30 September: (2,400 − 400) × 9/12</td><td class="n">1,500</td></tr>
+<tr class="tot"><td>Retained earnings at 1 October 20X5</td><td class="n">9,100</td></tr>
+</tbody></table>
+<p>Post-acquisition profit = RE at 31 Dec (7,200 + 2,400 = 9,600) − 9,100 = <b>500</b> — equivalently (2,400 − 400) × 3/12. Only the underlying stream is time-apportioned; the one-off gain is anchored to the date it occurred.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 6 marks</div>
+<table><tbody>
+<tr><td>Stripping the one-off item before apportioning</td><td class="n">2</td></tr>
+<tr><td>9/12 of the underlying 2,000</td><td class="n">1½</td></tr>
+<tr><td>Adding the 400 back to the pre-acquisition side</td><td class="n">1½</td></tr>
+<tr><td>RE at acquisition 9,100 / post-acq 500</td><td class="n">1</td></tr>
+<tr class="tot"><td>Total</td><td class="n">6</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+The lazy answer 7,200 + 9/12 × 2,400 = 9,000 spreads the February gain across the whole year, pushing $100 of pre-acquisition profit into post-acquisition — which then inflates NCI, W5 and deflates goodwill. Whenever the examiner mentions a dated one-off item together with "profits accrued evenly <em>otherwise</em>", this drill is the reason.</div>
+</div></div>
+
+<!-- ============ Q19 ============ -->
+<div class="q" id="q19">
+<div class="qhead"><h3>Question 19 — Fair value adjustments at the reporting date: the four classics</h3><span class="marks">8 marks · ~14 min</span></div>
+<div class="qbody">
+<span class="tag">FVA table</span><span class="tag">W2 mechanics</span>
+
+<p>Prium acquired 70% of Sorbus on 1 January 20X5. At that date Sorbus's carrying amounts equalled fair values <b>except</b>:</p>
+<ul class="plain">
+<li>Plant: fair value <b>$800 above</b> carrying amount; remaining life four years;</li>
+<li>Inventory: fair value <b>$150 above</b> cost; all sold by 31 December 20X5;</li>
+<li>An internally generated <b>brand</b>, not recognised by Sorbus, with a reliable fair value of <b>$1,000</b> and a ten-year life;</li>
+<li>A <b>contingent liability</b> disclosed by Sorbus with a fair value of <b>$200</b>, unchanged and unsettled at year end.</li>
+</ul>
+
+<div class="req"><b>Required:</b> Set out the fair-value rows of W2 at acquisition and at 31 December 20X5, and state the effect of each item on post-acquisition profit and on the CSOFP. <b>(8 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>W2 extract — fair value adjustments</h4>
+<table><thead><tr><th></th><th class="n">At acquisition</th><th class="n">At 31 Dec 20X5</th><th class="n">Post-acq movement</th></tr></thead>
+<tbody>
+<tr><td>Plant uplift</td><td class="n">800</td><td class="n">600</td><td class="n">(200) extra depreciation</td></tr>
+<tr><td>Inventory uplift</td><td class="n">150</td><td class="n">–</td><td class="n">(150) released to COS on sale</td></tr>
+<tr><td>Brand</td><td class="n">1,000</td><td class="n">900</td><td class="n">(100) amortisation</td></tr>
+<tr><td>Contingent liability</td><td class="n">(200)</td><td class="n">(200)</td><td class="n">–</td></tr>
+<tr class="tot"><td>Net FVA</td><td class="n">1,750</td><td class="n">1,300</td><td class="n">(450)</td></tr>
+</tbody></table>
+<p>Effects: acquisition-column total (+1,750) raises net assets at acquisition, so it <b>reduces goodwill</b>. The post-acquisition drag of 450 reduces post-acquisition profit — shared 70/30 between W5 and W4. In the CSOFP: PPE +600, intangibles +900, provisions +200; inventory shows no uplift (sold).</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 8 marks</div>
+<table><tbody>
+<tr><td>Plant 800 → 600 with 200 depreciation</td><td class="n">2</td></tr>
+<tr><td>Inventory uplift fully released on sale</td><td class="n">2</td></tr>
+<tr><td>Brand recognised (IFRS 3 overrides IAS 38's internal-generation ban for the acquirer) and amortised</td><td class="n">2</td></tr>
+<tr><td>Contingent liability recognised at FV, no post-acq movement</td><td class="n">1</td></tr>
+<tr><td>Direction of each effect (goodwill vs post-acq profit)</td><td class="n">1</td></tr>
+<tr class="tot"><td>Total</td><td class="n">8</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+(1) The inventory uplift increases <em>cost of sales</em> when sold — candidates love leaving it in both columns.
+(2) The brand is recognisable in the consolidation even though Sorbus could never recognise it — acquisition changes the recognition test.
+(3) Every FVA row belongs to the <b>subsidiary</b>, so every post-acquisition movement is shared with NCI. FVA depreciation never goes straight to W5.</div>
+</div></div>
+
+<!-- ============ Q20 ============ -->
+<div class="q" id="q20">
+<div class="qhead"><h3>Question 20 — The acquiree's contingent liability: IFRS 3's exception</h3><span class="marks">5 marks · ~9 min</span></div>
+<div class="qbody">
+<span class="tag">IFRS 3 vs IAS 37</span>
+
+<p>At the date Pavon acquired Selva, Selva was defending a customer lawsuit. Selva had (correctly, under IAS 37) only <em>disclosed</em> the case, because an outflow was possible but not probable. The fair value of the obligation at the acquisition date was reliably measured at <b>$300</b>. At the year end the case was unresolved and an IAS 37 "best estimate" would still be nil.</p>
+
+<div class="req"><b>Required:</b> Explain the treatment in the consolidated financial statements at acquisition and at the year end. <b>(5 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<p><b>At acquisition</b> — IFRS 3 overrides IAS 37's "probable outflow" test: a contingent liability of the acquiree is recognised if it is a <b>present obligation arising from a past event</b> and its <b>fair value can be measured reliably</b> — even if outflow is not probable. So the consolidation recognises a liability of 300, which reduces the fair value of identifiable net assets and therefore <b>increases goodwill</b> by 300.</p>
+<p><b>Subsequently</b> — measured at the <b>higher of</b> (a) the IAS 37 amount (here nil) and (b) the amount initially recognised less, where appropriate, cumulative income recognised under IFRS 15 principles. Higher of nil and 300 = <b>300 stays on the books</b> until settled or expired — it is not released just because outflow remains improbable.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 5 marks</div>
+<table><tbody>
+<tr><td>IFRS 3 recognition despite IAS 37 non-recognition, conditions stated</td><td class="n">2</td></tr>
+<tr><td>Effect: FVNA down, goodwill up 300</td><td class="n">1</td></tr>
+<tr><td>Subsequent "higher of" rule; liability retained at 300</td><td class="n">2</td></tr>
+<tr class="tot"><td>Total</td><td class="n">5</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+Releasing the 300 to P/L at the first year end because "the outflow is not probable" reverses the very exception being examined. Also: this exception applies only to liabilities <em>of the acquiree assumed in the combination</em> — the acquirer's own contingencies stay under IAS 37.</div>
+</div></div>
+
+<!-- ============ Q21 ============ -->
+<div class="q" id="q21">
+<div class="qhead"><h3>Question 21 — Deferred tax on fair value adjustments</h3><span class="marks">7 marks · ~13 min</span></div>
+<div class="qbody">
+<span class="tag">IAS 12</span><span class="tag">W2 with tax</span>
+
+<p>Prax acquired 80% of Sintra on 1 January 20X5, when the fair value adjustments were: plant <b>+$1,000</b> (five-year remaining life) and a contingent liability of <b>$400</b> (still outstanding, unchanged, at the year end). The tax rate is <b>20%</b>. The tax base of each item equals the amounts in Sintra's own books (no tax deduction arises for the contingent liability until paid, when it will be deductible).</p>
+
+<div class="req"><b>Required:</b> Calculate the deferred tax recognised on the fair value adjustments at acquisition and at 31 December 20X5, and show the W2 rows. <b>(7 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>Deferred tax on the FVAs</h4>
+<table><thead><tr><th></th><th class="n">At acquisition</th><th class="n">At 31 Dec 20X5</th></tr></thead>
+<tbody>
+<tr><td>Plant uplift (taxable temporary difference)</td><td class="n">1,000</td><td class="n">800</td></tr>
+<tr><td>Contingent liability (deductible temporary difference)</td><td class="n">(400)</td><td class="n">(400)</td></tr>
+<tr class="sub"><td>Net temporary difference</td><td class="n">600</td><td class="n">400</td></tr>
+<tr class="tot"><td>Deferred tax liability @ 20%</td><td class="n">(120)</td><td class="n">(80)</td></tr>
+</tbody></table>
+<h4>W2 extract</h4>
+<table><thead><tr><th></th><th class="n">At acquisition</th><th class="n">At reporting date</th></tr></thead>
+<tbody>
+<tr><td>FVA — plant</td><td class="n">1,000</td><td class="n">800</td></tr>
+<tr><td>FVA — contingent liability</td><td class="n">(400)</td><td class="n">(400)</td></tr>
+<tr><td>Deferred tax on FVAs</td><td class="n">(120)</td><td class="n">(80)</td></tr>
+</tbody></table>
+<p>Net assets at acquisition include the −120, so goodwill is <b>higher</b> by 120 than it would be ignoring tax. Post-acquisition: extra depreciation (200) is partly offset by the deferred tax credit of +40 — the after-tax drag on post-acquisition profit is 160, shared 80/20.</p>
+<p><b>No deferred tax is recognised on goodwill itself</b> — IAS 12's initial-recognition exemption, because goodwill is a residual and taxing it would gross itself up in a circle.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 7 marks</div>
+<table><tbody>
+<tr><td>Temporary differences identified with directions (taxable / deductible)</td><td class="n">2</td></tr>
+<tr><td>DT (120) at acquisition inside W2 → goodwill effect</td><td class="n">2</td></tr>
+<tr><td>Year-end DT (80); +40 credit through post-acquisition profit</td><td class="n">2</td></tr>
+<tr><td>No deferred tax on goodwill (exemption)</td><td class="n">1</td></tr>
+<tr class="tot"><td>Total</td><td class="n">7</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+The deferred tax rows live in <b>both</b> W2 columns and move as the FVAs move. Computing tax only at acquisition (or only at the year end) breaks the post-acquisition profit figure by 40 — and the error then propagates into W4 and W5 (the own-figure rule will save the later marks only if the W2 method is visible).</div>
+</div></div>
+
+<!-- ============ Q22 ============ -->
+<div class="q" id="q22">
+<div class="qhead"><h3>Question 22 — Goodwill impairment: full vs proportionate NCI, side by side</h3><span class="marks">8 marks · ~14 min</span></div>
+<div class="qbody">
+<span class="tag">IAS 36</span><span class="tag">Notional gross-up</span>
+
+<p>Prism owns 75% of Stellar, which is a single cash-generating unit. At 31 December 20X5 the CGU's identifiable net assets are <b>$8,000</b> and its recoverable amount is <b>$9,200</b>. Consider two independent policies:</p>
+<ul class="plain">
+<li><b>Case A</b> — NCI measured at fair value; recognised goodwill is <b>$2,000</b>.</li>
+<li><b>Case B</b> — NCI measured at the proportionate share of net assets; recognised goodwill is <b>$1,500</b>.</li>
+</ul>
+
+<div class="req"><b>Required:</b> Compute the impairment recognised and its allocation in each case. <b>(8 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<h4>Case A — full goodwill: compare directly</h4>
+<table><tbody>
+<tr><td>Carrying amount of CGU (8,000 + 2,000)</td><td class="n">10,000</td></tr>
+<tr><td>Recoverable amount</td><td class="n">(9,200)</td></tr>
+<tr class="tot"><td>Impairment — all against goodwill</td><td class="n">800</td></tr>
+</tbody></table>
+<p>Goodwill 2,000 → 1,200. Because NCI is at fair value, the goodwill (and its impairment) belongs to both owners: W5 takes 75% × 800 = <b>600</b>; W4 takes 25% × 800 = <b>200</b>.</p>
+<h4>Case B — proportionate goodwill: gross up first</h4>
+<table><tbody>
+<tr><td>Notional goodwill: 1,500 ÷ 75%</td><td class="n">2,000</td></tr>
+<tr><td>Carrying amount for the test (8,000 + 2,000)</td><td class="n">10,000</td></tr>
+<tr><td>Recoverable amount</td><td class="n">(9,200)</td></tr>
+<tr class="sub"><td>Notional impairment</td><td class="n">800</td></tr>
+<tr class="tot"><td>Recognised: 75% × 800</td><td class="n">600</td></tr>
+</tbody></table>
+<p>Goodwill 1,500 → 900. Only the parent's share of goodwill exists on the books, so only the parent's share of the impairment is recognised — all <b>600 to W5, NCI untouched</b>.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 8 marks</div>
+<table><tbody>
+<tr><td>Case A: CGU comparison, 800 to goodwill</td><td class="n">2</td></tr>
+<tr><td>Case A: 600/200 allocation with reason</td><td class="n">2</td></tr>
+<tr><td>Case B: gross-up to 2,000 for the test</td><td class="n">2</td></tr>
+<tr><td>Case B: recognise 600 only; NCI unaffected</td><td class="n">2</td></tr>
+<tr class="tot"><td>Total</td><td class="n">8</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+(1) In Case B, testing against unadjusted goodwill (8,000 + 1,500 = 9,500 vs 9,200 → 300) understates the impairment — the gross-up exists precisely to make the test whole.
+(2) Impairment hits <b>goodwill first</b>, then other CGU assets pro-rata; here goodwill absorbs it all.
+(3) Memory hook: <em>fair-value NCI shares the pain; proportionate NCI feels no pain.</em></div>
+</div></div>
+
+<!-- ============ Q23 ============ -->
+<div class="q" id="q23">
+<div class="qhead"><h3>Question 23 — Intra-group dividends</h3><span class="marks">6 marks · ~11 min</span></div>
+<div class="qbody">
+<span class="tag">Declared, unpaid</span><span class="tag">NCI payable</span>
+
+<p>Shortly before its 31 December 20X5 year end, Selia (a 70% subsidiary of Pelia) <b>declared</b> a dividend of <b>$500</b>, unpaid at the year end. Selia recorded Dr retained earnings 500 / Cr dividend payable 500. Pelia has recorded <b>nothing</b>.</p>
+
+<div class="req"><b>Required:</b> State the entries needed for the consolidated statement of financial position, and how dividends from Selia appear in the consolidated statement of profit or loss. <b>(6 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<p><b>Step 1 — complete Pelia's books.</b> Pelia is entitled to 70% × 500 = 350: Dr dividend receivable 350 / Cr dividend income (P/L → retained earnings) 350.</p>
+<p><b>Step 2 — eliminate the intra-group portion.</b> Receivable 350 against payable 350 — both disappear from the CSOFP.</p>
+<p><b>Step 3 — what remains.</b> A dividend payable of <b>150 to the NCI</b> stays as a genuine group liability to outsiders. In W2/W4 note that Selia's closing RE is already after the 500 distribution, and W4's NCI balance is correspondingly lower — do not add the 150 back.</p>
+<p><b>CSOPL.</b> Dividend income from a subsidiary <b>never appears</b> in the consolidated P/L — the group cannot earn income from itself; Selia's underlying profits are already consolidated line by line. (Pelia's own dividends to its shareholders are an equity movement, shown in the SOCIE, not an expense.)</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 6 marks</div>
+<table><tbody>
+<tr><td>Accruing the parent's 350 first (symmetry before elimination)</td><td class="n">2</td></tr>
+<tr><td>Eliminating 350 receivable/payable</td><td class="n">1</td></tr>
+<tr><td>150 remains payable to NCI</td><td class="n">1½</td></tr>
+<tr><td>No intra-group dividend income in the CSOPL</td><td class="n">1½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">6</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+(1) Eliminating the whole 500 payable deletes a real liability to outside shareholders.
+(2) One-sided recording is the norm in these questions — always make the books symmetrical <em>before</em> eliminating.
+(3) Contrast with an <b>associate</b>: there, the dividend received is deducted from the investment's carrying amount (Q26), not eliminated against a payable.</div>
+</div></div>
+
+<!-- ============ Q24 ============ -->
+<div class="q" id="q24">
+<div class="qhead"><h3>Question 24 — Current accounts: cash in transit and goods in transit</h3><span class="marks">7 marks · ~13 min</span></div>
+<div class="qbody">
+<span class="tag">Reconciliation</span><span class="tag">In-transit items</span><span class="tag">PURP on GIT</span>
+
+<p>At 31 December 20X5 Prion's receivable from its 80% subsidiary Skua is <b>$640</b>; Skua's payable to Prion is <b>$590</b>. The difference is explained by: <b>(i)</b> a cheque for <b>$20</b> sent by Skua on 30 December, received by Prion in January; and <b>(ii)</b> goods invoiced by Prion at <b>$30</b> (at a mark-up of 25% on cost) despatched on 31 December and received by Skua in January.</p>
+
+<div class="req"><b>Required:</b> Show the adjustments to reconcile and eliminate the current accounts, and any unrealised profit. <b>(7 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<p>Convention: record in-transit items as if they had <b>arrived</b> — push the group to the position it will be in days later.</p>
+<div class="jrn">(i) Cash in transit:
+Dr  Cash                              20
+    Cr  Receivables (Prion's balance) 20    → receivable now 620
+
+(ii) Goods in transit (record in Skua as received):
+Dr  Inventories (goods in transit)    30
+    Cr  Payables (Skua's balance)     30    → payable now 620
+
+Eliminate the agreed balances:
+Dr  Payables                         620
+    Cr  Receivables                  620</div>
+<p><b>PURP on the goods in transit</b> — Prion (parent) was the seller and the goods are still in the group: 30 × 25/125 = <b>6</b>, deducted in W5 and from inventory. Group inventory therefore rises by the <em>cost</em> of the in-transit goods: 30 − 6 = 24.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 7 marks</div>
+<table><tbody>
+<tr><td>Cash in transit adjustment (cash up, receivable down)</td><td class="n">1½</td></tr>
+<tr><td>Goods in transit into inventory and payables</td><td class="n">1½</td></tr>
+<tr><td>Balances agreed at 620 and eliminated in full</td><td class="n">1½</td></tr>
+<tr><td>PURP 6 on mark-up basis, parent side (W5)</td><td class="n">2</td></tr>
+<tr><td>Net inventory effect +24</td><td class="n">½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">7</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+(1) Eliminating 640 against 590 and dumping $50 in a suspense line scores almost nothing — reconcile first, then eliminate.
+(2) The GIT inventory arrives at <em>invoiced</em> value, so it carries its own PURP even though the buyer never booked it.
+(3) Direction discipline: adjust the company that <em>hasn't yet recorded</em> the item (the recipient), never the sender.</div>
+</div></div>
+
+<!-- ============ Q25 ============ -->
+<div class="q" id="q25">
+<div class="qhead"><h3>Question 25 — Intra-group loan notes and interest</h3><span class="marks">6 marks · ~11 min</span></div>
+<div class="qbody">
+<span class="tag">One-sided accrual</span><span class="tag">NCI effect</span>
+
+<p>On 1 July 20X5 Petra lent its 70% subsidiary Sled <b>$2,000</b> in 6% loan notes, interest payable annually in arrears. At 31 December 20X5 Petra has accrued interest receivable of <b>$60</b> and recognised it as income. <b>Sled has accrued nothing.</b></p>
+
+<div class="req"><b>Required:</b> State the adjustments for the consolidated financial statements and the effect on NCI. <b>(6 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<div class="jrn">Step 1 — complete Sled's books (2,000 × 6% × 6/12):
+Dr  Finance costs (Sled's P/L)        60
+    Cr  Interest payable              60
+
+Step 2 — eliminate intra-group items:
+Dr  6% loan notes (liability)      2,000
+    Cr  Loan receivable            2,000
+Dr  Interest payable                  60
+    Cr  Interest receivable           60
+CSOPL: cancel interest income 60 against finance cost 60.</div>
+<p><b>NCI effect:</b> the missing accrual sits in the <b>subsidiary</b>, so Sled's profit falls by 60 in the W2 reporting column: NCI absorbs 30% × 60 = <b>18</b>; group RE absorbs 70% × 60 = 42 — but W5 also loses Petra's 60 of income on elimination and regains it as Sled's expense is eliminated, netting to nil <em>for the group as a whole</em>: total group profit is unchanged by the elimination itself; only the missing accrual (a real expense) reduces it.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 6 marks</div>
+<table><tbody>
+<tr><td>Time-apportioned accrual 60 into Sled</td><td class="n">2</td></tr>
+<tr><td>Loan 2,000 eliminated both sides</td><td class="n">1</td></tr>
+<tr><td>Interest receivable/payable and income/expense eliminated</td><td class="n">1½</td></tr>
+<tr><td>NCI down 18 (expense belongs to the sub)</td><td class="n">1½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">6</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+Half a year's interest, not a full year — the loan started 1 July. And the elimination itself never changes group profit or NCI; it is the <em>correction of the missing accrual</em> that does. Confusing those two effects is how candidates double-count.</div>
+</div></div>
+
+<!-- ============ Q26 ============ -->
+<div class="q" id="q26">
+<div class="qhead"><h3>Question 26 — Investment in associate: the full build-up</h3><span class="marks">7 marks · ~13 min</span></div>
+<div class="qbody">
+<span class="tag">IAS 28</span><span class="tag">Equity method</span><span class="tag">Upstream PURP</span>
+
+<p>On 1 May 20X5 Palma paid <b>$2,500</b> for 35% of Aster, gaining significant influence. Aster's profit for the year ended 31 December 20X5 was <b>$1,200</b>, accruing evenly. In December Aster paid a dividend of <b>$300</b> (total). During the post-acquisition period Aster sold goods to Palma for <b>$400 at a margin of 20%</b>; half remain in Palma's inventory at the year end. The investment's recoverable amount at 31 December 20X5 was $2,700.</p>
+
+<div class="req"><b>Required:</b> Calculate the carrying amount of the investment in associate at 31 December 20X5 and the amount in the consolidated statement of profit or loss. <b>(7 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<table><tbody>
+<tr><td>Cost</td><td class="n">2,500</td></tr>
+<tr><td>Share of post-acquisition profit: 35% × 1,200 × 8/12</td><td class="n">280</td></tr>
+<tr><td>Dividend received: 35% × 300</td><td class="n">(105)</td></tr>
+<tr><td>PURP (upstream, associate the seller): 400 × 20% × ½ × 35%</td><td class="n">(14)</td></tr>
+<tr class="tot"><td>Investment in associate, 31 Dec 20X5</td><td class="n">2,661</td></tr>
+</tbody></table>
+<p>Impairment check: recoverable 2,700 &gt; 2,661 — none. <b>CSOPL line:</b> "Share of profit of associate" = 280 − 14 = <b>266</b>, one line, after operating profit. The dividend never appears as income — it is a return <em>of</em> the investment, reducing its carrying amount.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 7 marks</div>
+<table><tbody>
+<tr><td>8/12 time apportionment of the profit share</td><td class="n">2</td></tr>
+<tr><td>Dividend deducted from carrying amount, not income</td><td class="n">1½</td></tr>
+<tr><td>PURP restricted to the 35% share</td><td class="n">2</td></tr>
+<tr><td>Impairment comparison; single-line CSOPL presentation 266</td><td class="n">1½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">7</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+(1) Associates are <b>never</b> consolidated line by line and their balances with the group are <b>not eliminated</b> — only the profit share and PURP adjustments apply.
+(2) The associate PURP is always restricted to the investor's % — whether upstream or downstream.
+(3) Booking the 105 dividend as income <em>and</em> taking 280 of profit share double-counts.</div>
+</div></div>
+
+<!-- ============ Q27 ============ -->
+<div class="q" id="q27">
+<div class="qhead"><h3>Question 27 — Subsidiary, associate or joint arrangement? (written)</h3><span class="marks">8 marks · ~14 min</span></div>
+<div class="qbody">
+<span class="tag">IFRS 10 · IFRS 11 · IAS 28</span><span class="tag">Classification</span>
+
+<p>Classify each independent investment held by Panta, and state the accounting treatment:</p>
+<ul class="plain">
+<li><b>(a)</b> 45% of Vela's voting shares. Panta also holds <b>currently exercisable, deeply in-the-money options</b> over a further 10%. The remaining shares are dispersed among thousands of small holders who rarely vote.</li>
+<li><b>(b)</b> 50% of Wexa, a separate company. A shareholders' agreement requires <b>unanimous consent</b> of Panta and the other 50% holder for all relevant activities; each party has rights only to Wexa's <b>net assets</b>.</li>
+<li><b>(c)</b> A contractual arrangement (no separate entity) under which Panta and another party jointly operate a pipeline, each having <b>direct rights to the assets and obligations for the liabilities</b>.</li>
+<li><b>(d)</b> 25% of Yara with a seat on the board; another shareholder holds 60% and controls Yara.</li>
+</ul>
+
+<div class="req"><b>Required:</b> Classify each investment with reasons, and state the accounting. <b>(8 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<p><b>(a) Subsidiary.</b> Control (IFRS 10) needs power over relevant activities, exposure to variable returns, and the ability to use the power to affect returns. Substantive potential voting rights count: 45% + exercisable in-the-money options over 10% gives Panta the current ability to direct Vela, reinforced by dispersed passive holders. <b>Consolidate</b> line by line.</p>
+<p><b>(b) Joint venture.</b> Joint control exists (contractually agreed unanimous consent). The vehicle is separate and the parties' rights are to <b>net assets</b> → joint venture (IFRS 11), accounted for by the <b>equity method</b> (IAS 28). Proportionate consolidation is prohibited.</p>
+<p><b>(c) Joint operation.</b> Joint control with direct rights to assets and obligations for liabilities → each operator recognises <b>its share of the assets, liabilities, revenue and expenses</b>, line by line, in its own and consolidated statements.</p>
+<p><b>(d) Associate.</b> 25% creates a presumption of significant influence (≥ 20%), supported by board representation; someone else's control does not preclude Panta's significant influence. <b>Equity method.</b></p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 8 marks</div>
+<table><tbody>
+<tr><td>(a) control via substantive potential voting rights → consolidate</td><td class="n">2½</td></tr>
+<tr><td>(b) joint control + net-asset rights → JV, equity method</td><td class="n">2</td></tr>
+<tr><td>(c) joint operation → share of assets/liabilities</td><td class="n">2</td></tr>
+<tr><td>(d) significant influence presumption → associate</td><td class="n">1½</td></tr>
+<tr class="tot"><td>Total</td><td class="n">8</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+(1) Control is about <b>power, not percentage</b> — 45% can control and 60% can fail to (e.g. contractual barriers). State the three-element definition, then apply it.
+(2) The 50:50 split alone doesn't make a joint arrangement — the <em>contractual unanimity</em> does.
+(3) "Joint venture → proportionate consolidation" was abolished by IFRS 11; writing it flags an out-of-date candidate.</div>
+</div></div>
+
+<!-- ============ Q28 ============ -->
+<div class="q" id="q28">
+<div class="qhead"><h3>Question 28 — The W5 master working: everything at once</h3><span class="marks">8 marks · ~14 min</span></div>
+<div class="qbody">
+<span class="tag">Group retained earnings</span><span class="tag">Synthesis</span>
+
+<p>Extract the group retained earnings at 31 December 20X5 from the following. Ponto's own retained earnings are <b>$30,000</b>. Ponto owns: <b>80% of Sub A</b> (post-acquisition profits $3,000); <b>60% of Sub B</b> (post-acquisition <b>losses</b> $1,500); and <b>25% of Associate C</b> (post-acquisition profits $800). Further:</p>
+<ul class="plain">
+<li>Ponto (as seller) has unrealised profit of <b>$120</b> in Sub A's inventory;</li>
+<li>Goodwill of Sub B is impaired by <b>$350</b>; NCI in Sub B is measured on the <b>proportionate</b> basis;</li>
+<li>Unwinding of the discount on deferred consideration for Sub A in the year: <b>$90</b>;</li>
+<li>Cash-settled contingent consideration for Sub B was remeasured <b>upwards by $60</b> at the year end (post-acquisition performance).</li>
+</ul>
+
+<div class="req"><b>Required:</b> Compute group retained earnings. <b>(8 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<table><tbody>
+<tr><td>Ponto's retained earnings</td><td class="n">30,000</td></tr>
+<tr><td>PURP — parent the seller</td><td class="n">(120)</td></tr>
+<tr><td>Unwinding of discount (finance cost)</td><td class="n">(90)</td></tr>
+<tr><td>Contingent consideration remeasurement (P/L)</td><td class="n">(60)</td></tr>
+<tr><td>Goodwill impairment — proportionate NCI → 100% to parent</td><td class="n">(350)</td></tr>
+<tr><td>Sub A: 80% × 3,000</td><td class="n">2,400</td></tr>
+<tr><td>Sub B: 60% × (1,500)</td><td class="n">(900)</td></tr>
+<tr><td>Associate C: 25% × 800</td><td class="n">200</td></tr>
+<tr class="tot"><td>Group retained earnings</td><td class="n">31,080</td></tr>
+</tbody></table>
+<p>Losses consolidate exactly like profits — the parent takes its 60% share of Sub B's loss. NCI absorbs its 40% share (IFRS 10 allows NCI to go into deficit).</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 8 marks</div>
+<table><tbody>
+<tr><td>Parent RE as the base</td><td class="n">½</td></tr>
+<tr><td>Each parent-side deduction (PURP, unwinding, remeasurement)</td><td class="n">3</td></tr>
+<tr><td>Impairment 100% to parent under proportionate NCI</td><td class="n">1½</td></tr>
+<tr><td>Shares of A's profit, B's loss, C's profit</td><td class="n">3</td></tr>
+<tr class="tot"><td>Total</td><td class="n">8</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+This is the whole game in one table: <b>parent-side items in full; subsidiary/associate results by percentage; impairment split by NCI policy</b>. If any of the eight rows surprised you, go back to the drill that owns it (Q16, Q12, Q13, Q22).</div>
+</div></div>
+
+<!-- ============ Q29 ============ -->
+<div class="q" id="q29">
+<div class="qhead"><h3>Question 29 — CSOPL NCI: which adjustments touch it (decision drill)</h3><span class="marks">7 marks · ~13 min</span></div>
+<div class="qbody">
+<span class="tag">NCI in profit</span><span class="tag">Decision table</span>
+
+<p>Prax owns 80% of Strand (owned all year; NCI at fair value). Strand's profit after tax for 20X5 is <b>$2,250</b>. The consolidation involves: <b>(a)</b> PURP of $250 — Prax the seller; <b>(b)</b> PURP of $100 — Strand the seller; <b>(c)</b> extra depreciation of $150 on the fair-value uplift of Strand's plant; <b>(d)</b> goodwill impairment of $200; <b>(e)</b> unwinding of $40 on Prax's deferred consideration; <b>(f)</b> a management fee of $300 charged by Prax to Strand.</p>
+
+<div class="req"><b>Required:</b> Calculate the profit attributable to the NCI. <b>(7 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<table><thead><tr><th>Adjustment</th><th>Touches NCI?</th><th class="n">$</th></tr></thead>
+<tbody>
+<tr><td>Strand's profit after tax</td><td></td><td class="n">2,250</td></tr>
+<tr><td>(a) PURP, parent seller</td><td>✗ — parent's profit</td><td class="n">–</td></tr>
+<tr><td>(b) PURP, sub seller</td><td>✓</td><td class="n">(100)</td></tr>
+<tr><td>(c) FVA depreciation (sub's asset)</td><td>✓</td><td class="n">(150)</td></tr>
+<tr><td>(d) Impairment — NCI at fair value</td><td>✓</td><td class="n">(200)</td></tr>
+<tr><td>(e) Unwinding — parent's liability</td><td>✗</td><td class="n">–</td></tr>
+<tr><td>(f) Management fee — eliminates both sides, net nil; already in Strand's 2,250</td><td>✗</td><td class="n">–</td></tr>
+<tr class="sub"><td>Adjusted subsidiary profit</td><td></td><td class="n">1,800</td></tr>
+<tr class="tot"><td>NCI: 20% × 1,800</td><td></td><td class="n">360</td></tr>
+</tbody></table>
+<p>Had NCI been proportionate, the impairment would bypass NCI: 20% × 2,000 = 400.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 7 marks</div>
+<table><tbody>
+<tr><td>Each of the six classifications (✓/✗ with reason)</td><td class="n">6 × 1 = 6</td></tr>
+<tr><td>NCI 360</td><td class="n">1</td></tr>
+<tr class="tot"><td>Total</td><td class="n">7</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+The NCI line is where the CSOPL question hides half its difficulty. Filter test for every adjustment: <em>does it change the subsidiary's own profit as the group measures it?</em> Seller-side PURPs, FVA depreciation/amortisation, sub-side missing accruals, and (FV-NCI only) impairment do. Parent-side finance items and symmetric eliminations never do.</div>
+</div></div>
+
+<!-- ============ Q30 ============ -->
+<div class="q" id="q30">
+<div class="qhead"><h3>Question 30 — NCI measurement choice and its consequences (written)</h3><span class="marks">6 marks · ~11 min</span></div>
+<div class="qbody">
+<span class="tag">Policy choice</span><span class="tag">Full vs partial goodwill</span>
+
+<p>Priam acquired 80% of Sidon for <b>$9,200</b> when the fair value of Sidon's identifiable net assets was <b>$8,500</b> and the fair value of the NCI was <b>$2,150</b>.</p>
+
+<div class="req"><b>Required:</b> Calculate goodwill under both NCI measurement bases and explain the consequences of the choice. <b>(6 marks)</b></div>
+
+<span class="sol-label">Ideal solution</span>
+
+<div class="wk">
+<table><thead><tr><th></th><th class="n">NCI at fair value</th><th class="n">NCI proportionate</th></tr></thead>
+<tbody>
+<tr><td>Consideration</td><td class="n">9,200</td><td class="n">9,200</td></tr>
+<tr><td>NCI</td><td class="n">2,150</td><td class="n">20% × 8,500 = 1,700</td></tr>
+<tr><td>Less: FVNA</td><td class="n">(8,500)</td><td class="n">(8,500)</td></tr>
+<tr class="tot"><td>Goodwill</td><td class="n">2,850 (full)</td><td class="n">2,400 (parent's only)</td></tr>
+</tbody></table>
+<p>The difference, 450 = 2,150 − 1,700, is precisely the <b>goodwill attributable to the NCI</b>.</p>
+<p><b>Consequences.</b> (1) The choice is available <b>transaction by transaction</b>, not a blanket policy. (2) Full goodwill shows larger goodwill and a larger NCI; future impairments are shared with NCI (Q22). Under the proportionate basis, impairments are tested on a grossed-up figure but recognised only for the parent's share, all against group RE. (3) The choice has <b>no effect</b> on identifiable net assets, on post-acquisition profit, or on the parent's share of it — only on goodwill, NCI, and how impairment is later borne.</p>
+</div>
+
+<div class="ms"><div class="ms-h">Marking guideline — 6 marks</div>
+<table><tbody>
+<tr><td>Both goodwill figures</td><td class="n">2</td></tr>
+<tr><td>450 identified as NCI's goodwill</td><td class="n">1</td></tr>
+<tr><td>Per-transaction choice</td><td class="n">1</td></tr>
+<tr><td>Impairment / balance-size consequences</td><td class="n">2</td></tr>
+<tr class="tot"><td>Total</td><td class="n">6</td></tr>
+</tbody></table></div>
+
+<div class="trap"><b>⚑ Examiner's traps</b>
+"Fair value of the NCI" is <b>not</b> 20% of the price Priam paid per share — that would embed a control premium the NCI doesn't have (Q11). And whichever basis a full question specifies, read it twice: the entire W3/W4/impairment chain depends on it.</div>
+</div></div>
+
+<h2 class="sec">Appendix — the full-marks battle plan</h2>
+<p class="lede">A 25-mark consolidation is a production line. Run it in the same order every time.</p>
+
+<div class="method">
+<h3>Order of attack (≈ 45 minutes)</h3>
+<ol>
+<li><b>Read the requirement first</b>, then skim the notes and label each one with its destination in the margin: <em>W2, W3, W5, elim, both statements</em>. (3 min)</li>
+<li><b>W1</b> — structure, percentages, dates, months owned. (1 min)</li>
+<li><b>Set up the W2 skeleton</b> with both date columns before processing anything — every FVA and sub-side adjustment now has a home. (2 min)</li>
+<li><b>Process the notes one by one</b>, ticking each as it lands in a working. Never process a note "in your head" — write it. (15 min)</li>
+<li><b>W3 → W4 → W5</b> in that order; each feeds the next. (8 min)</li>
+<li><b>Assemble the statement</b>: 100% of parent + sub line by line, adjusting as flagged. Cross out the "Investment in subsidiary" line and each pre-consolidation equity line of the sub as you use them. (12 min)</li>
+<li><b>Balance check</b> — if it doesn't balance, do <em>not</em> hunt for it beyond two minutes; the marks are in the workings you've already shown. State the imbalance and move on. (2 min)</li>
+</ol>
+<h3 style="margin-top:22px">The half-mark leak list</h3>
+<ul class="plain">
+<li>Title: "<b>Consolidated</b> statement of financial position of the <b>X group</b> as at <b>[date]</b>" — presentation marks are real.</li>
+<li>Units stated once ($'000) and consistently.</li>
+<li>Share capital and share premium: <b>parent's only</b>, plus any acquisition share issue not yet recorded.</li>
+<li>NCI presented <b>within equity</b>, separately from owners of the parent.</li>
+<li>Goodwill as the first non-current asset; investment in associate as a separate line.</li>
+<li>CSOPL: profit <em>and</em> total comprehensive income each split between owners of the parent and NCI.</li>
+<li>100% aggregation even for a 60% sub — the ownership split happens in equity, not in the lines.</li>
+<li>Workings cross-referenced (W1–W5) so the marker can award own-figure marks.</li>
+<li>Mid-year acquisition in a CSOPL: <em>every</em> line of the sub × months/12, including its tax.</li>
+<li>Margin vs mark-up: read the word twice, write the fraction next to it.</li>
+</ul>
+<div class="trap"><b>⚑ Last word</b>The marker follows your method, not your answer. A candidate who shows W1–W5 cleanly and makes three arithmetic slips typically outscores a candidate with a near-correct final statement and no visible workings. Sell the method.</div>
+</div>
+
+<p class="kicker" style="margin:40px 0 0;text-align:center">Prepared for Mahdi · DipIFRS consolidation exam bank · 30 questions · All statements balance.</p>
+
+</div>
+
+<script>
+(function(){
+  var reduced = (window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false}).matches;
+
+  /* ---------- click sounds ---------- */
+  var actx=null,soundOn=true;
+  function blip(f0,f1,dur,vol){
+    if(!soundOn)return;
+    try{
+      actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+      if(actx.state==='suspended')actx.resume();
+      var t=actx.currentTime,o=actx.createOscillator(),g=actx.createGain();
+      o.type='sine';o.frequency.setValueAtTime(f0,t);
+      if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+      g.gain.setValueAtTime(vol,t);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g);g.connect(actx.destination);
+      o.start(t);o.stop(t+dur+.02);
+    }catch(e){}
+  }
+  var snd={
+    tick:function(){blip(1900,1350,.055,.10)},
+    open:function(){blip(620,980,.10,.09)},
+    close:function(){blip(980,600,.10,.09)},
+    page:function(){blip(760,300,.16,.07)}
+  };
+
+  /* universal slide open/close — works on every mobile browser */
+  function slideToggle(p,open,dur){
+    if(!p)return;
+    p.style.overflow='hidden';p.style.display='block';
+    if(reduced){p.style.transition='';p.style.maxHeight=open?'none':'0px';p.style.opacity=open?'1':'0';return}
+    if(open){
+      var hgt=p.scrollHeight;
+      p.style.maxHeight='0px';p.style.opacity='0';
+      void p.offsetWidth;
+      p.style.transition='max-height '+dur+'ms cubic-bezier(.65,0,.35,1),opacity '+Math.round(dur*.85)+'ms ease';
+      p.style.maxHeight=hgt+'px';p.style.opacity='1';
+      setTimeout(function(){if(p.style.opacity==='1')p.style.maxHeight='none'},dur+60);
+    }else{
+      p.style.maxHeight=p.scrollHeight+'px';
+      void p.offsetWidth;
+      p.style.transition='max-height '+dur+'ms cubic-bezier(.65,0,.35,1),opacity '+Math.round(dur*.85)+'ms ease';
+      p.style.maxHeight='0px';p.style.opacity='0';
+    }
+  }
+  /* staggered tag pop when a question arrives */
+  function dressView(v){
+    if(reduced||!v)return;
+    v.querySelectorAll('.tag').forEach(function(el,i){
+      el.classList.remove('casc');void el.offsetWidth;
+      el.style.animationDelay=(150+i*90)+'ms';el.classList.add('casc');
+    });
+  }
+  var wrap = document.querySelector('body > .wrap');
+
+  /* ---------- progress bar + back to top ---------- */
+  var bar=document.createElement('div');bar.id='progress';document.body.appendChild(bar);
+  var top=document.createElement('button');top.id='totop';top.innerHTML='&uarr;';top.setAttribute('aria-label','Back to top');document.body.appendChild(top);
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})});
+  window.addEventListener('scroll',function(){
+    var h=document.documentElement, sc=h.scrollTop||document.body.scrollTop, mx=h.scrollHeight-h.clientHeight;
+    bar.style.width=(mx?sc/mx*100:0)+'%';
+    top.classList.toggle('show',sc>700);
+  },{passive:true});
+
+  /* ---------- hero rule ---------- */
+  var heroWrap=document.querySelector('header.hero .wrap');
+  if(heroWrap){var r=document.createElement('div');r.className='rule-anim';var sub=heroWrap.querySelector('p.sub');if(sub)sub.after(r);}
+
+  /* ---------- collapsible solutions ---------- */
+  document.querySelectorAll('.qbody').forEach(function(body){
+    var label=body.querySelector('.sol-label'); if(!label) return;
+    var panel=document.createElement('div');panel.className='solpanel';
+    var inner=document.createElement('div');inner.className='solinner';panel.appendChild(inner);
+    var nodes=[];var n=label;
+    while(n){nodes.push(n);n=n.nextSibling;}
+    nodes.forEach(function(nd){inner.appendChild(nd)});
+    var btn=document.createElement('button');btn.className='solbtn';btn.setAttribute('aria-expanded','false');
+    btn.innerHTML='<span class="chev">&#9656;</span><span class="txt">Reveal ideal solution &amp; marking scheme</span>';
+    body.appendChild(btn);body.appendChild(panel);
+    panel.style.maxHeight='0px';panel.style.opacity='0';panel.style.overflow='hidden';
+    btn.addEventListener('click',function(){
+      var open=!panel.classList.contains('open');
+      panel.classList.toggle('open',open);
+      open?snd.open():snd.close();
+      btn.setAttribute('aria-expanded',open?'true':'false');
+      btn.querySelector('.txt').innerHTML=open?'Hide solution':'Reveal ideal solution &amp; marking scheme';
+      slideToggle(panel,open,1100);
+      var els=inner.querySelectorAll('.wk h4,.wk .tscroll,.wk p,.wk .jrn,.ms,.trap,.note');
+      if(open){els.forEach(function(el,i){el.classList.remove('casc');void el.offsetWidth;el.style.animationDelay=(140+i*70)+'ms';el.classList.add('casc')})}
+      else{els.forEach(function(el){el.classList.remove('casc');el.style.animationDelay=''})}
+    });
+  });
+
+  /* ---------- restructure into views ---------- */
+  var kids=Array.prototype.slice.call(wrap.childNodes);
+  var buckets={home:[],appendix:[]}, qViews=[], mode='home';
+  kids.forEach(function(nd){
+    if(nd.nodeType===1){
+      if(nd.matches('h2.sec') && /Section A/.test(nd.textContent)){mode='secA';return}
+      if(nd.matches('h2.sec') && /Section B/.test(nd.textContent)){mode='secB';return}
+      if(nd.matches('h2.sec') && /Appendix/.test(nd.textContent)){mode='appendix';buckets.appendix.push(nd);return}
+      if(nd.matches('div.q') && /^q\d+$/.test(nd.id)){qViews.push(nd);return}
+      if(mode==='home'){buckets.home.push(nd);return}
+      if(mode==='appendix'){buckets.appendix.push(nd);return}
+      // section ledes are absorbed (labels recreated per question)
+      if(nd.matches('p.lede')) return;
+    } else if(mode==='home'||mode==='appendix'){ buckets[mode].push(nd); }
+  });
+
+  var stage=document.createElement('div');stage.id='stage';
+  function makeView(id,nodes){
+    var v=document.createElement('section');v.className='view';v.dataset.view=id;
+    nodes.forEach(function(nd){v.appendChild(nd)});
+    stage.appendChild(v);return v;
+  }
+  var order=['home'];
+  makeView('home',buckets.home);
+  qViews.forEach(function(q,i){
+    var n=i+1;
+    var eb=document.createElement('div');eb.className='veyebrow';
+    eb.textContent=(n<=8?'Section A · Full statement questions':'Section B · Trap drills')+' — Question '+n+' of 30';
+    var v=makeView('q'+n,[eb,q]);order.push('q'+n);
+  });
+  makeView('appendix',buckets.appendix);order.push('appendix');
+  wrap.appendChild(stage);
+
+  /* horizontal-scroll wrapper for wide tables (mobile) */
+  stage.querySelectorAll('table').forEach(function(t){
+    if(t.parentElement.classList.contains('tscroll'))return;
+    var w=document.createElement('div');w.className='tscroll';
+    t.parentNode.insertBefore(w,t);w.appendChild(t);
+  });
+
+  /* ---------- navigation UI ---------- */
+  var nav=document.createElement('nav');nav.id='appnav';
+  nav.innerHTML='<div class="navrow">'
+    +'<button class="tabbtn" data-go="home">Guide &amp; Contents</button>'
+    +'<button class="tabbtn" data-go="q1">Section A · Q1–8</button>'
+    +'<button class="tabbtn" data-go="q9">Drills · Q9–30</button>'
+    +'<button class="tabbtn" data-go="appendix">Battle plan</button>'
+    +'<span id="tabind"></span></div>';
+  var qbar=document.createElement('div');qbar.id='qbar';
+  var pillsHtml='';for(var i=1;i<=30;i++){pillsHtml+='<button class="pill'+(i>8?' drill':'')+'" data-go="q'+i+'">'+i+'</button>';}
+  qbar.innerHTML='<div class="qrow"><button class="navbtn" id="prevb" aria-label="Previous">&#8249;</button>'
+    +'<span id="qpos">Guide</span><div id="pills">'+pillsHtml+'</div>'
+    +'<button class="navbtn" id="nextb" aria-label="Next">&#8250;</button></div>';
+  document.body.insertBefore(qbar,wrap);
+  document.body.insertBefore(nav,qbar);
+  var sndb=document.createElement('button');sndb.className='navbtn sndbtn';sndb.setAttribute('aria-label','Toggle click sounds');sndb.setAttribute('aria-pressed','true');sndb.innerHTML='&#128266;';
+  qbar.querySelector('.qrow').appendChild(sndb);
+  sndb.addEventListener('click',function(){
+    soundOn=!soundOn;
+    sndb.innerHTML=soundOn?'&#128266;':'&#128263;';
+    sndb.classList.toggle('off',!soundOn);
+    sndb.setAttribute('aria-pressed',soundOn?'true':'false');
+    if(soundOn)snd.tick();
+  });
+
+  /* ---------- difficulty sidebar ---------- */
+  var DIFF={1:[10,11,12,14,15,16,18,23,25,30],2:[1,2,5,9,13,17,19,20,22,24,26,29],3:[3,4,6,7,8,21,27,28]};
+  var TITLES={1:'Alpha & Beta — CSOFP',2:'Pi & Sigma — CSOFP',3:'Hydra & Nix — CSOFP',4:'Pavo + associate — CSOFP',5:'Perseus & Scorpio — CSOPL',6:'Pictor + associate — CSOPL',7:'Phoenix — deferred tax',8:'Disposal of a subsidiary',9:'Consideration: every form',10:'Bargain purchase',11:'NCI from a share price',12:'Deferred consideration',13:'Contingent: 3 aftermaths',14:'Acquisition costs',15:'Margin vs mark-up',16:'PURP: who bears it',17:'Intra-group PPE transfer',18:'Mid-year net assets',19:'FVA: the four classics',20:'Contingent liability',21:'Deferred tax on FVAs',22:'Impairment: both bases',23:'Intra-group dividends',24:'Current accounts',25:'Loans & interest',26:'Associate build-up',27:'Sub, associate or JA?',28:'W5 master working',29:'CSOPL NCI decision',30:'NCI measurement choice'};
+  var sb=document.createElement('aside');sb.id='sidebar';
+  var names={1:'Foundation',2:'Intermediate',3:'Advanced'},cls={1:'lv1',2:'lv2',3:'lv3'};
+  var sbh='<div class="sbhead"><span class="ttl">Question map \u00b7 v4</span><span class="sbtools"><button id="sbpinbtn" aria-label="Pin sidebar" title="Pin sidebar open">&#128204;</button><button id="sbarrow" aria-label="Expand sidebar" title="Expand / collapse">&#187;</button><button id="sbclose" aria-label="Close">&times;</button></span></div>';
+  sbh+='<button class="sitem sroot" data-go="home" title="Guide &amp; contents"><span class="sq">G</span><span class="st">Guide &amp; contents</span></button>';
+  [1,2,3].forEach(function(l){
+    sbh+='<div class="sgroup '+cls[l]+'"><button class="sgh" title="'+names[l]+'"><span class="dot"></span><span class="lbl">'+names[l]+'</span><span class="cnt">'+DIFF[l].length+'</span><span class="gchev">&#9662;</span></button><div class="sgl"><div class="sgli">';
+    DIFF[l].forEach(function(n){sbh+='<button class="sitem" data-go="q'+n+'" title="Q'+n+' \u2014 '+TITLES[n]+'"><span class="sq">'+n+'</span><span class="st">'+TITLES[n]+'</span></button>'});
+    sbh+='</div></div></div>';
+  });
+  sbh+='<button class="sitem sroot" data-go="appendix" title="Full-marks battle plan"><span class="sq">&#9733;</span><span class="st">Full-marks battle plan</span></button>';
+  sb.innerHTML=sbh;
+  var back=document.createElement('div');back.id='sbback';
+  document.body.appendChild(sb);document.body.appendChild(back);
+  var tog=document.createElement('button');tog.id='sbtoggle';tog.setAttribute('aria-label','Question menu');
+  tog.innerHTML='<span></span><span></span><span></span>';
+  nav.querySelector('.navrow').insertBefore(tog,nav.querySelector('.navrow').firstChild);
+  function openSB(){
+    snd.open();
+    document.body.classList.add('sbopen');
+    if(!reduced){sb.querySelectorAll('.sitem,.sgh').forEach(function(el,i){
+      el.style.animation='none';void el.offsetWidth;
+      el.style.animation='sbItem .45s cubic-bezier(.22,1,.36,1) both '+(70+i*24)+'ms';
+    });}
+  }
+  function closeSB(){if(!document.body.classList.contains('sbopen'))return;snd.close();document.body.classList.remove('sbopen')}
+  tog.addEventListener('click',function(){document.body.classList.contains('sbopen')?closeSB():openSB()});
+  back.addEventListener('click',closeSB);
+  sb.addEventListener('click',function(e){
+    if(e.target.closest('#sbclose')){closeSB();return}
+    var gh=e.target.closest('.sgh');
+    if(gh){var grp=gh.parentElement,gc=grp.classList.toggle('gclosed');gc?snd.close():snd.open();slideToggle(grp.querySelector('.sgl'),!gc,600)}
+  });
+  var mqDesk=window.matchMedia?window.matchMedia('(min-width:1025px)'):{matches:false};
+  var pinb=sb.querySelector('#sbpinbtn'),arrb=sb.querySelector('#sbarrow');
+  function deskExpand(on){document.body.classList.toggle('sbhover',!!on)}
+  if(pinb)pinb.addEventListener('click',function(e){
+    e.stopPropagation();
+    var p=document.body.classList.toggle('sbpin');
+    p?snd.open():snd.close();
+    if(p)deskExpand(false);
+  });
+  if(arrb)arrb.addEventListener('click',function(e){
+    e.stopPropagation();
+    var expanded=document.body.classList.contains('sbhover')||document.body.classList.contains('sbpin');
+    if(expanded){document.body.classList.remove('sbpin');deskExpand(false);snd.close()}
+    else{deskExpand(true);snd.open()}
+  });
+  sb.addEventListener('mouseenter',function(){if(mqDesk.matches&&!document.body.classList.contains('sbpin'))deskExpand(true)});
+  sb.addEventListener('mouseleave',function(){if(mqDesk.matches&&!document.body.classList.contains('sbpin'))deskExpand(false)});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){closeSB();if(!document.body.classList.contains('sbpin'))deskExpand(false)}
+  });
+
+  /* ---------- collapsible question cards ---------- */
+  stage.querySelectorAll('.q').forEach(function(q){
+    var head=q.querySelector('.qhead'),body=q.querySelector('.qbody');
+    if(!head||!body)return;
+    var wd=document.createElement('div');wd.className='qwrap';
+    var inn=document.createElement('div');inn.className='qinner';
+    q.insertBefore(wd,body);inn.appendChild(body);wd.appendChild(inn);
+    var ch=document.createElement('span');ch.className='qchev';ch.innerHTML='&#9662;';
+    head.appendChild(ch);
+    head.setAttribute('role','button');head.setAttribute('aria-expanded','true');head.tabIndex=0;
+    function tg(){var closed=!wd.classList.contains('closed');wd.classList.toggle('closed',closed);closed?snd.close():snd.open();head.setAttribute('aria-expanded',closed?'false':'true');head.classList.toggle('closed',closed);slideToggle(wd,!closed,800)}
+    head.addEventListener('click',tg);
+    head.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}});
+  });
+
+  /* ---------- scroll-triggered reveals inside every view ---------- */
+  var tIdx=0;
+  stage.querySelectorAll('.qbody > p,.qbody > ul,.qbody > .tscroll,.qbody > .req,.qbody > .solbtn,[data-view="home"] .method > *,[data-view="home"] .toc,[data-view="appendix"] .method > *').forEach(function(el){
+    var k='srv-up';
+    if(el.classList.contains('tscroll')){k=(tIdx++%2)?'srv-left':'srv-right'}
+    else if(el.classList.contains('req')||el.classList.contains('toc')){k='srv-zoom'}
+    else if(el.classList.contains('trap')){k='srv-left'}
+    el.classList.add('srv',k);
+  });
+  if('IntersectionObserver' in window && !reduced){
+    var sio=new IntersectionObserver(function(es){
+      var d=0;
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        var t=e.target;
+        t.style.transitionDelay=d+'ms';d+=110;
+        t.classList.add('in');sio.unobserve(t);
+        setTimeout(function(){t.style.transitionDelay=''},1500);
+      });
+    },{threshold:.05,rootMargin:'0px 0px -6% 0px'});
+    document.querySelectorAll('.srv').forEach(function(el){sio.observe(el)});
+  } else { document.querySelectorAll('.srv').forEach(function(el){el.classList.add('in')}) }
+
+  /* ---------- transition engine ---------- */
+  var effects=[
+    {out:'out-slideL',in:'in-slideR'},
+    {out:'out-zoom',in:'in-zoom'},
+    {out:'out-flip',in:'in-flip'},
+    {out:'out-wipe',in:'in-wipe'},
+    {out:'out-blur',in:'in-blur'},
+    {out:'out-tilt',in:'in-tilt'},
+    {out:'out-drop',in:'in-drop'}
+  ];
+  var fxIdx=0,busy=false,current='home';
+  function viewEl(id){return stage.querySelector('[data-view="'+id+'"]')}
+  function pickFx(dir){
+    if(dir<0) return {out:'out-slideR',in:'in-slideL'};
+    var fx=effects[fxIdx%effects.length];fxIdx++;return fx;
+  }
+  function updateChrome(){
+    document.body.classList.toggle('inview',current!=='home');
+    nav.querySelectorAll('.tabbtn').forEach(function(b){b.classList.remove('active')});
+    var tab= current==='home'?nav.querySelector('[data-go="home"]')
+      : current==='appendix'?nav.querySelector('[data-go="appendix"]')
+      : (parseInt(current.slice(1))<=8?nav.querySelector('[data-go="q1"]'):nav.querySelector('[data-go="q9"]'));
+    tab.classList.add('active');
+    var ind=document.getElementById('tabind');
+    ind.style.left=tab.offsetLeft+'px';ind.style.width=tab.offsetWidth+'px';
+    qbar.querySelectorAll('.pill').forEach(function(p){p.classList.toggle('active',p.dataset.go===current)});
+    var ap=qbar.querySelector('.pill.active');try{if(ap&&ap.scrollIntoView)ap.scrollIntoView({inline:'center',block:'nearest',behavior:reduced?'auto':'smooth'})}catch(e){}
+    document.getElementById('qpos').textContent= current==='home'?'Guide': current==='appendix'?'Plan':'Q '+current.slice(1)+' / 30';
+    document.querySelectorAll('.sitem').forEach(function(s){s.classList.toggle('active',s.dataset.go===current)});
+    try{if(history.replaceState)history.replaceState(null,'','#'+current)}catch(e){}
+  }
+  function navigate(target){
+    if(busy||target===current||!viewEl(target))return;
+    busy=true;
+    snd.page();
+    var from=viewEl(current),to=viewEl(target);
+    var dir=order.indexOf(target)-order.indexOf(current);
+    var fx=pickFx(dir);
+    if(reduced){from.classList.remove('active');to.classList.add('active');current=target;updateChrome();busy=false;window.scrollTo(0,0);return}
+    from.classList.add('v-out',fx.out);
+    var done=false;
+    var finishOut=function(){
+      if(done)return;done=true;
+      from.classList.remove('active','v-out',fx.out);
+      to.classList.add('active','v-in',fx.in);
+      dressView(to);
+      current=target;updateChrome();
+      window.scrollTo({top:Math.max(0,stage.offsetTop-nav.offsetHeight-qbar.offsetHeight-8),behavior:'auto'});
+      to.addEventListener('animationend',function h(e){if(e.target!==to)return;to.classList.remove('v-in',fx.in);to.removeEventListener('animationend',h);busy=false});
+      setTimeout(function(){to.classList.remove('v-in',fx.in);busy=false},900);
+    };
+    from.addEventListener('animationend',function g(e){if(e.target!==from)return;from.removeEventListener('animationend',g);finishOut()});
+    setTimeout(finishOut,520);
+  }
+  function step(d){
+    var i=order.indexOf(current)+d;
+    if(i<0||i>=order.length)return;
+    navigate(order[i]);
+  }
+  document.getElementById('prevb').addEventListener('click',function(){step(-1)});
+  document.getElementById('nextb').addEventListener('click',function(){step(1)});
+  document.addEventListener('click',function(e){
+    var go=e.target.closest('[data-go]');if(go){if(go.closest('#sidebar')&&!mqDesk.matches)closeSB();navigate(go.dataset.go);return}
+    var a=e.target.closest('a[href^="#q"]');
+    if(a){var id=a.getAttribute('href').slice(1);if(viewEl(id)){e.preventDefault();navigate(id)}}
+  });
+  document.addEventListener('keydown',function(e){
+    if(/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
+    if(e.key==='ArrowRight')step(1);
+    if(e.key==='ArrowLeft')step(-1);
+  });
+
+  /* ---------- ripple on every click control ---------- */
+  document.addEventListener('click',function(e){
+    var el=e.target.closest('.pill,.tabbtn,.navbtn,.solbtn,#totop,.sitem,.sgh,#sbtoggle,.qhead,.sndbtn');
+    if(!el)return;
+    if(navigator.vibrate){try{navigator.vibrate(8)}catch(_e){}}
+    if(!el.matches('.solbtn,.qhead,.sgh,#sbtoggle,.sndbtn'))snd.tick();
+    if(reduced)return;
+    var rc=el.getBoundingClientRect(),d=Math.max(rc.width,rc.height);
+    var s=document.createElement('span');s.className='ripple';
+    s.style.width=s.style.height=d+'px';
+    s.style.left=(e.clientX-rc.left-d/2)+'px';s.style.top=(e.clientY-rc.top-d/2)+'px';
+    el.appendChild(s);setTimeout(function(){s.remove()},650);
+  });
+
+  /* ---------- init ---------- */
+  var vch=document.createElement('span');vch.id='vchip';vch.textContent='v4';
+  nav.querySelector('.navrow').appendChild(vch);
+  var toast=document.createElement('div');toast.id='toast';toast.textContent='\u2728 v4 \u00b7 docked sidebar loaded';
+  document.body.appendChild(toast);
+  setTimeout(function(){toast.classList.add('show')},700);
+  setTimeout(function(){toast.classList.remove('show')},4600);
+  setTimeout(function(){if(toast.parentNode)toast.parentNode.removeChild(toast)},5600);
+
+  var start=location.hash.slice(1);
+  if(!viewEl(start))start='home';
+  viewEl(start).classList.add('active');current=start;updateChrome();dressView(viewEl(start));
+  window.addEventListener('resize',updateChrome);
+  window.addEventListener('beforeprint',function(){
+    document.querySelectorAll('.solpanel,.qwrap,.sgl').forEach(function(p){
+      p.classList.add('open');p.style.maxHeight='none';p.style.opacity='1';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
