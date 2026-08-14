@@ -11,8 +11,10 @@
 | `screening.py` | مصفوفة الفرز المرجّحة للفرص الاثنتي عشرة |
 | `model_output.json` | مخرجات النموذج كاملة — قوائم الدخل والتدفقات والحساسية |
 | `screening_output.json` | ترتيب الفرز ودرجاته |
+| `دراسة-الفرص-الاستثمارية-السعودية.pdf` | **نسخة PDF** — 29 صفحة، A4، بغلاف وفهرس |
 | `artifact.html` | نسخة النشر — مولّدة آلياً، لا تُحرَّر يدوياً |
 | `build_artifact.py` | يولّد `artifact.html` من `index.html` |
+| `build_pdf.mjs` | يولّد ملف الـPDF من `index.html` |
 
 > **تنبيه للمحرِّرين:** الملف الأصل هو `index.html` وهو مستند كامل بترويسة
 > `<meta charset="utf-8">` و `lang="ar"` و `dir="rtl"` — وبدونها يظهر النص العربي
@@ -33,6 +35,8 @@
 ```bash
 python3 financial_model.py   # يعيد توليد model_output.json ويطبع ملخصاً
 python3 screening.py         # يعيد توليد screening_output.json
+python3 build_artifact.py    # يعيد توليد artifact.html بعد أي تعديل على index.html
+node    build_pdf.mjs        # يعيد توليد ملف الـPDF (يتطلب Playwright + Chromium)
 ```
 
 لا يتطلب المحرك أي مكتبات خارجية — معدل العائد الداخلي محسوب بطريقة التنصيف داخلياً.
