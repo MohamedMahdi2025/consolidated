@@ -247,12 +247,12 @@ figcaption{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.6;m
 
 /* أشرطة أفقية */
 .bars{display:flex;flex-direction:column;gap:14px;position:relative}
-.bar-row{display:grid;grid-template-columns:minmax(96px,auto) 1fr auto;gap:12px;align-items:center}
+.bar-row{display:grid;grid-template-columns:clamp(96px,22%,150px) 1fr 62px;gap:12px;align-items:center}
 .bar-lab{font-size:13px;line-height:1.35}
 .bar-track{position:relative;height:22px;background:var(--surface-3);border-radius:3px;overflow:hidden}
 .bar-fill{position:absolute;inset-block:0;inset-inline-start:0;border-radius:0 4px 4px 0;transition:filter .15s;z-index:1}
 .bar-row:hover .bar-fill{filter:brightness(1.12)}
-.bar-val{font-family:var(--font-data);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;min-width:56px;text-align:left}
+.bar-val{font-family:var(--font-data);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;text-align:left}
 .hurdle{
   position:absolute; inset-block:-4px; width:0; border-inline-start:2px dashed var(--ink-3);
   pointer-events:none; z-index:2;
