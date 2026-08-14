@@ -1,0 +1,1638 @@
+<title>أين يعمل رأس مال بين ١٠ و٢٠ مليون ريال؟</title>
+<style>
+/* ---------------------------------------------------------------
+   نظام الألوان — الوضع الفاتح هو الأساس، ثم يُعاد تعريف الرموز فقط
+   --------------------------------------------------------------- */
+:root{
+  color-scheme: light;
+  --ground:#F1F3F4;
+  --surface:#FFFFFF;
+  --surface-2:#F7F9F9;
+  --surface-3:#ECF0F0;
+  --ink:#12191F;
+  --ink-2:#4A5A66;
+  --ink-3:#78868F;
+  --rule:#D7DDE1;
+  --rule-strong:#B8C2C7;
+  --accent:#0B5741;
+  --accent-2:#0F7154;
+  --accent-soft:#E4EDEA;
+  --brass:#8A6A1F;
+  --good:#008A62;
+  --warn:#B57F00;
+  --crit:#B03325;
+  --good-soft:#E2F0EB;
+  --warn-soft:#F6EEDC;
+  --crit-soft:#F6E6E3;
+  --on-strong:#FFFFFF;      /* نص فوق تعبئة لونية قوية */
+  --masthead-ink:#F2F7F5;   /* نص الترويسة فوق لون التمييز */
+  --shadow:0 1px 2px rgba(18,25,31,.06), 0 8px 24px -18px rgba(18,25,31,.28);
+
+  --font-display:"Sakkal Majalla","Traditional Arabic","Al Bayan","Noto Naskh Arabic","Amiri","Times New Roman",serif;
+  --font-body:"SF Arabic","Segoe UI","Noto Sans Arabic","Dubai","Helvetica Neue",Tahoma,sans-serif;
+  --font-data:ui-monospace,"SF Mono","IBM Plex Mono","Cascadia Mono","Roboto Mono",Consolas,monospace;
+
+  --col:74ch;
+  --wide:1180px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#101417;
+    --surface:#161A1D;
+    --surface-2:#1C2226;
+    --surface-3:#232B30;
+    --ink:#E8EDEF;
+    --ink-2:#A2B0B8;
+    --ink-3:#7A888F;
+    --rule:#2A3238;
+    --rule-strong:#3B464D;
+    --accent:#3FB294;
+    --accent-2:#59C4A8;
+    --accent-soft:#152E28;
+    --brass:#C4A24E;
+    --good:#1BA98C;
+    --warn:#AD9026;
+    --crit:#E05E74;
+    --good-soft:#132B27;
+    --warn-soft:#2A2415;
+    --crit-soft:#2E1A1E;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -18px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --ground:#101417;
+  --surface:#161A1D;
+  --surface-2:#1C2226;
+  --surface-3:#232B30;
+  --ink:#E8EDEF;
+  --ink-2:#A2B0B8;
+  --ink-3:#7A888F;
+  --rule:#2A3238;
+  --rule-strong:#3B464D;
+  --accent:#3FB294;
+  --accent-2:#59C4A8;
+  --accent-soft:#152E28;
+  --brass:#C4A24E;
+  --good:#1BA98C;
+  --warn:#AD9026;
+  --crit:#E05E74;
+  --good-soft:#132B27;
+  --warn-soft:#2A2415;
+  --crit-soft:#2E1A1E;
+  --on-strong:#0B1512;
+  --masthead-ink:#08130F;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -18px rgba(0,0,0,.8);
+}
+
+/* --------------------------------------------------------------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+
+body{
+  direction:rtl; text-align:right;
+  background:var(--ground); color:var(--ink);
+  font-family:var(--font-body);
+  font-size:16.5px; line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+
+.shell{max-width:var(--wide);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.col{max-width:var(--col)}
+
+/* ---------- الترويسة ---------- */
+.masthead{
+  background:var(--accent); color:var(--masthead-ink);
+  border-bottom:3px solid var(--brass);
+}
+.masthead .shell{padding-block:clamp(38px,6vw,64px)}
+.eyebrow{
+  font-family:var(--font-data); font-size:11.5px; letter-spacing:.18em;
+  text-transform:uppercase; opacity:.82; display:block; margin-bottom:14px;
+}
+.masthead h1{
+  font-family:var(--font-display); font-weight:700;
+  font-size:clamp(30px,5.2vw,52px); line-height:1.22; text-wrap:balance;
+  max-width:22ch; margin-bottom:14px;
+}
+.masthead .standfirst{font-size:clamp(16px,2vw,19px);max-width:60ch;opacity:.92;line-height:1.75}
+.stampline{
+  display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;
+  font-family:var(--font-data); font-size:12px; letter-spacing:.03em;
+}
+.stampline span{
+  border:1px solid currentColor; opacity:.75;
+  padding:4px 11px; border-radius:2px; font-variant-numeric:tabular-nums;
+}
+
+/* ---------- التخطيط ---------- */
+.layout{display:grid;grid-template-columns:1fr;gap:0}
+@media (min-width:1060px){
+  .layout{grid-template-columns:minmax(0,1fr) 232px;gap:48px;align-items:start}
+}
+nav.toc{display:none}
+@media (min-width:1060px){
+  nav.toc{
+    display:block; position:sticky; top:24px; padding:20px 0 40px;
+    border-inline-start:1px solid var(--rule); padding-inline-start:20px;
+    font-size:13.5px; line-height:1.6;
+  }
+  nav.toc h2{
+    font-family:var(--font-data); font-size:10.5px; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--ink-3); margin-bottom:14px; font-weight:600;
+  }
+  nav.toc ol{list-style:none;display:flex;flex-direction:column;gap:9px}
+  nav.toc a{
+    color:var(--ink-2); text-decoration:none; display:flex; gap:9px;
+    border-inline-start:2px solid transparent; padding-inline-start:9px; margin-inline-start:-11px;
+  }
+  nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent);border-inline-start-color:var(--accent)}
+  nav.toc .n{font-family:var(--font-data);font-size:11px;color:var(--ink-3);padding-top:3px}
+}
+
+main{padding-block:clamp(30px,5vw,54px) 60px;min-width:0}
+
+/* ---------- الأقسام ---------- */
+section{margin-bottom:clamp(46px,7vw,78px);scroll-margin-top:20px}
+.sec-head{display:flex;gap:14px;align-items:baseline;margin-bottom:6px;border-top:2px solid var(--ink);padding-top:14px}
+.sec-head .num{
+  font-family:var(--font-data); font-size:13px; font-weight:600;
+  color:var(--accent); font-variant-numeric:tabular-nums; padding-top:4px;
+}
+h2{font-family:var(--font-display);font-size:clamp(23px,3.4vw,31px);line-height:1.3;font-weight:700;text-wrap:balance}
+h3{
+  font-family:var(--font-display); font-size:clamp(19px,2.4vw,23px); font-weight:700;
+  margin:34px 0 10px; line-height:1.35; text-wrap:balance;
+}
+h4{
+  font-family:var(--font-data); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--ink-3); font-weight:600; margin:26px 0 10px;
+}
+p{margin-bottom:15px;max-width:var(--col)}
+.lede{font-size:17.5px;color:var(--ink-2);max-width:var(--col);margin-bottom:22px;line-height:1.8}
+ul,ol.body-list{max-width:var(--col);margin:0 0 16px;padding-inline-start:1.3em}
+li{margin-bottom:7px}
+strong{font-weight:700;color:var(--ink)}
+em{font-style:normal;color:var(--accent);font-weight:600}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.num-lat{font-family:var(--font-data);font-variant-numeric:tabular-nums;font-size:.94em}
+
+/* ---------- الجداول ---------- */
+.tw{overflow-x:auto;margin:18px 0 24px;border:1px solid var(--rule);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+caption{
+  text-align:right; font-family:var(--font-data); font-size:11px; letter-spacing:.13em;
+  text-transform:uppercase; color:var(--ink-3); padding:12px 14px 0; font-weight:600;
+}
+th,td{padding:9px 13px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+thead th{
+  background:var(--surface-3); font-size:12px; font-weight:700; color:var(--ink);
+  border-bottom:1px solid var(--rule-strong); white-space:nowrap; line-height:1.5;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface-2)}
+/* الأرقام تُحاذى لجهة البداية (اليمين في RTL) كي تلتصق بعمودها لا بالعمود التالي */
+td.n,th.n{font-family:var(--font-data);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:13px}
+tfoot td{background:var(--surface-2);font-weight:700;border-top:1px solid var(--rule-strong)}
+.row-total td{background:var(--surface-2);font-weight:700}
+
+/* ---------- بطاقات وشرائح الحالة ---------- */
+.chip{
+  display:inline-flex; align-items:center; gap:6px; white-space:nowrap;
+  font-family:var(--font-data); font-size:11px; font-weight:600; letter-spacing:.05em;
+  padding:3px 9px; border-radius:2px; border:1px solid;
+}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.chip-good{color:var(--good);background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.chip-warn{color:var(--warn);background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.chip-crit{color:var(--crit);background:var(--crit-soft);border-color:color-mix(in srgb,var(--crit) 40%,transparent)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:20px 0 26px;border-radius:3px;overflow:hidden}
+.kpi{background:var(--surface);padding:15px 16px}
+.kpi .lab{font-family:var(--font-data);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:7px;line-height:1.4}
+.kpi .val{font-family:var(--font-data);font-size:23px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.15;display:block}
+.kpi .sub{font-size:12px;color:var(--ink-3);display:block;margin-top:5px;line-height:1.45}
+.kpi.is-good .val{color:var(--good)} .kpi.is-warn .val{color:var(--warn)} .kpi.is-crit .val{color:var(--crit)}
+
+.callout{
+  border-inline-start:3px solid var(--accent); background:var(--surface);
+  padding:16px 18px; margin:22px 0; max-width:var(--col); border-radius:0 3px 3px 0;
+  box-shadow:var(--shadow);
+}
+.callout h4{margin-top:0;color:var(--accent)}
+.callout p:last-child{margin-bottom:0}
+.callout.is-crit{border-inline-start-color:var(--crit)}
+.callout.is-crit h4{color:var(--crit)}
+.callout.is-warn{border-inline-start-color:var(--warn)}
+.callout.is-warn h4{color:var(--warn)}
+
+.proj-head{
+  background:var(--surface); border:1px solid var(--rule); border-top:3px solid var(--accent);
+  padding:20px 22px; margin-bottom:6px; border-radius:2px; box-shadow:var(--shadow);
+}
+.proj-head.is-crit{border-top-color:var(--crit)}
+.proj-head .tag{font-family:var(--font-data);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:block;margin-bottom:8px}
+.proj-head h2{margin-bottom:12px;border:none;padding:0}
+.proj-head .meta{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- الرسوم ---------- */
+figure{margin:24px 0 28px;max-width:100%}
+figcaption{font-size:12.5px;color:var(--ink-3);margin-top:10px;line-height:1.6;max-width:var(--col)}
+.chart{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:20px 22px}
+.chart-title{font-size:15px;font-weight:700;margin-bottom:4px}
+.chart-sub{font-size:12.5px;color:var(--ink-3);margin-bottom:18px}
+
+/* أشرطة أفقية */
+.bars{display:flex;flex-direction:column;gap:14px;position:relative}
+.bar-row{display:grid;grid-template-columns:minmax(96px,auto) 1fr auto;gap:12px;align-items:center}
+.bar-lab{font-size:13px;line-height:1.35}
+.bar-track{position:relative;height:22px;background:var(--surface-3);border-radius:3px;overflow:hidden}
+.bar-fill{position:absolute;inset-block:0;inset-inline-start:0;border-radius:0 4px 4px 0;transition:filter .15s;z-index:1}
+.bar-row:hover .bar-fill{filter:brightness(1.12)}
+.bar-val{font-family:var(--font-data);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;min-width:56px;text-align:left}
+.hurdle{
+  position:absolute; inset-block:-4px; width:0; border-inline-start:2px dashed var(--ink-3);
+  pointer-events:none; z-index:2;
+}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--ink-2)}
+.legend .k{display:inline-flex;align-items:center;gap:7px}
+.legend .sw{width:12px;height:12px;border-radius:2px;flex:none}
+.legend .sw-dash{width:14px;height:0;border-top:2px dashed var(--ink-3)}
+
+/* خريطة حرارية */
+.heat{width:100%;border-collapse:separate;border-spacing:2px;min-width:480px;font-size:12.5px}
+.heat th{background:none;border:none;font-family:var(--font-data);font-size:11px;color:var(--ink-3);font-weight:600;padding:5px;white-space:nowrap;text-align:center}
+.heat th.rh{text-align:right;padding-inline-end:10px}
+.heat td{
+  border:none; border-radius:3px; text-align:center; padding:9px 4px;
+  font-family:var(--font-data); font-variant-numeric:tabular-nums; font-weight:600; font-size:12.5px;
+}
+.heat td.base{outline:2px solid var(--ink);outline-offset:-2px}
+
+/* منحنيات صغيرة */
+.spark-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden}
+.spark{background:var(--surface);padding:14px 16px}
+.spark .st{font-size:12.5px;color:var(--ink-2);margin-bottom:2px}
+.spark .sv{font-family:var(--font-data);font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:8px;display:block}
+.spark svg{display:block;width:100%;height:52px;overflow:visible}
+
+/* ---------- خارطة التنفيذ ---------- */
+.phases{display:flex;flex-direction:column;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;margin:20px 0}
+.phase{background:var(--surface);padding:16px 18px;display:grid;grid-template-columns:minmax(88px,auto) 1fr;gap:16px}
+.phase .when{font-family:var(--font-data);font-size:12px;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums;padding-top:2px}
+.phase .what h4{margin:0 0 6px;color:var(--ink);font-family:var(--font-body);font-size:14.5px;letter-spacing:0;text-transform:none;font-weight:700}
+.phase .what ul{margin:0;font-size:14px;color:var(--ink-2)}
+.phase .what li{margin-bottom:3px}
+
+/* ---------- المراجع ---------- */
+.sources{font-size:13.5px;line-height:1.7}
+.sources ol{padding-inline-start:1.4em}
+.sources li{margin-bottom:9px;color:var(--ink-2)}
+footer{border-top:1px solid var(--rule);padding:26px 0 50px;font-size:13px;color:var(--ink-3)}
+footer p{max-width:var(--col)}
+
+@media print{
+  body{background:#fff;font-size:11pt}
+  nav.toc,.stampline{display:none}
+  section{break-inside:avoid-page}
+  .masthead{background:#fff;color:#000;border-bottom:2px solid #000}
+}
+</style>
+
+<header class="masthead">
+  <div class="shell">
+    <span class="eyebrow">دراسة جدوى مقارنة · المملكة العربية السعودية</span>
+    <h1>أين يعمل رأس مال بين ١٠ و٢٠ مليون ريال؟</h1>
+    <p class="standfirst">
+      فرز كمّي لاثنتي عشرة فرصة استثمارية في السوق السعودي، ثم نمذجة مالية كاملة
+      لأربع منها على أفق خمس سنوات — بقوائم دخل وتدفقات نقدية ونِسب تغطية دين
+      واختبارات حساسية. النتيجة ليست قائمة قطاعات واعدة، بل أربعة أحكام: ثلاثة
+      قابلة للتنفيذ داخل هذه الشريحة الرأسمالية، وواحد مرفوض بأرقامه.
+    </p>
+    <div class="stampline">
+      <span>أغسطس 2026</span>
+      <span>العملة: الريال السعودي</span>
+      <span>أفق التحليل: 5 سنوات</span>
+      <span>12 فرصة مفروزة · 4 نماذج مالية</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<div class="layout">
+
+<main>
+
+<!-- ═══════════════════ 1. الملخص التنفيذي ═══════════════════ -->
+<section id="s1">
+  <div class="sec-head"><span class="num">01</span><h2>الملخص التنفيذي</h2></div>
+  <p class="lede">
+    شريحة العشرة إلى العشرين مليون ريال شريحة صعبة التموضع: أكبر من أن تُدار
+    كمشروع صغير، وأصغر من أن تدخل المشاريع كثيفة الأصول التي يقودها التحول الوطني.
+    المشاريع التي تنجح فيها تشترك في ثلاث خصائص — أصول خفيفة نسبياً، ونموذج إيراد
+    متكرر، ورأس مال عامل لا يبتلع الميزانية قبل بلوغ التعادل.
+  </p>
+
+  <p>
+    فرزنا اثنتي عشرة فرصة على ستة معايير مرجّحة، ثم بنينا نماذج مالية كاملة لأربع منها.
+    الأحكام النهائية أدناه. <strong>العائد المعروض هو معدل العائد الداخلي على مستوى
+    المشروع</strong> — أي قبل أثر الرافعة المالية — ويشمل قيمة خروج في نهاية السنة الخامسة
+    بمضاعف محافظ على أرباح التشغيل.
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>الأحكام الأربعة — القاعدة الأساسية</caption>
+      <thead>
+        <tr>
+          <th>الفرصة</th>
+          <th class="n">التكلفة الكلية</th>
+          <th class="n">عائد المشروع</th>
+          <th class="n">القيمة الحالية الصافية</th>
+          <th class="n">الاسترداد</th>
+          <th class="n">العائد في السيناريو المتشائم</th>
+          <th>الحكم</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>(د)</strong> سلسلة حضانات ورياض أطفال — 3 فروع</td>
+          <td class="n">13.09 م</td><td class="n">24.7%</td><td class="n">8.82 م</td>
+          <td class="n">4.22 سنة</td><td class="n"><span dir="ltr">+2.7%</span></td>
+          <td><span class="chip chip-good">مُوصى به</span></td>
+        </tr>
+        <tr>
+          <td><strong>(أ)</strong> مركز تلبية طلبات وميل أخير — الرياض</td>
+          <td class="n">17.41 م</td><td class="n">21.5%</td><td class="n">10.46 م</td>
+          <td class="n">4.34 سنة</td><td class="n"><span dir="ltr">−22.4%</span></td>
+          <td><span class="chip chip-good">مُوصى به</span></td>
+        </tr>
+        <tr>
+          <td><strong>(ب)</strong> مجمع طبي متخصص — أسنان وجلدية</td>
+          <td class="n">19.45 م</td><td class="n">21.4%</td><td class="n">11.35 م</td>
+          <td class="n">4.34 سنة</td><td class="n"><span dir="ltr">−8.5%</span></td>
+          <td><span class="chip chip-warn">مشروط</span></td>
+        </tr>
+        <tr>
+          <td><strong>(ج)</strong> مصنع تحويل غذائي — وجبات مبردة</td>
+          <td class="n">27.92 م</td><td class="n">2.6%</td><td class="n"><span dir="ltr"><span dir="ltr">−9.46</span></span> م</td>
+          <td class="n">لا يتحقق</td><td class="n"><span dir="ltr">−37.8%</span></td>
+          <td><span class="chip chip-crit">مرفوض</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>خمس نتائج تستحق الانتباه</h3>
+
+  <p>
+    <strong>أولاً: المصنع لا يعمل في هذه الشريحة، ولا بأي هيكلة.</strong>
+    التحويل الغذائي قطاع حقيقي النمو — المملكة تستورد نحو 80% من احتياجها الغذائي —
+    لكن مصنعاً بهذا الحجم يحمل قاعدة تكاليف ثابتة تحتاج إيراداً يفوق 24 مليون ريال
+    لمجرد التعادل، ويستهلك <strong>12.1 مليون ريال رأس مال عامل</strong> وحده
+    (43% من التكلفة الكلية) بسبب دورة المخزون والتحصيل. حتى مع تمويل صناعي ميسّر
+    بكلفة 3.5%، تصل التكلفة الكلية إلى 27.9 مليون — أي خارج السقف المطلوب أصلاً —
+    ويبقى العائد 2.6% وصافي القيمة الحالية سالباً بـ9.5 مليون. المصنع يحتاج ضعف
+    هذا الحجم ليصبح منطقياً.
+  </p>
+
+  <p>
+    <strong>ثانياً: عجز السيولة يقتل قبل ضعف الربحية.</strong> في التشغيل الأول
+    للنماذج الثلاثة القابلة للتنفيذ، انخفض الرصيد النقدي تحت الصفر في السنة الأولى
+    أو الثانية رغم أن الربحية النهائية كانت سليمة. أعدنا تحجيم رأس المال العامل
+    عددياً حتى يبقى الرصيد موجباً مع احتياطي ثلاثة أشهر — وارتفعت تكلفة المشروع (أ)
+    من 14.6 إلى 17.4 مليون نتيجة ذلك وحده. <em>الفارق بين رقم رأس المال المعلن
+    والرقم الحقيقي هو أكثر أخطاء هذه الشريحة تكراراً.</em>
+  </p>
+
+  <p>
+    <strong>ثالثاً: التوزيع الاحتمالي أهم من الرقم الأوسط.</strong> الفرص الثلاث
+    تعطي عوائد متقاربة في القاعدة الأساسية (21%–25%)، لكنها تتباعد تماماً تحت الضغط.
+    عند انخفاض الإيراد 25% مع ارتفاع التكلفة المباشرة أربع نقاط مئوية، يبقى مشروع
+    الحضانات موجباً عند 1.0%، بينما ينهار مركز التلبية إلى −26.5% والمجمع الطبي
+    إلى −10.8%. <em>الحضانات ليست الأعلى عائداً، لكنها الأقل احتمالاً لخسارة رأس المال.</em>
+  </p>
+
+  <p>
+    <strong>رابعاً: التحصيل المقدم ميزة هيكلية تُقيَّم بأقل من قدرها.</strong>
+    الحضانات تُحصِّل الرسوم مقدماً، فتعمل برأس مال عامل سالب: حقنة 0.95 مليون فقط
+    مقابل 7.35 مليون لمركز التلبية و6.8 مليون للمجمع الطبي. هذا ما يجعل عائد حقوق
+    الملكية فيها (27.4%) أعلى من عائد المشروع رغم أنها الأصغر إيراداً بفارق كبير.
+  </p>
+
+  <p>
+    <strong>خامساً: هيكلة الدين ليست تفصيلاً.</strong> في مركز التلبية، فترة سماح
+    اثني عشر شهراً تُنزل نسبة تغطية خدمة الدين في السنة الثانية إلى <span class="num-lat">0.11</span> —
+    إخلال محقق بالتعهدات البنكية قبل أن يخطئ المشغّل في شيء. تمديد السماح إلى أربعة
+    وعشرين شهراً يرفعها إلى <span class="num-lat">2.14</span> ويرفع عائد المشروع من
+    20.4% إلى 21.5% في آن واحد. الشرط تفاوضي، وكلفته صفر.
+  </p>
+
+  <div class="callout">
+    <h4>التخصيص الموصى به</h4>
+    <p>
+      لمستثمر واحد بسقف 20 مليون ريال: <strong>مشروع الحضانات (13.1 مليون) كأساس
+      للمحفظة</strong> — أقل تكلفة، أعلى عائد، وأقوى مقاومة للهبوط — مع الاحتفاظ بنحو
+      7 ملايين ريال جافة لفتح الفرع الرابع والخامس ذاتياً من التدفق النقدي بدءاً من
+      السنة الثالثة، وهو ما تسمح به بنية رأس المال العامل السالب.
+      أما مركز التلبية فيستحق التنفيذ إذا — وفقط إذا — أمكن تثبيت عقدين مؤسسيين
+      قبل توقيع عقد إيجار المستودع؛ تفصيل ذلك في القسم <span class="num-lat">06</span>.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════ 2. المنهجية ═══════════════════ -->
+<section id="s2">
+  <div class="sec-head"><span class="num">02</span><h2>المنهجية وحدود الدراسة</h2></div>
+
+  <p>
+    بُنيت الأرقام كلها بمحرك مالي واحد مكتوب بلغة بايثون ومرفق مع هذه الدراسة
+    (<span class="num-lat">financial_model.py</span>)، فكل رقم هنا قابل لإعادة الإنتاج
+    والتعديل. المحرك يبني لكل مشروع قائمة دخل وجدول إهلاك وجدول سداد دين وحركة رأس مال
+    عامل وتدفقاً نقدياً حراً، ثم يحسب المؤشرات منها لا بالعكس.
+  </p>
+
+  <h4>ما يفعله المحرك</h4>
+  <ul>
+    <li><strong>الإهلاك</strong> بالقسط الثابت لكل بند رأسمالي بعمره الخاص، وإطفاء مصاريف ما قبل التشغيل على ثلاث سنوات.</li>
+    <li><strong>رأس المال العامل</strong> من أيام التحصيل والمخزون والسداد، وحركته تخصم من التدفق النقدي سنوياً.</li>
+    <li><strong>الزكاة</strong> بنسبة 2.5% من وعاء تقريبي (حقوق الملكية + التمويل طويل الأجل − صافي الأصول الثابتة)، بحد أدنى 2.5% من الربح المعدّل — وهي تُستحق حتى في سنوات الخسارة لأنها فريضة على الوعاء لا على الربح.</li>
+    <li><strong>سيناريو موازٍ</strong> بضريبة دخل 20% لحالة الملكية الأجنبية الكاملة.</li>
+    <li><strong>تحجيم رأس المال العامل عددياً</strong> — يحل المحرك تكرارياً عن أصغر حقنة نقدية تُبقي الرصيد موجباً مع احتياطي ثلاثة أشهر من المصاريف الثابتة.</li>
+    <li><strong>قيمة الخروج</strong> بمضاعف على أرباح التشغيل في السنة الخامسة، ناقصاً صافي الدين. المضاعف يمثل قيمة منشأة تشمل رأس المال العامل، فلا يُضاف استرداده مرة ثانية.</li>
+  </ul>
+
+  <h4>ما لا تغطيه هذه الدراسة</h4>
+  <ul>
+    <li><strong>لا تحل محل العناية الواجبة الميدانية.</strong> الأسعار والإيجارات والرواتب مبنية على نطاقات سوقية منشورة حتى منتصف 2026، لا على عروض أسعار موقّعة. الفروق بين النطاق والعرض الفعلي تصل عادة إلى 10%–15%.</li>
+    <li><strong>لا تتضمن دراسة موقع.</strong> ثلاثة من الأربعة تعتمد اعتماداً حاسماً على الموقع، وتقدير الطلب المحلي على مستوى الحي لم يُجرَ.</li>
+    <li><strong>لا تُقدِّر التضخم صراحة</strong> — الإيرادات والتكاليف بالأسعار الجارية المتوقعة، وأثر التضخم مضمَّن في منحنيات النمو لا كمعامل منفصل.</li>
+    <li><strong>المعالجة الزكوية والضريبية تقريبية</strong> ولا تصلح بديلاً عن رأي استشاري ضريبي معتمد قبل الهيكلة.</li>
+    <li><strong>لا تشمل قيمة الأرض.</strong> جميع النماذج تفترض الاستئجار لا التملك.</li>
+  </ul>
+
+  <div class="callout is-warn">
+    <h4>حول الأرقام المرجعية</h4>
+    <p>
+      البيانات الكلية والقطاعية مأخوذة من مصادر منشورة مدرجة في القسم
+      <span class="num-lat">14</span>، ومنها تقارير أبحاث سوق تجارية تتفاوت تقديراتها
+      أحياناً تفاوتاً معتبراً لنفس القطاع. حيث اختلفت المصادر أخذنا بالتقدير الأدنى.
+      الافتراضات التشغيلية الدقيقة — متوسط قيمة الطلب، معدل الإشغال، منحنى النضج —
+      هي تقديرات مبنية على معايير قطاعية عامة وتحتاج تحققاً ميدانياً قبل الالتزام.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════ 3. السياق الكلي ═══════════════════ -->
+<section id="s3">
+  <div class="sec-head"><span class="num">03</span><h2>السياق الكلي: أين يقف السوق في 2026</h2></div>
+
+  <p class="lede">
+    الصورة الاقتصادية إيجابية على مستوى القطاع غير النفطي، لكن الوضع المالي العام
+    أضيق مما كان — وهذا يغيّر أي الفرص تستحق الرهان.
+  </p>
+
+  <div class="kpis">
+    <div class="kpi"><span class="lab">نمو الناتج المحلي 2026</span><span class="val">3.2–4.5%</span><span class="sub">تباين بين تقديرات المنظمات الدولية والبنوك</span></div>
+    <div class="kpi"><span class="lab">نمو القطاع غير النفطي</span><span class="val">4.5%</span><span class="sub">مدفوعاً بالاستثمار والاستهلاك</span></div>
+    <div class="kpi"><span class="lab">سعر التعادل المالي للنفط</span><span class="val">~88 $</span><span class="sub">مقابل سعر فعلي أدنى بكثير</span></div>
+    <div class="kpi"><span class="lab">معدل إعادة الشراء</span><span class="val">4.25%</span><span class="sub">وتوقعات بتيسير تدريجي</span></div>
+  </div>
+
+  <h3>ما يدعم الاستثمار</h3>
+  <p>
+    نما الاقتصاد 2.8%–3% في الربع الأول من 2026 بقيادة الأنشطة غير النفطية،
+    ويُتوقع للقطاع غير النفطي أن يتوسع 4.5% مدعوماً بسوق عمل قوي ومشاركة متزايدة
+    في القوى العاملة وتضخم متراجع. التجارة الإلكترونية تنمو بنحو 13.5% سنوياً،
+    وقفزت الطلبات 49% على أساس سنوي إلى 118 مليون طلب في الربع الأول من 2026 وحده.
+    الإنفاق السياحي بلغ 82.7 مليار ريال في الربع نفسه.
+  </p>
+
+  <h3>ما يستدعي الحذر</h3>
+  <p>
+    متوسط سعر النفط في 2025 (نحو 65 دولاراً) أقل بكثير من سعر التعادل المالي للميزانية
+    (نحو 94 دولاراً في 2025، ويُتوقع 88 في 2026). الوسادة المالية التي دعمت النمو غير
+    النفطي بين 2021 و2024 تترقّق. عملياً هذا يعني ثلاثة أمور للمستثمر في هذه الشريحة:
+  </p>
+  <ul>
+    <li><strong>المشاريع المعتمدة على الإنفاق الحكومي المباشر أو التعاقد الحكومي أعلى مخاطرة</strong> مما توحي به وتيرة الإعلانات.</li>
+    <li><strong>الطلب الاستهلاكي المدفوع بالدخل الحقيقي أسلم</strong> من الطلب المدفوع بالمشاريع الكبرى — وهو ما يرجّح التعليم والصحة والخدمات اليومية.</li>
+    <li><strong>دورة التيسير النقدي المتوقعة</strong> تخفض كلفة الاقتراض، فتوقيت تثبيت التمويل بسعر عائم أفضل من تثبيته بسعر ثابت مرتفع الآن.</li>
+  </ul>
+
+  <div class="callout">
+    <h4>الأثر على اختيار الفرصة</h4>
+    <p>
+      المشاريع الأربعة المنمذجة اختيرت جميعها لتكون <strong>مستقلة عن التعاقد الحكومي
+      المباشر</strong>. مركز التلبية يخدم تجاراً إلكترونيين من القطاع الخاص، والمجمع الطبي
+      يعتمد على التأمين الخاص والدفع المباشر، والحضانات على الرسوم الأسرية. هذا قرار
+      تصميمي مقصود لا مصادفة.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════ 4. الإطار التنظيمي ═══════════════════ -->
+<section id="s4">
+  <div class="sec-head"><span class="num">04</span><h2>الإطار التنظيمي والضريبي والتشغيلي</h2></div>
+
+  <h3>الاستثمار والتأسيس</h3>
+  <p>
+    دخل <strong>نظام الاستثمار الجديد</strong> حيّز النفاذ في فبراير 2025 وحلّ محل نظام
+    الاستثمار الأجنبي. أهم تغييره أنه ألغى ترخيص الاستثمار الأجنبي المنفصل واستبدله
+    بـ<strong>شهادة تسجيل استثماري</strong> واحدة تغطي أنشطة متعددة القطاعات دون ترخيص
+    مستقل لكل نشاط، مع مساواة كاملة في الحقوق والالتزامات بين المستثمر المحلي والأجنبي —
+    عدا الأنشطة المستثناة. عملياً هذا يقصّر مدة التأسيس ويخفض كلفتها، لكنه لا يلغي
+    التراخيص القطاعية: منشأة صحية تحتاج ترخيص وزارة الصحة، ومصنع يحتاج رخصة صناعية،
+    وحضانة تحتاج ترخيص وزارة التعليم — بغض النظر عن جنسية المالك.
+  </p>
+
+  <h3>الضرائب والزكاة</h3>
+  <div class="tw">
+    <table>
+      <caption>الالتزامات الأساسية</caption>
+      <thead><tr><th>البند</th><th class="n">النسبة</th><th>ملاحظة على الأثر</th></tr></thead>
+      <tbody>
+        <tr><td>الزكاة — الملّاك السعوديون والخليجيون</td><td class="n">2.5%</td><td>على الوعاء الزكوي لا على الربح؛ مستحقة حتى في سنة الخسارة</td></tr>
+        <tr><td>ضريبة الدخل — الحصة غير الخليجية</td><td class="n">20%</td><td>على حصة الملكية الأجنبية من الوعاء الضريبي</td></tr>
+        <tr><td>ضريبة القيمة المضافة</td><td class="n">15%</td><td>محايدة على الأرباح لكنها تستهلك سيولة بين التحصيل والسداد</td></tr>
+        <tr><td>الاستقطاع من المنبع</td><td class="n">5–20%</td><td>على الأرباح الموزعة والفوائد والإتاوات للخارج</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    الملكية المختلطة تخضع للاثنين معاً كلٌّ على حصته. نمذجنا السيناريوين: أثر الانتقال
+    من الزكاة إلى ضريبة الدخل على العائد أقل مما يُتوقع عادة —
+    <span class="num-lat">21.5% ← 21.7%</span> في المشروع (أ) و<span class="num-lat">24.7% ← 25.4%</span>
+    في (د) — لأن الخسائر المبكرة تحمي الوعاء الضريبي بينما الزكاة تُستحق على الوعاء
+    حتى مع الخسارة. <em>الملكية الأجنبية ليست عائقاً مالياً في هذه الشريحة.</em>
+  </p>
+
+  <h3>السعودة — التغيير الأهم في 2026</h3>
+  <p>
+    دخلت <strong>مرحلة جديدة من برنامج نطاقات المطور</strong> حيّز التطبيق في أبريل 2026
+    وتمتد حتى 2028. المعادلة الأساسية لم تتغير، لكن قيم الاستحقاق ارتفعت لمعظم القطاعات،
+    و<strong>أُلغي النطاق الأصفر وأُعيد تصنيف منشآته ضمن الأحمر</strong> — أي أن منشأة لم
+    تتغير نسبها قد تجد تصنيفها هبط دون أي تغيير من جانبها.
+  </p>
+  <ul>
+    <li><strong>الحد الأدنى لاحتساب السعودي في النسبة ارتفع من 3,000 إلى 4,000 ريال شهرياً</strong>، ولبعض المهن حدود أعلى (التسويق 5,500 ريال مثلاً).</li>
+    <li><strong>المحاسبة:</strong> خطة خماسية بدأت في أكتوبر 2025 من 40% وترتفع إلى 70% خلال خمس سنوات للمنشآت التي لديها 5 محاسبين فأكثر.</li>
+    <li><strong>الهندسة:</strong> 30% كحد أدنى للمنشآت التي لديها 5 مهندسين فأكثر منذ يوليو 2025.</li>
+    <li><strong>مهن مقصورة</strong> تشمل دعم الموارد البشرية والأعمال الكتابية المحاسبية والمبيعات وخدمة العملاء والدعم التقني والوظائف الإدارية.</li>
+  </ul>
+
+  <div class="callout is-warn">
+    <h4>لماذا يُغيّر هذا ترتيب الفرص</h4>
+    <p>
+      رفع حد الاحتساب إلى 4,000 ريال يضرب <strong>النماذج كثيفة العمالة منخفضة الأجر</strong>
+      أشد مما يضرب غيرها — وهذا بالضبط ملف مركز التلبية والمصنع. في المقابل، الحضانات
+      والمجمع الطبي يوظفان أصلاً كوادر فوق هذا الحد، فتكلفة الامتثال فيهما هامشية.
+      نمذجنا الأثر داخل بند الرواتب في المصاريف الثابتة، لكن الخطر الحقيقي ليس التكلفة
+      بل <strong>فقدان القدرة على استقدام التأشيرات</strong> عند الوقوع في النطاق الأحمر،
+      وهو خطر تشغيلي لا مالي، ولا يمكن التحوط منه بالمال.
+    </p>
+  </div>
+
+  <h3>أدوات الدعم التمويلي</h3>
+  <ul>
+    <li><strong>برنامج كفالة</strong> — لا يمنح تمويلاً مباشراً، بل يصدر كفالة لصالح جهة التمويل تغطي نسبة من مخاطرها، ويكتفي بالضمانات الشخصية لصاحب المنشأة. هذه الأداة الأنسب للفرص الثلاث القابلة للتنفيذ هنا.</li>
+    <li><strong>صندوق التنمية الصناعية</strong> — تمويل ميسّر يصل إلى 75% من تكلفة المشروع الصناعي، مع أولوية للمشاريع التي تقلّص الاعتماد على الاستيراد. متاح للمصنع (ج) فقط، ولم يكفِ لإنقاذه.</li>
+    <li><strong>هيئة المدن الصناعية (مدن)</strong> — إيجار الأراضي الصناعية بين ريال و4 ريالات للمتر سنوياً، وعقود تصل إلى 25 سنة للصناعية و50 للوجستية. الاستئجار من (مدن) هو ما خفّض تكلفة المصنع 6.3 مليون ريال، وحتى ذلك لم يكن كافياً.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════ 5. مصفوفة الفرز ═══════════════════ -->
+<section id="s5">
+  <div class="sec-head"><span class="num">05</span><h2>مصفوفة فرز الفرص</h2></div>
+
+  <p class="lede">
+    اثنتا عشرة فرصة، ستة معايير مرجّحة، مقياس من 1 إلى 5. الغرض من الفرز ليس اختيار
+    الفائز — بل استبعاد ما لا يستحق كلفة النمذجة الكاملة، وتوثيق سبب الاستبعاد.
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>الترتيب المرجّح — 12 فرصة</caption>
+      <thead>
+        <tr>
+          <th class="n">#</th><th>الفرصة</th>
+          <th class="n">حجم السوق ونموه<br><span style="font-weight:400">20%</span></th>
+          <th class="n">ملاءمة الشريحة<br><span style="font-weight:400">20%</span></th>
+          <th class="n">انخفاض المنافسة<br><span style="font-weight:400">15%</span></th>
+          <th class="n">سرعة التعادل<br><span style="font-weight:400">15%</span></th>
+          <th class="n">وضوح تنظيمي<br><span style="font-weight:400">10%</span></th>
+          <th class="n">التوسع والخروج<br><span style="font-weight:400">20%</span></th>
+          <th class="n">المجموع</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="n">1</td><td><strong>مركز تلبية طلبات وميل أخير</strong> <span class="chip chip-good">نُمذج (أ)</span></td><td class="n">5</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n">5</td><td class="n"><strong>4.10</strong></td></tr>
+        <tr><td class="n">2</td><td><strong>سلسلة حضانات ورياض أطفال</strong> <span class="chip chip-good">نُمذج (د)</span></td><td class="n">4</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n"><strong>4.05</strong></td></tr>
+        <tr><td class="n">3</td><td>خدمات تشغيل وصيانة المرافق</td><td class="n">4</td><td class="n">5</td><td class="n">2</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">3.70</td></tr>
+        <tr><td class="n">4</td><td><strong>مجمع طبي متخصص</strong> <span class="chip chip-warn">نُمذج (ب)</span></td><td class="n">5</td><td class="n">4</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n"><strong>3.65</strong></td></tr>
+        <tr><td class="n">5</td><td>مطابخ سحابية متعددة العلامات</td><td class="n">4</td><td class="n">5</td><td class="n">1</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">3.55</td></tr>
+        <tr><td class="n">6</td><td>مقاولات وتشغيل الطاقة الشمسية على الأسطح</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">3.55</td></tr>
+        <tr><td class="n">7</td><td>مستودعات مبردة من الفئة A</td><td class="n">5</td><td class="n">1</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">4</td><td class="n">3.30</td></tr>
+        <tr><td class="n">8</td><td>مراكز رعاية ممتدة وتأهيل طبي</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td class="n">2</td><td class="n">2</td><td class="n">4</td><td class="n">3.30</td></tr>
+        <tr><td class="n">9</td><td>شبكة شحن المركبات الكهربائية</td><td class="n">4</td><td class="n">3</td><td class="n">4</td><td class="n">1</td><td class="n">2</td><td class="n">4</td><td class="n">3.15</td></tr>
+        <tr><td class="n">10</td><td>شقق فندقية بوتيك بعقد إدارة</td><td class="n">5</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">4</td><td class="n">3.10</td></tr>
+        <tr><td class="n">11</td><td>معالجة وإعادة تدوير النفايات</td><td class="n">4</td><td class="n">2</td><td class="n">4</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">2.90</td></tr>
+        <tr><td class="n">12</td><td><strong>مصنع تحويل غذائي</strong> <span class="chip chip-crit">نُمذج (ج)</span></td><td class="n">4</td><td class="n">2</td><td class="n">3</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n"><strong>2.85</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>لماذا استُبعدت فرص ذات أسواق ممتازة</h3>
+  <p>
+    <strong>المستودعات المبردة من الفئة A</strong> سوق ممتاز — التخزين المبرد ينمو أسرع
+    من التخزين الجاف، والتخزين والتوزيع تجاوز 8.23 مليار دولار في 2025 — لكن تكلفة
+    منشأة من الفئة A تتجاوز 50 مليون دولار، والطاقة وحدها تشكل 25%–35% من مصاريف التشغيل.
+    الفرصة حقيقية والشريحة الرأسمالية خاطئة، فحصلت على <span class="num-lat">1</span> في
+    معيار الملاءمة رغم <span class="num-lat">5</span> في حجم السوق.
+  </p>
+  <p>
+    <strong>شبكة شحن المركبات الكهربائية</strong> استُبعدت لسبب مختلف: البنية التحتية
+    تُبنى اليوم لطلب سيتحقق بعد سنوات. مشروع بهذا الحجم لا يحتمل انتظاراً بهذا الطول
+    قبل التعادل، وحصل على <span class="num-lat">1</span> في سرعة التعادل.
+  </p>
+  <p>
+    <strong>المطابخ السحابية</strong> جذابة رأسمالياً إلى حد مثير للشك — مطبخ توصيل
+    يتراوح بين 16 و25 متراً مربعاً باستثمار متوسط 23 ألف ريال مقابل مليون ريال لمطعم
+    تقليدي. لكن انخفاض حاجز الدخول <em>هو</em> المشكلة: ما يمكنك بناؤه بـ23 ألف ريال
+    يمكن لمنافسك بناؤه بالمبلغ نفسه، وسوق تهيمن عليه المطابخ المستقلة بحصة 70.81%
+    سوق مجزأ شديد التنافس. حصلت على <span class="num-lat">1</span> في معيار حدة المنافسة.
+  </p>
+  <p>
+    <strong>المصنع</strong> جاء أخيراً في الفرز النوعي عند <span class="num-lat">2.85</span>،
+    ثم أكّد النموذج المالي الحكم نفسه بعائد 2.6%. نمذجناه كاملاً رغم ترتيبه تحديداً
+    لأن التصنيع الغذائي يُطرح كثيراً في هذه الشريحة، فأردنا أن يكون الرفض موثّقاً
+    بالأرقام لا بالانطباع.
+  </p>
+</section>
+
+<!-- ═══════════════════ 6. الفرصة أ ═══════════════════ -->
+<section id="s6">
+  <div class="proj-head">
+    <span class="tag">06 · الفرصة (أ) · الترتيب 1 في الفرز</span>
+    <h2>مركز تلبية طلبات التجارة الإلكترونية والميل الأخير — الرياض</h2>
+    <div class="meta">
+      <span class="chip chip-good">مُوصى به بشرط</span>
+      <span class="chip chip-warn">حساس للحجم</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="lab">التكلفة الكلية</span><span class="val">17.41 م</span><span class="sub">13.41 م ملكية · 4.00 م دين</span></div>
+    <div class="kpi is-good"><span class="lab">عائد المشروع</span><span class="val">21.5%</span><span class="sub">عائد حقوق الملكية 23.5%</span></div>
+    <div class="kpi"><span class="lab">القيمة الحالية الصافية</span><span class="val">10.46 م</span><span class="sub">بخصم 11.5%</span></div>
+    <div class="kpi"><span class="lab">الاسترداد</span><span class="val">4.34 سنة</span><span class="sub">مخصوماً 4.63 سنة</span></div>
+    <div class="kpi is-crit"><span class="lab">السيناريو المتشائم</span><span class="val"><span dir="ltr">−22.4%</span></span><span class="sub">أضعف الثلاثة تحت الضغط</span></div>
+  </div>
+
+  <h3>الأطروحة</h3>
+  <p>
+    نمو الطلبات 49% على أساس سنوي إلى 118 مليون طلب في الربع الأول من 2026 يخلق طلباً
+    على طاقة تخزين وفرز وتوصيل تفوق ما يستطيع التجار المتوسطون بناءه بأنفسهم. سوق
+    الخدمات اللوجستية للطرف الثالث يبلغ 13.02 مليار دولار وينمو 4.91% سنوياً، والميل
+    الأخير 0.86 مليار وينمو 7.81%. الفجوة الحقيقية ليست في الطاقة الكبرى — التي يخدمها
+    اللاعبون الكبار — بل في <strong>التاجر متوسط الحجم الذي تجاوز التنفيذ الذاتي ولم
+    يبلغ حجماً يهتم به مزود عالمي</strong>.
+  </p>
+
+  <h3>هيكل التكلفة الاستثمارية</h3>
+  <div class="tw">
+    <table>
+      <caption>توزيع الاستثمار — 17.41 مليون ريال</caption>
+      <thead><tr><th>البند</th><th class="n">المبلغ</th><th class="n">النسبة</th></tr></thead>
+      <tbody>
+        <tr><td>أرفف تخزين انتقائية وميزانين — 6,000 م²</td><td class="n">4,200,000</td><td class="n">24%</td></tr>
+        <tr><td>نظام إدارة المستودعات وتكاملات المنصات وأجهزة المسح</td><td class="n">1,100,000</td><td class="n">6%</td></tr>
+        <tr><td>معدات مناولة — رافعات ومعدات نقل</td><td class="n">850,000</td><td class="n">5%</td></tr>
+        <tr><td>أسطول الميل الأخير — 12 مركبة، دفعة أولى وتجهيز</td><td class="n">900,000</td><td class="n">5%</td></tr>
+        <tr><td>تجهيزات مكتبية وبنية تقنية وأمن وسلامة</td><td class="n">350,000</td><td class="n">2%</td></tr>
+        <tr class="row-total"><td>مجموع الأصول الرأسمالية</td><td class="n">7,400,000</td><td class="n">43%</td></tr>
+        <tr><td>تأسيس وتراخيص — سجل وترخيص لوجستي موحد</td><td class="n">300,000</td><td class="n">2%</td></tr>
+        <tr><td>ضمان ومقدم إيجار وتهيئة الموقع</td><td class="n">1,050,000</td><td class="n">6%</td></tr>
+        <tr><td>توظيف وتدريب وتشغيل تجريبي</td><td class="n">550,000</td><td class="n">3%</td></tr>
+        <tr><td>احتياطي طوارئ 8%</td><td class="n">760,000</td><td class="n">4%</td></tr>
+        <tr class="row-total"><td>مجموع ما قبل التشغيل</td><td class="n">2,660,000</td><td class="n">15%</td></tr>
+        <tr><td><strong>رأس المال العامل</strong> — محجّم عددياً</td><td class="n"><strong>7,350,000</strong></td><td class="n"><strong>42%</strong></td></tr>
+      </tbody>
+      <tfoot><tr><td>التكلفة الكلية</td><td class="n">17,410,000</td><td class="n">100%</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="callout is-warn">
+    <h4>الرقم الذي يفاجئ</h4>
+    <p>
+      رأس المال العامل (7.35 مليون) يفوق كامل الأصول الرأسمالية (7.40 مليون) تقريباً.
+      السبب أن المشروع يحمل قاعدة تكاليف ثابتة كاملة — إيجار وفريق وأسطول — من اليوم
+      الأول، بينما الإيراد يبني نفسه عبر عقود تُوقّع واحداً واحداً. النموذج يُظهر أدنى
+      رصيد نقدي عند <span class="num-lat">2.11</span> مليون في السنة الثانية؛ بحقنة
+      4.5 مليون فقط كان الرصيد سيهبط إلى <span class="num-lat"><span dir="ltr">−1.40</span></span> مليون.
+    </p>
+  </div>
+
+  <h3>الأداء المتوقع</h3>
+  <div class="tw">
+    <table>
+      <caption>قائمة الدخل والتدفق النقدي — بالريال</caption>
+      <thead><tr><th>البند</th><th class="n">السنة 1</th><th class="n">السنة 2</th><th class="n">السنة 3</th><th class="n">السنة 4</th><th class="n">السنة 5</th></tr></thead>
+      <tbody>
+        <tr><td>الإيراد</td><td class="n">13,800,000</td><td class="n">22,500,000</td><td class="n">30,500,000</td><td class="n">36,800,000</td><td class="n">41,500,000</td></tr>
+        <tr><td>هامش الربح الإجمالي</td><td class="n">37.0%</td><td class="n">40.0%</td><td class="n">42.2%</td><td class="n">43.2%</td><td class="n">43.8%</td></tr>
+        <tr><td>المصاريف الثابتة</td><td class="n">7,200,000</td><td class="n">8,500,000</td><td class="n">9,600,000</td><td class="n">10,400,000</td><td class="n">11,000,000</td></tr>
+        <tr class="row-total"><td>أرباح التشغيل قبل الفوائد والإهلاك</td><td class="n"><span dir="ltr">−2,094,000</span></td><td class="n">500,000</td><td class="n">3,271,000</td><td class="n">5,497,600</td><td class="n">7,177,000</td></tr>
+        <tr><td>الهامش التشغيلي</td><td class="n"><span dir="ltr">−15.2%</span></td><td class="n">2.2%</td><td class="n">10.7%</td><td class="n">14.9%</td><td class="n">17.3%</td></tr>
+        <tr><td>صافي الربح</td><td class="n"><span dir="ltr">−4,737,423</span></td><td class="n"><span dir="ltr">−2,193,500</span></td><td class="n">527,423</td><td class="n">3,722,779</td><td class="n">5,505,321</td></tr>
+        <tr><td>التدفق النقدي الحر</td><td class="n"><span dir="ltr">−3,526,684</span></td><td class="n"><span dir="ltr">−1,034,008</span></td><td class="n">1,577,723</td><td class="n">3,848,161</td><td class="n">5,607,273</td></tr>
+        <tr><td>نسبة تغطية خدمة الدين</td><td class="n">سماح</td><td class="n">سماح</td><td class="n">2.14</td><td class="n">4.06</td><td class="n">5.80</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="chart">
+      <div class="chart-title">حساسية عائد المشروع</div>
+      <div class="chart-sub">تغير الإيراد (صفوف) × تغير نسبة التكلفة المباشرة (أعمدة). المعدل المرجعي 11.5%.</div>
+      <div class="tw" style="border:none;background:none;margin:0">
+      <table class="heat">
+        <thead><tr><th class="rh">الإيراد ↓ / التكلفة ←</th><th>−4 نقاط</th><th><span dir="ltr">−2</span></th><th>القاعدة</th><th><span dir="ltr">+2</span></th><th>+4 نقاط</th></tr></thead>
+        <tbody>
+          <tr><th class="rh"><span dir="ltr">−25%</span></th>
+            <td style="background:var(--warn-soft);color:var(--warn)">2.4%</td>
+            <td style="background:var(--crit-soft);color:var(--crit)"><span dir="ltr">−2.8%</span></td>
+            <td style="background:var(--crit-soft);color:var(--crit)"><span dir="ltr">−9.0%</span></td>
+            <td style="background:var(--crit);color:var(--on-strong)"><span dir="ltr">−16.5%</span></td>
+            <td style="background:var(--crit);color:var(--on-strong)"><span dir="ltr">−26.5%</span></td></tr>
+          <tr><th class="rh"><span dir="ltr">−15%</span></th>
+            <td style="background:var(--good-soft);color:var(--good)">15.2%</td>
+            <td style="background:var(--good-soft);color:var(--good)">10.9%</td>
+            <td style="background:var(--warn-soft);color:var(--warn)">6.1%</td>
+            <td style="background:var(--warn-soft);color:var(--warn)">0.8%</td>
+            <td style="background:var(--crit-soft);color:var(--crit)"><span dir="ltr">−5.5%</span></td></tr>
+          <tr><th class="rh">القاعدة</th>
+            <td style="background:var(--good);color:var(--on-strong)">29.3%</td>
+            <td style="background:var(--good);color:var(--on-strong)">25.5%</td>
+            <td class="base" style="background:var(--good-soft);color:var(--good)">21.5%</td>
+            <td style="background:var(--good-soft);color:var(--good)">17.1%</td>
+            <td style="background:var(--good-soft);color:var(--good)">12.3%</td></tr>
+          <tr><th class="rh"><span dir="ltr">+15%</span></th>
+            <td style="background:var(--good);color:var(--on-strong)">40.4%</td>
+            <td style="background:var(--good);color:var(--on-strong)">36.8%</td>
+            <td style="background:var(--good);color:var(--on-strong)">33.1%</td>
+            <td style="background:var(--good);color:var(--on-strong)">29.1%</td>
+            <td style="background:var(--good);color:var(--on-strong)">24.7%</td></tr>
+          <tr><th class="rh"><span dir="ltr">+25%</span></th>
+            <td style="background:var(--good);color:var(--on-strong)">46.8%</td>
+            <td style="background:var(--good);color:var(--on-strong)">43.3%</td>
+            <td style="background:var(--good);color:var(--on-strong)">39.6%</td>
+            <td style="background:var(--good);color:var(--on-strong)">35.7%</td>
+            <td style="background:var(--good);color:var(--on-strong)">31.5%</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="legend">
+        <span class="k"><span class="sw" style="background:var(--good)"></span> فوق المعدل المرجعي بوضوح</span>
+        <span class="k"><span class="sw" style="background:var(--warn)"></span> قريب من المعدل المرجعي</span>
+        <span class="k"><span class="sw" style="background:var(--crit)"></span> مدمّر للقيمة</span>
+        <span class="k">الإطار الأسود = القاعدة الأساسية</span>
+      </div>
+    </div>
+    <figcaption>
+      المصفوفة تكشف عدم تماثل حاد: صف واحد للأسفل (−15% إيراد) يمحو ثلثي العائد، بينما
+      صف كامل للأعلى (+15%) يضيف نصفه فقط. المشروع رهان على الحجم أكثر منه رهان على الكفاءة —
+      تحسين الهامش أربع نقاط كاملة يضيف نحو 8 نقاط للعائد، بينما فقدان 25% من الإيراد يطيح به تماماً.
+    </figcaption>
+  </figure>
+
+  <h3>الشرط الحاسم</h3>
+  <div class="callout is-crit">
+    <h4>لا توقّع عقد الإيجار قبل العقود المؤسسية</h4>
+    <p>
+      إيراد السنة الأولى المفترض (13.8 مليون) يقتضي تشغيلاً شبه فوري بعد الافتتاح. مستودع
+      6,000 م² بعقد ثلاث إلى خمس سنوات هو <strong>التزام ثابت لا رجعة فيه</strong>، بينما
+      الإيراد يعتمد على عقود قابلة للإلغاء. الترتيب الصحيح: تثبيت عقدين مؤسسيين بحد أدنى
+      يغطيان 35%–40% من طاقة السنة الأولى — بخطابات نوايا ملزمة على الأقل — <em>قبل</em>
+      توقيع الإيجار. وإذا تعذر ذلك، فالبديل هو البدء بـ2,500 م² قابلة للتوسع في المجمع نفسه
+      بدل 6,000 م² دفعة واحدة.
+    </p>
+  </div>
+
+  <h4>عوامل التكلفة الواجب التحقق منها</h4>
+  <ul>
+    <li><strong>الإيجار:</strong> المخزون اللوجستي الحديث في الرياض بين 208 و238 ريالاً للمتر سنوياً، بإشغال 97%–98% وارتفاع 9%–16% سنوياً. المخزون الأقدم يبدأ من 100 ريال. الإشغال المرتفع يعني قدرة تفاوضية ضعيفة — ثبّت السعر لأطول مدة ممكنة.</li>
+    <li><strong>السعودة:</strong> هذا أكثف المشاريع الأربعة عمالة منخفضة الأجر، وأشدها تأثراً برفع حد الاحتساب إلى 4,000 ريال.</li>
+    <li><strong>الأسطول:</strong> نُمذّج بالدفعة الأولى والتأجير التمويلي لا بالشراء النقدي؛ الشراء النقدي يرفع التكلفة الرأسمالية نحو 2.2 مليون إضافية دون تحسين العائد.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════ 7. الفرصة ب ═══════════════════ -->
+<section id="s7">
+  <div class="proj-head">
+    <span class="tag">07 · الفرصة (ب) · الترتيب 4 في الفرز</span>
+    <h2>مجمع طبي متخصص: أسنان وجلدية وطب تجميلي — الرياض</h2>
+    <div class="meta">
+      <span class="chip chip-warn">مشروط بالكوادر</span>
+      <span class="chip chip-warn">دورة تحصيل طويلة</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="lab">التكلفة الكلية</span><span class="val">19.45 م</span><span class="sub">16.45 م ملكية · 3.00 م دين</span></div>
+    <div class="kpi is-good"><span class="lab">عائد المشروع</span><span class="val">21.4%</span><span class="sub">عائد حقوق الملكية 22.6%</span></div>
+    <div class="kpi"><span class="lab">القيمة الحالية الصافية</span><span class="val">11.35 م</span><span class="sub">الأعلى بين الأربعة</span></div>
+    <div class="kpi"><span class="lab">هامش السنة 5</span><span class="val">22.6%</span><span class="sub">الأعلى تشغيلياً</span></div>
+    <div class="kpi is-warn"><span class="lab">السيناريو المتشائم</span><span class="val"><span dir="ltr">−8.5%</span></span><span class="sub">أفضل من (أ)، أسوأ من (د)</span></div>
+  </div>
+
+  <h3>الأطروحة</h3>
+  <p>
+    خصخصة الرعاية الصحية ركن من أركان رؤية 2030، وبلغت مشاركة القطاع الخاص 47% في 2024.
+    سوق خدمات الأسنان نما من نحو 1.7 مليار دولار في 2018 إلى 2 مليار في 2022 ويُتوقع
+    بلوغه 3 مليارات بحلول 2027. أجهزة الأمراض الجلدية تنمو 10.26% سنوياً، من 184.1 مليون
+    دولار في 2025 إلى 443.4 مليون بحلول 2034. والغالبية تفضّل العيادات الخاصة على المرافق
+    الحكومية لجودة الخدمة.
+  </p>
+  <p>
+    الدمج بين الأسنان والجلدية والتجميل في مجمع واحد ليس تنويعاً عشوائياً: القاعدتان
+    تتقاطعان في نفس شريحة العملاء، وتتقاسمان الاستقبال والتعقيم والنظام المعلوماتي
+    والتسويق — وهذا ما يرفع الهامش التشغيلي إلى 22.6% في السنة الخامسة، الأعلى بين
+    المشاريع الأربعة.
+  </p>
+
+  <h3>هيكل التكلفة الاستثمارية</h3>
+  <div class="tw">
+    <table>
+      <caption>توزيع الاستثمار — 19.45 مليون ريال</caption>
+      <thead><tr><th>البند</th><th class="n">المبلغ</th><th class="n">النسبة</th></tr></thead>
+      <tbody>
+        <tr><td>تشطيب وتجهيز 1,400 م² وفق اشتراطات وزارة الصحة</td><td class="n">4,480,000</td><td class="n">23%</td></tr>
+        <tr><td>10 وحدات أسنان وأشعة مقطعية ومختبر تصميم وتصنيع رقمي</td><td class="n">3,200,000</td><td class="n">16%</td></tr>
+        <tr><td>5 منصات ليزر وتقنيات جلدية وتجميلية</td><td class="n">2,100,000</td><td class="n">11%</td></tr>
+        <tr><td>نظام معلومات صحي وربط منصة نفيس وأثاث</td><td class="n">450,000</td><td class="n">2%</td></tr>
+        <tr class="row-total"><td>مجموع الأصول الرأسمالية</td><td class="n">10,230,000</td><td class="n">53%</td></tr>
+        <tr><td>تراخيص المنشأة الصحية والتصنيف والاستشارات</td><td class="n">400,000</td><td class="n">2%</td></tr>
+        <tr><td>ضمان ومقدم إيجار وتهيئة</td><td class="n">620,000</td><td class="n">3%</td></tr>
+        <tr><td>استقطاب كوادر طبية وتسويق ما قبل الافتتاح</td><td class="n">700,000</td><td class="n">4%</td></tr>
+        <tr><td>احتياطي طوارئ 8%</td><td class="n">700,000</td><td class="n">4%</td></tr>
+        <tr class="row-total"><td>مجموع ما قبل التشغيل</td><td class="n">2,420,000</td><td class="n">12%</td></tr>
+        <tr><td><strong>رأس المال العامل</strong> — محجّم عددياً</td><td class="n"><strong>6,800,000</strong></td><td class="n"><strong>35%</strong></td></tr>
+      </tbody>
+      <tfoot><tr><td>التكلفة الكلية</td><td class="n">19,450,000</td><td class="n">100%</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h3>الأداء المتوقع</h3>
+  <div class="tw">
+    <table>
+      <caption>قائمة الدخل والتدفق النقدي — بالريال</caption>
+      <thead><tr><th>البند</th><th class="n">السنة 1</th><th class="n">السنة 2</th><th class="n">السنة 3</th><th class="n">السنة 4</th><th class="n">السنة 5</th></tr></thead>
+      <tbody>
+        <tr><td>الإيراد</td><td class="n">10,800,000</td><td class="n">17,200,000</td><td class="n">22,400,000</td><td class="n">26,000,000</td><td class="n">28,600,000</td></tr>
+        <tr><td>هامش الربح الإجمالي</td><td class="n">40.0%</td><td class="n">44.5%</td><td class="n">47.5%</td><td class="n">48.5%</td><td class="n">49.2%</td></tr>
+        <tr><td>المصاريف الثابتة</td><td class="n">5,150,000</td><td class="n">6,000,000</td><td class="n">6,700,000</td><td class="n">7,200,000</td><td class="n">7,600,000</td></tr>
+        <tr class="row-total"><td>أرباح التشغيل قبل الفوائد والإهلاك</td><td class="n"><span dir="ltr">−830,000</span></td><td class="n">1,654,000</td><td class="n">3,940,000</td><td class="n">5,410,000</td><td class="n">6,471,200</td></tr>
+        <tr><td>الهامش التشغيلي</td><td class="n"><span dir="ltr">−7.7%</span></td><td class="n">9.6%</td><td class="n">17.6%</td><td class="n">20.8%</td><td class="n">22.6%</td></tr>
+        <tr><td>صافي الربح</td><td class="n"><span dir="ltr">−3,462,533</span></td><td class="n"><span dir="ltr">−1,030,900</span></td><td class="n">1,268,733</td><td class="n">3,579,200</td><td class="n">4,674,200</td></tr>
+        <tr><td>التدفق النقدي الحر</td><td class="n"><span dir="ltr">−3,592,428</span></td><td class="n"><span dir="ltr">−595,447</span></td><td class="n">1,796,162</td><td class="n">3,533,515</td><td class="n">4,744,191</td></tr>
+        <tr><td>نسبة تغطية خدمة الدين</td><td class="n">سماح</td><td class="n">1.54</td><td class="n">4.44</td><td class="n">6.67</td><td class="n">8.64</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>المخاطر الخاصة بهذا النموذج</h3>
+
+  <div class="callout is-warn">
+    <h4>خطر الكادر الطبي — وهو الخطر الأول وليس الثاني</h4>
+    <p>
+      في المجمعات المتخصصة يتبع المرضى الطبيب لا المنشأة. رحيل استشاري واحد يبني قاعدة
+      مرضاه ثم ينتقل إلى منافس — أو يفتح عيادته — قد يمحو 15%–25% من إيراد قسم كامل خلال
+      شهور. النموذج لا يمكنه تسعير هذا الخطر لأنه ليس مالياً في جوهره؛ يُعالج تعاقدياً:
+      شراكة في الأرباح لا راتباً ثابتاً للاستشاريين الأساسيين، وفترات إشعار طويلة،
+      وشروط عدم منافسة جغرافية ضمن ما يجيزه نظام العمل، وبناء العلامة على المجمع لا
+      على الأسماء.
+    </p>
+  </div>
+
+  <p>
+    <strong>دورة التحصيل التأمينية</strong> هي السبب الثاني لضخامة رأس المال العامل هنا:
+    نُمذّجت عند 88 يوماً بمزيج 55% تأمين و45% دفع مباشر. كل عشرة أيام إضافية في دورة
+    التحصيل تكلّف نحو 780 ألف ريال سيولة إضافية عند إيراد السنة الخامسة. رفع نسبة الدفع
+    المباشر — عبر الباقات التجميلية المدفوعة مقدماً — أقوى رافعة سيولة متاحة في هذا النموذج،
+    وأقوى من أي تفاوض على الأسعار.
+  </p>
+  <p>
+    <strong>حدة المنافسة</strong> هي أضعف بنود هذا المشروع في الفرز (<span class="num-lat">2</span> من 5):
+    عيادات الأسنان والتجميل من أكثف القطاعات ازدحاماً في الرياض وجدة. الأطروحة تعتمد
+    على التموضع في حي محدد ناقص الخدمة، لا على جودة العرض وحدها — وهذا بالضبط ما لا
+    تغطيه هذه الدراسة وتحتاجه دراسة موقع منفصلة.
+  </p>
+</section>
+
+<!-- ═══════════════════ 8. الفرصة د ═══════════════════ -->
+<section id="s8">
+  <div class="proj-head">
+    <span class="tag">08 · الفرصة (د) · الترتيب 2 في الفرز · الأعلى عائداً</span>
+    <h2>سلسلة حضانات ورياض أطفال — ثلاثة فروع، الرياض</h2>
+    <div class="meta">
+      <span class="chip chip-good">مُوصى به</span>
+      <span class="chip chip-good">الأقوى تحت الضغط</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="lab">التكلفة الكلية</span><span class="val">13.09 م</span><span class="sub">الأقل بين الأربعة</span></div>
+    <div class="kpi is-good"><span class="lab">عائد المشروع</span><span class="val">24.7%</span><span class="sub">عائد حقوق الملكية 27.4%</span></div>
+    <div class="kpi is-good"><span class="lab">رأس المال العامل</span><span class="val">0.95 م</span><span class="sub">مقابل 7.35 م في (أ)</span></div>
+    <div class="kpi is-good"><span class="lab">هامش السنة 5</span><span class="val">30.8%</span><span class="sub">الأعلى بين الأربعة</span></div>
+    <div class="kpi is-good"><span class="lab">السيناريو المتشائم</span><span class="val"><span dir="ltr">+2.7%</span></span><span class="sub">الوحيد الذي يبقى موجباً</span></div>
+  </div>
+
+  <h3>الأطروحة</h3>
+  <p>
+    السكان في سن الدراسة يزدادون 2.5% سنوياً ويُتوقع بلوغهم 7.2 مليون بحلول 2030 —
+    بحاجة إلى 1.2 مليون مقعد إضافي لتفادي الاكتظاظ. المملكة توسّع تغطية التعليم المبكر
+    باستهداف رفع الالتحاق بالحضانات ورياض الأطفال، والملكية الأجنبية الكاملة مسموحة في
+    التعليم مع اشتراطات تشغيلية.
+  </p>
+  <p>
+    لكن ما يجعل هذا النموذج الأفضل ليس السوق — بل <strong>بنيته النقدية</strong>.
+    الرسوم الدراسية تُحصَّل مقدماً، فالمشروع يعمل برأس مال عامل سالب: العميل يموّل
+    التشغيل بدل أن يستهلكه. حقنة 0.95 مليون ريال فقط كافية، مقابل 7.35 مليون في مركز
+    التلبية و6.8 مليون في المجمع الطبي و12.1 مليون في المصنع.
+  </p>
+
+  <figure>
+    <div class="chart">
+      <div class="chart-title">أين يذهب رأس المال</div>
+      <div class="chart-sub">حصة رأس المال العامل من التكلفة الكلية — النسبة تحدد كم من المال يعمل فعلاً</div>
+      <div class="bars">
+        <div class="bar-row">
+          <span class="bar-lab">(د) الحضانات</span>
+          <div class="bar-track" title="0.95 مليون من 13.09 مليون"><div class="bar-fill" style="width:7.3%;background:var(--good)"></div></div>
+          <span class="bar-val" style="color:var(--good)">7%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab">(ب) المجمع الطبي</span>
+          <div class="bar-track" title="6.80 مليون من 19.45 مليون"><div class="bar-fill" style="width:35%;background:var(--warn)"></div></div>
+          <span class="bar-val" style="color:var(--warn)">35%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab">(أ) مركز التلبية</span>
+          <div class="bar-track" title="7.35 مليون من 17.41 مليون"><div class="bar-fill" style="width:42%;background:var(--warn)"></div></div>
+          <span class="bar-val" style="color:var(--warn)">42%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab">(ج) المصنع</span>
+          <div class="bar-track" title="12.10 مليون من 27.92 مليون"><div class="bar-fill" style="width:43%;background:var(--crit)"></div></div>
+          <span class="bar-val" style="color:var(--crit)">43%</span>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="k"><span class="sw" style="background:var(--good)"></span> رأس مال عامل خفيف — تحصيل مقدم</span>
+        <span class="k"><span class="sw" style="background:var(--warn)"></span> ثقيل — يستهلك ثلث الميزانية فأكثر</span>
+        <span class="k"><span class="sw" style="background:var(--crit)"></span> يبتلع المشروع</span>
+      </div>
+    </div>
+    <figcaption>
+      كل ريال في رأس المال العامل ريالٌ لا يشتري طاقة إنتاجية. الحضانات تحوّل 93% من
+      الميزانية إلى أصول عاملة، بينما المصنع يحوّل 57% فقط — وهذا وحده يفسّر جانباً
+      كبيراً من فجوة العائد بينهما.
+    </figcaption>
+  </figure>
+
+  <h3>هيكل التكلفة الاستثمارية</h3>
+  <div class="tw">
+    <table>
+      <caption>توزيع الاستثمار — 13.09 مليون ريال · 540 مقعداً (180 للفرع)</caption>
+      <thead><tr><th>البند</th><th class="n">المبلغ</th><th class="n">النسبة</th></tr></thead>
+      <tbody>
+        <tr><td>تشطيب وتجهيز 3 مبانٍ مستأجرة — 800 م² للفرع</td><td class="n">6,240,000</td><td class="n">48%</td></tr>
+        <tr><td>أثاث ووسائل تعليمية وملاعب وتجهيزات سلامة</td><td class="n">1,860,000</td><td class="n">14%</td></tr>
+        <tr><td>أنظمة إدارة ومتابعة وكاميرات وتطبيق أولياء الأمور</td><td class="n">540,000</td><td class="n">4%</td></tr>
+        <tr><td>منصة مركزية ومناهج وهوية تجارية ونظام تدريب</td><td class="n">700,000</td><td class="n">5%</td></tr>
+        <tr class="row-total"><td>مجموع الأصول الرأسمالية</td><td class="n">9,340,000</td><td class="n">71%</td></tr>
+        <tr><td>تراخيص وزارة التعليم والدفاع المدني واستشارات</td><td class="n">250,000</td><td class="n">2%</td></tr>
+        <tr><td>ضمانات ومقدم إيجار للمواقع الثلاثة</td><td class="n">900,000</td><td class="n">7%</td></tr>
+        <tr><td>استقطاب وتدريب كوادر وتسويق ما قبل الافتتاح</td><td class="n">750,000</td><td class="n">6%</td></tr>
+        <tr><td>احتياطي طوارئ 8%</td><td class="n">900,000</td><td class="n">7%</td></tr>
+        <tr class="row-total"><td>مجموع ما قبل التشغيل</td><td class="n">2,800,000</td><td class="n">21%</td></tr>
+        <tr><td><strong>رأس المال العامل</strong></td><td class="n"><strong>950,000</strong></td><td class="n"><strong>7%</strong></td></tr>
+      </tbody>
+      <tfoot><tr><td>التكلفة الكلية</td><td class="n">13,090,000</td><td class="n">100%</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h3>الأداء المتوقع</h3>
+  <div class="tw">
+    <table>
+      <caption>قائمة الدخل والتدفق النقدي — بالريال · متوسط رسوم 22,000 ريال للطفل سنوياً</caption>
+      <thead><tr><th>البند</th><th class="n">السنة 1</th><th class="n">السنة 2</th><th class="n">السنة 3</th><th class="n">السنة 4</th><th class="n">السنة 5</th></tr></thead>
+      <tbody>
+        <tr><td>المقاعد المشغولة (تقديري)</td><td class="n">165</td><td class="n">330</td><td class="n">415</td><td class="n">465</td><td class="n">490</td></tr>
+        <tr><td>الإيراد</td><td class="n">3,600,000</td><td class="n">7,300,000</td><td class="n">9,400,000</td><td class="n">11,100,000</td><td class="n">12,300,000</td></tr>
+        <tr><td>هامش الربح الإجمالي</td><td class="n">50.0%</td><td class="n">54.0%</td><td class="n">56.0%</td><td class="n">56.8%</td><td class="n">57.2%</td></tr>
+        <tr><td>المصاريف الثابتة</td><td class="n">2,400,000</td><td class="n">2,850,000</td><td class="n">3,050,000</td><td class="n">3,150,000</td><td class="n">3,250,000</td></tr>
+        <tr class="row-total"><td>أرباح التشغيل قبل الفوائد والإهلاك</td><td class="n"><span dir="ltr">−600,000</span></td><td class="n">1,092,000</td><td class="n">2,214,000</td><td class="n">3,154,800</td><td class="n">3,785,600</td></tr>
+        <tr><td>الهامش التشغيلي</td><td class="n"><span dir="ltr">−16.7%</span></td><td class="n">15.0%</td><td class="n">23.6%</td><td class="n">28.4%</td><td class="n">30.8%</td></tr>
+        <tr><td>صافي الربح</td><td class="n"><span dir="ltr">−3,276,867</span></td><td class="n"><span dir="ltr">−1,641,650</span></td><td class="n"><span dir="ltr">−510,433</span></td><td class="n">1,396,250</td><td class="n">2,063,350</td></tr>
+        <tr><td>التدفق النقدي الحر</td><td class="n"><span dir="ltr">−84,780</span></td><td class="n">1,402,930</td><td class="n">2,146,626</td><td class="n">2,966,565</td><td class="n">3,470,309</td></tr>
+        <tr><td>نسبة تغطية خدمة الدين</td><td class="n">سماح</td><td class="n">1.03</td><td class="n">2.44</td><td class="n">3.83</td><td class="n">4.99</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <h4>الفارق بين صافي الربح والتدفق النقدي هنا هو جوهر الأطروحة</h4>
+    <p>
+      صافي الربح يبقى سالباً حتى السنة الثالثة بسبب إطفاء مصاريف ما قبل التشغيل والزكاة
+      المستحقة على الوعاء، بينما <strong>التدفق النقدي الحر يصبح موجباً من السنة الثانية</strong>
+      عند 1.40 مليون ريال. المشروع يولّد نقداً قبل أن يُظهر ربحاً محاسبياً — وهذا ما يجعل
+      التمويل الذاتي للفرع الرابع ممكناً من السنة الثالثة دون رأس مال جديد.
+    </p>
+  </div>
+
+  <figure>
+    <div class="chart">
+      <div class="chart-title">حساسية عائد المشروع</div>
+      <div class="chart-sub">نفس اختبار الضغط المطبّق على (أ) — لاحظ غياب الخانات الحمراء تماماً</div>
+      <div class="tw" style="border:none;background:none;margin:0">
+      <table class="heat">
+        <thead><tr><th class="rh">الإيراد ↓ / التكلفة ←</th><th>−4 نقاط</th><th><span dir="ltr">−2</span></th><th>القاعدة</th><th><span dir="ltr">+2</span></th><th>+4 نقاط</th></tr></thead>
+        <tbody>
+          <tr><th class="rh"><span dir="ltr">−25%</span></th>
+            <td style="background:var(--good-soft);color:var(--good)">10.8%</td>
+            <td style="background:var(--warn-soft);color:var(--warn)">8.6%</td>
+            <td style="background:var(--warn-soft);color:var(--warn)">6.2%</td>
+            <td style="background:var(--warn-soft);color:var(--warn)">3.7%</td>
+            <td style="background:var(--warn-soft);color:var(--warn)">1.0%</td></tr>
+          <tr><th class="rh"><span dir="ltr">−15%</span></th>
+            <td style="background:var(--good);color:var(--on-strong)">18.8%</td>
+            <td style="background:var(--good-soft);color:var(--good)">16.8%</td>
+            <td style="background:var(--good-soft);color:var(--good)">14.6%</td>
+            <td style="background:var(--good-soft);color:var(--good)">12.4%</td>
+            <td style="background:var(--good-soft);color:var(--good)">10.0%</td></tr>
+          <tr><th class="rh">القاعدة</th>
+            <td style="background:var(--good);color:var(--on-strong)">28.7%</td>
+            <td style="background:var(--good);color:var(--on-strong)">26.7%</td>
+            <td class="base" style="background:var(--good-soft);color:var(--good)">24.7%</td>
+            <td style="background:var(--good);color:var(--on-strong)">22.6%</td>
+            <td style="background:var(--good);color:var(--on-strong)">20.4%</td></tr>
+          <tr><th class="rh"><span dir="ltr">+15%</span></th>
+            <td style="background:var(--good);color:var(--on-strong)">36.9%</td>
+            <td style="background:var(--good);color:var(--on-strong)">35.1%</td>
+            <td style="background:var(--good);color:var(--on-strong)">33.1%</td>
+            <td style="background:var(--good);color:var(--on-strong)">31.0%</td>
+            <td style="background:var(--good);color:var(--on-strong)">28.9%</td></tr>
+          <tr><th class="rh"><span dir="ltr">+25%</span></th>
+            <td style="background:var(--good);color:var(--on-strong)">41.9%</td>
+            <td style="background:var(--good);color:var(--on-strong)">40.0%</td>
+            <td style="background:var(--good);color:var(--on-strong)">38.0%</td>
+            <td style="background:var(--good);color:var(--on-strong)">36.0%</td>
+            <td style="background:var(--good);color:var(--on-strong)">33.9%</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="legend">
+        <span class="k"><span class="sw" style="background:var(--good)"></span> فوق المعدل المرجعي بوضوح</span>
+        <span class="k"><span class="sw" style="background:var(--warn)"></span> قريب من المعدل المرجعي</span>
+        <span class="k">الإطار الأسود = القاعدة الأساسية</span>
+      </div>
+    </div>
+    <figcaption>
+      خمس وعشرون خانة، ولا واحدة سالبة. أسوأ سيناريو ممكن — انهيار الإشغال الربع مع
+      تدهور الهامش أربع نقاط — يبقي العائد عند 1.0%. المشروع لا يخسر رأس المال إلا
+      بإخفاق تشغيلي يتجاوز نطاق هذا الاختبار.
+    </figcaption>
+  </figure>
+
+  <h3>المخاطر الخاصة بهذا النموذج</h3>
+  <ul>
+    <li><strong>خطر الحادث والسمعة غير متماثل تماماً.</strong> حادثة سلامة واحدة في فرع واحد تضرب السلسلة كلها، ولا يوجد تحوط مالي يقابلها. هذا يبرر إنفاقاً على السلامة والتأمين والتدريب أعلى مما يبرره حساب العائد وحده.</li>
+    <li><strong>المقعد الشاغر لا يُستدرك.</strong> الإيراد موسمي بحدة ومرتبط بالعام الدراسي؛ طفل لم يُسجَّل في سبتمبر إيرادٌ ضائع لسنة كاملة. جهد التسويق يتركز في نافذة ضيقة، وإخفاق التسجيل فيها يُثبِّت أداء العام بأكمله.</li>
+    <li><strong>الإيجار هو المتغير الحاكم.</strong> ثلاثة عقود إيجار طويلة تمثل أكبر بند في المصاريف الثابتة؛ ارتفاع الإيجارات السكنية في الرياض يجعل تثبيت العقود لأطول مدة ممكنة قراراً مالياً لا إدارياً.</li>
+    <li><strong>حد السعودة 4,000 ريال</strong> ينطبق على الكوادر المساندة، والقطاع كثيف التوظيف النسائي — وهو ما يعمل لصالح النطاق عملياً لكنه يستوجب تخطيطاً صريحاً لهيكل الأجور لا افتراضه.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════ 9. الحالة المرفوضة ═══════════════════ -->
+<section id="s9">
+  <div class="proj-head is-crit">
+    <span class="tag">09 · الحالة المرفوضة (ج) · الترتيب 12 في الفرز</span>
+    <h2>مصنع تحويل غذائي — وجبات ومكونات مبردة ومجمدة</h2>
+    <div class="meta">
+      <span class="chip chip-crit">مرفوض — مدمّر للقيمة</span>
+      <span class="chip chip-crit">يتجاوز سقف رأس المال</span>
+    </div>
+  </div>
+
+  <p class="lede">
+    نعرض هذه الحالة كاملة لأن التصنيع الغذائي أكثر ما يُقترح على المستثمرين في هذه
+    الشريحة، وأسبابه المعلنة صحيحة تماماً — والنتيجة مع ذلك سالبة.
+  </p>
+
+  <div class="kpis">
+    <div class="kpi is-crit"><span class="lab">التكلفة الكلية</span><span class="val">27.92 م</span><span class="sub">تتجاوز السقف بـ40%</span></div>
+    <div class="kpi is-crit"><span class="lab">عائد المشروع</span><span class="val">2.6%</span><span class="sub">دون تكلفة رأس المال بكثير</span></div>
+    <div class="kpi is-crit"><span class="lab">القيمة الحالية الصافية</span><span class="val"><span dir="ltr"><span dir="ltr">−9.46</span></span> م</span><span class="sub">بخصم 9.8%</span></div>
+    <div class="kpi is-crit"><span class="lab">مضاعف رأس المال</span><span class="val">1.17x</span><span class="sub">على مدى 5 سنوات كاملة</span></div>
+  </div>
+
+  <h3>ما الذي يبدو صحيحاً في الأطروحة</h3>
+  <p>
+    المملكة تستورد نحو 80% من احتياجها الغذائي، وسوق التصنيع الغذائي يبلغ نحو 90 مليار
+    ريال ويُتوقع بلوغ السوق الغذائي 214 مليار بحلول 2030. صندوق التنمية الصناعية يموّل
+    حتى 75% من تكلفة المشروع ويُعطي أولوية لمشاريع إحلال الاستيراد، و(مدن) تؤجر الأراضي
+    الصناعية بريال إلى 4 ريالات للمتر سنوياً، مع دعم للطاقة وإعفاءات جمركية على معدات
+    الإنتاج ودعم تدريب. كل مكوّن من هذه المكونات صحيح.
+  </p>
+
+  <h3>ما الذي يكسر النموذج رغم ذلك</h3>
+
+  <div class="tw">
+    <table>
+      <caption>تشريح الفشل — أربعة عوامل متراكبة</caption>
+      <thead><tr><th>العامل</th><th class="n">الأثر</th><th>الشرح</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>رأس المال العامل</strong></td><td class="n">12.10 م</td>
+          <td>43% من التكلفة الكلية. مخزون 45 يوماً وتحصيل 62 يوماً وسداد 48 يوماً — والفجوة تُموَّل نقداً طوال دورة النمو.</td>
+        </tr>
+        <tr>
+          <td><strong>قاعدة التكاليف الثابتة</strong></td><td class="n">9.50 م</td>
+          <td>إيراد التعادل في السنة الخامسة 24.5 مليون ريال، أي 60% من الإيراد المتوقع. المصنع يجب أن يعمل بأكثر من نصف طاقته لمجرد ألا يخسر.</td>
+        </tr>
+        <tr>
+          <td><strong>الهامش الإجمالي</strong></td><td class="n">38.8%</td>
+          <td>سقف الهامش في التحويل الغذائي أدنى بنيوياً من الخدمات: 38.8% في السنة الخامسة مقابل 43.8% للتلبية و57.2% للحضانات.</td>
+        </tr>
+        <tr>
+          <td><strong>مضاعف الخروج</strong></td><td class="n">5.5x</td>
+          <td>الأصول الصناعية الصغيرة تُقيَّم بمضاعفات أدنى من الخدمات (7.0x–7.5x)، فتُخصم القيمة النهائية مرتين: أرباح أقل × مضاعف أقل.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <strong>حتى التمويل الميسّر لا ينقذه.</strong> نمذجنا 8.5 مليون ريال بكلفة 3.5%
+    وأجل عشر سنوات وسماح سنتين — شروط لا تتوفر في السوق التجاري — فبلغ عائد حقوق
+    الملكية 2.4%، أي <em>أدنى من عائد المشروع نفسه</em>. حين يكون عائد الأصل دون كلفة
+    الدين، تعمل الرافعة المالية عكسياً.
+  </p>
+
+  <p>
+    وقد جرّبنا إعادة الهيكلة قبل الرفض: استئجار مصنع جاهز من (مدن) بدل البناء خفّض
+    التكلفة الاستثمارية 6.3 مليون ريال — وهو تحسين حقيقي وكبير — لكن العائد بقي 2.6%.
+    المشكلة ليست في بند تكلفة واحد يمكن تصحيحه؛ المشكلة أن <strong>المصنع في هذا الحجم
+    يقع في المنطقة الخطأ من منحنى وفورات الحجم</strong>: يحمل تعقيد مصنع كبير دون طاقته.
+  </p>
+
+  <div class="callout is-crit">
+    <h4>متى يصبح هذا المشروع منطقياً</h4>
+    <p>
+      عند مضاعفة الطاقة تقريباً — رأس مال في نطاق 45 إلى 60 مليون ريال — تتوزع التكاليف
+      الثابتة على قاعدة إيراد أوسع ويتحسن العائد جوهرياً. أو، ضمن هذه الشريحة، بنموذج
+      مختلف كلياً: <strong>التصنيع بالتعاقد لدى مصنع قائم</strong> مع الاحتفاظ بالعلامة
+      التجارية والتوزيع. هذا يحوّل النموذج من كثيف الأصول إلى خفيفها، ويسقط رأس المال
+      العامل الصناعي، ويضع رأس المال حيث الهامش أعلى فعلاً — في العلامة والقناة لا في
+      خط الإنتاج.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════ 10. المقارنة والتوصية ═══════════════════ -->
+<section id="s10">
+  <div class="sec-head"><span class="num">10</span><h2>المقارنة والتوصية</h2></div>
+
+  <figure>
+    <div class="chart">
+      <div class="chart-title">عائد المشروع في ثلاثة سيناريوهات</div>
+      <div class="chart-sub">القاعدة الأساسية مقابل المتشائم والمتفائل · الخط المتقطع = تكلفة رأس المال المرجّحة 11.5%</div>
+      <div class="bars">
+        <div class="bar-row">
+          <span class="bar-lab">(د) الحضانات<br><span style="color:var(--ink-3);font-size:11.5px">القاعدة</span></span>
+          <div class="bar-track" title="القاعدة الأساسية 24.7%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:49.4%;background:var(--good)"></div></div>
+          <span class="bar-val" style="color:var(--good)">24.7%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab" style="color:var(--ink-3);font-size:12px">المتشائم</span>
+          <div class="bar-track" title="السيناريو المتشائم +2.7%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:5.4%;background:var(--warn)"></div></div>
+          <span class="bar-val" style="color:var(--warn)"><span dir="ltr">+2.7%</span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab" style="color:var(--ink-3);font-size:12px">المتفائل</span>
+          <div class="bar-track" title="السيناريو المتفائل 36.6%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:73.2%;background:var(--good)"></div></div>
+          <span class="bar-val" style="color:var(--good)">36.6%</span>
+        </div>
+
+        <div class="bar-row" style="margin-top:10px">
+          <span class="bar-lab">(أ) مركز التلبية<br><span style="color:var(--ink-3);font-size:11.5px">القاعدة</span></span>
+          <div class="bar-track" title="القاعدة الأساسية 21.5%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:43%;background:var(--good)"></div></div>
+          <span class="bar-val" style="color:var(--good)">21.5%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab" style="color:var(--ink-3);font-size:12px">المتشائم</span>
+          <div class="bar-track" title="السيناريو المتشائم −22.4%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:2px;background:var(--crit)"></div></div>
+          <span class="bar-val" style="color:var(--crit)"><span dir="ltr">−22.4%</span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab" style="color:var(--ink-3);font-size:12px">المتفائل</span>
+          <div class="bar-track" title="السيناريو المتفائل 38.8%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:77.6%;background:var(--good)"></div></div>
+          <span class="bar-val" style="color:var(--good)">38.8%</span>
+        </div>
+
+        <div class="bar-row" style="margin-top:10px">
+          <span class="bar-lab">(ب) المجمع الطبي<br><span style="color:var(--ink-3);font-size:11.5px">القاعدة</span></span>
+          <div class="bar-track" title="القاعدة الأساسية 21.4%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:42.8%;background:var(--good)"></div></div>
+          <span class="bar-val" style="color:var(--good)">21.4%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab" style="color:var(--ink-3);font-size:12px">المتشائم</span>
+          <div class="bar-track" title="السيناريو المتشائم −8.5%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:2px;background:var(--crit)"></div></div>
+          <span class="bar-val" style="color:var(--crit)"><span dir="ltr">−8.5%</span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab" style="color:var(--ink-3);font-size:12px">المتفائل</span>
+          <div class="bar-track" title="السيناريو المتفائل 35.2%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:70.4%;background:var(--good)"></div></div>
+          <span class="bar-val" style="color:var(--good)">35.2%</span>
+        </div>
+
+        <div class="bar-row" style="margin-top:10px">
+          <span class="bar-lab">(ج) المصنع<br><span style="color:var(--ink-3);font-size:11.5px">القاعدة</span></span>
+          <div class="bar-track" title="القاعدة الأساسية 2.6%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:5.2%;background:var(--crit)"></div></div>
+          <span class="bar-val" style="color:var(--crit)">2.6%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab" style="color:var(--ink-3);font-size:12px">المتشائم</span>
+          <div class="bar-track" title="السيناريو المتشائم −37.8%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:2px;background:var(--crit)"></div></div>
+          <span class="bar-val" style="color:var(--crit)"><span dir="ltr">−37.8%</span></span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab" style="color:var(--ink-3);font-size:12px">المتفائل</span>
+          <div class="bar-track" title="السيناريو المتفائل 16.9%"><span class="hurdle" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:33.8%;background:var(--warn)"></div></div>
+          <span class="bar-val" style="color:var(--warn)">16.9%</span>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="k"><span class="sw" style="background:var(--good)"></span> فوق تكلفة رأس المال</span>
+        <span class="k"><span class="sw" style="background:var(--warn)"></span> قريب منها أو دونها</span>
+        <span class="k"><span class="sw" style="background:var(--crit)"></span> سالب أو مدمّر للقيمة</span>
+        <span class="k"><span class="sw sw-dash"></span> تكلفة رأس المال 11.5%</span>
+        <span class="k">القيم السالبة تظهر كشريط صفري</span>
+      </div>
+    </div>
+    <figcaption>
+      المقارنة على القاعدة الأساسية وحدها مضللة: (أ) و(ب) و(د) تبدو متقاربة عند 21%–25%.
+      الفارق كله في الشريط الثاني — مدى الهبوط. الحضانات الوحيدة التي يبقى سيناريوها
+      المتشائم موجباً.
+    </figcaption>
+  </figure>
+
+  <div class="tw">
+    <table>
+      <caption>جدول القرار الكامل</caption>
+      <thead>
+        <tr><th>المؤشر</th><th class="n">(د) حضانات</th><th class="n">(أ) تلبية</th><th class="n">(ب) طبي</th><th class="n">(ج) مصنع</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>التكلفة الكلية</td><td class="n">13.09 م</td><td class="n">17.41 م</td><td class="n">19.45 م</td><td class="n">27.92 م</td></tr>
+        <tr><td>حقوق الملكية المطلوبة</td><td class="n">10.09 م</td><td class="n">13.41 م</td><td class="n">16.45 م</td><td class="n">19.42 م</td></tr>
+        <tr><td>عائد المشروع</td><td class="n">24.7%</td><td class="n">21.5%</td><td class="n">21.4%</td><td class="n">2.6%</td></tr>
+        <tr><td>عائد حقوق الملكية</td><td class="n">27.4%</td><td class="n">23.5%</td><td class="n">22.6%</td><td class="n">2.4%</td></tr>
+        <tr><td>القيمة الحالية الصافية</td><td class="n">8.82 م</td><td class="n">10.46 م</td><td class="n">11.35 م</td><td class="n"><span dir="ltr"><span dir="ltr">−9.46</span></span> م</td></tr>
+        <tr><td>مضاعف رأس المال (5 سنوات)</td><td class="n">3.21x</td><td class="n">3.29x</td><td class="n">3.07x</td><td class="n">1.17x</td></tr>
+        <tr><td>فترة الاسترداد</td><td class="n">4.22 سنة</td><td class="n">4.34</td><td class="n">4.34</td><td class="n">4.88</td></tr>
+        <tr><td>أول سنة ربح تشغيلي موجب</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n">3</td></tr>
+        <tr><td>أول سنة صافي ربح موجب</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">4</td></tr>
+        <tr><td>إيراد التعادل / إيراد السنة 5</td><td class="n">46%</td><td class="n">61%</td><td class="n">54%</td><td class="n">60%</td></tr>
+        <tr><td>أدنى نسبة تغطية دين</td><td class="n">1.03</td><td class="n">2.14</td><td class="n">1.54</td><td class="n">1.57</td></tr>
+        <tr><td>هامش التشغيل — السنة 5</td><td class="n">30.8%</td><td class="n">17.3%</td><td class="n">22.6%</td><td class="n">15.3%</td></tr>
+        <tr class="row-total"><td>العائد في السيناريو المتشائم</td><td class="n"><span dir="ltr">+2.7%</span></td><td class="n"><span dir="ltr">−22.4%</span></td><td class="n"><span dir="ltr">−8.5%</span></td><td class="n"><span dir="ltr">−37.8%</span></td></tr>
+        <tr><td>الحكم</td><td class="n"><span class="chip chip-good">مُوصى به</span></td><td class="n"><span class="chip chip-good">مشروط</span></td><td class="n"><span class="chip chip-warn">مشروط</span></td><td class="n"><span class="chip chip-crit">مرفوض</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>التوصية</h3>
+  <p>
+    <strong>لمستثمر واحد بسقف 20 مليون ريال:</strong> ابدأ بمشروع الحضانات (13.09 مليون)
+    واحتفظ بالباقي — نحو 7 ملايين — سيولةً جافة. هذا ليس تحفظاً بل استغلالٌ لبنية المشروع:
+    التدفق النقدي الحر يصبح موجباً من السنة الثانية، فيمكن تمويل الفرعين الرابع والخامس
+    ذاتياً بدءاً من السنة الثالثة. المحصلة سلسلة من خمسة فروع برأس مال أولي أقل من 14 مليون،
+    وعائد على حقوق الملكية يفوق ما تعطيه أي من الفرص الأخرى منفردة.
+  </p>
+  <p>
+    <strong>لمستثمر يقبل مخاطرة أعلى مقابل قيمة مطلقة أكبر:</strong> مركز التلبية (أ)
+    يعطي أعلى قيمة حالية صافية بين الفرص القابلة للتنفيذ عملياً (10.46 مليون) وأعلى
+    مضاعف لرأس المال (3.29x)، لكن بشرطٍ غير قابل للتفاوض: <strong>عقدان مؤسسيان مثبتان
+    قبل توقيع الإيجار</strong>. بدون هذا الشرط، السيناريو المتشائم (−22.4%) ليس احتمالاً
+    بعيداً بل هو المسار الافتراضي.
+  </p>
+  <p>
+    <strong>المجمع الطبي (ب)</strong> يبقى مشروطاً لا لأسباب مالية — أرقامه سليمة وقيمته
+    الحالية الأعلى مطلقاً — بل لأن نجاحه يتوقف على متغيرين خارج نطاق النموذج: تأمين
+    استشاريين بعقود شراكة في الأرباح، ودراسة موقع تثبت وجود حيّ ناقص الخدمة. أنجز
+    الاثنين قبل الالتزام، وينتقل الحكم إلى «موصى به».
+  </p>
+  <p>
+    <strong>المصنع (ج) مرفوض في هذه الشريحة</strong> ولا يُعاد النظر فيه إلا برأس مال
+    يتراوح بين 45 و60 مليون ريال، أو بتحويله إلى نموذج تصنيع بالتعاقد.
+  </p>
+</section>
+
+<!-- ═══════════════════ 11. التمويل والمخاطر ═══════════════════ -->
+<section id="s11">
+  <div class="sec-head"><span class="num">11</span><h2>هيكل التمويل ومصفوفة المخاطر</h2></div>
+
+  <h3>هيكل التمويل المقترح</h3>
+  <div class="tw">
+    <table>
+      <caption>مصادر التمويل — بالريال</caption>
+      <thead><tr><th>المشروع</th><th class="n">حقوق ملكية</th><th class="n">دين</th><th class="n">الكلفة</th><th class="n">الأجل / السماح</th><th>الأداة</th></tr></thead>
+      <tbody>
+        <tr><td>(د) الحضانات</td><td class="n">10,090,000</td><td class="n">3,000,000</td><td class="n">8.5%</td><td class="n">6 سنوات / 1</td><td>تمويل بنكي مكفول عبر كفالة</td></tr>
+        <tr><td>(أ) مركز التلبية</td><td class="n">13,410,000</td><td class="n">4,000,000</td><td class="n">8.5%</td><td class="n">6 سنوات / <strong>2</strong></td><td>تمويل بنكي مكفول + تأجير تمويلي للأسطول</td></tr>
+        <tr><td>(ب) المجمع الطبي</td><td class="n">16,450,000</td><td class="n">3,000,000</td><td class="n">8.5%</td><td class="n">6 سنوات / 1</td><td>تمويل بنكي + تأجير تمويلي للأجهزة</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    كلفة الدين المفترضة 8.5% تعكس بيئة يقف فيها معدل إعادة الشراء عند 4.25% وسعر الإقراض
+    بين البنوك قرب 4.84%، مضافاً إليه هامش ائتماني للمنشآت المتوسطة. التوقعات تشير إلى
+    دورة تيسير تدريجي، ولذلك <strong>يُفضَّل التمويل بسعر عائم على الثابت</strong> في هذا التوقيت.
+  </p>
+  <p>
+    ثلاث ملاحظات على الهيكلة: <strong>فترة السماح متغير تفاوضي مجاني</strong> — تمديدها في
+    مركز التلبية من 12 إلى 24 شهراً يرفع نسبة التغطية من 0.11 إلى 2.14 ويرفع العائد
+    1.1 نقطة دون أي تكلفة. <strong>نسبة الدين أُبقيت منخفضة عمداً</strong> (17%–23%) لأن كل ريال
+    دين إضافي يستهلك من هامش أمان السنة الثانية حيث النقد أضيق ما يكون. و<strong>التأجير
+    التمويلي للأصول المتحركة</strong> (الأسطول، الأجهزة الطبية) أفضل من الشراء النقدي — يحرر
+    سيولة حيث تكون أثمن، ولا يخفض العائد.
+  </p>
+
+  <h3>مصفوفة المخاطر</h3>
+  <div class="tw">
+    <table>
+      <caption>المخاطر الرئيسية — مرتبة بالأثر المتوقع</caption>
+      <thead><tr><th>الخطر</th><th>يمس</th><th class="n">الاحتمال</th><th class="n">الأثر</th><th>المعالجة</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>نفاد السيولة قبل التعادل</strong></td><td>الجميع</td>
+          <td class="n">مرتفع</td><td class="n">حرج</td>
+          <td>تحجيم رأس المال العامل عددياً + احتياطي 3 أشهر + تسهيل متجدد مكفول غير مسحوب</td>
+        </tr>
+        <tr>
+          <td><strong>تباطؤ منحنى بناء الإيراد</strong></td><td>(أ) خصوصاً</td>
+          <td class="n">مرتفع</td><td class="n">حرج</td>
+          <td>عقود مؤسسية مثبتة قبل الالتزام بالإيجار؛ البدء بمساحة أصغر قابلة للتوسع</td>
+        </tr>
+        <tr>
+          <td><strong>فقدان كوادر مفتاحية</strong></td><td>(ب) خصوصاً</td>
+          <td class="n">متوسط</td><td class="n">مرتفع</td>
+          <td>شراكة في الأرباح بدل الراتب الثابت؛ إشعار طويل؛ بناء العلامة على المنشأة</td>
+        </tr>
+        <tr>
+          <td><strong>هبوط التصنيف في نطاقات</strong></td><td>(أ) و(ج)</td>
+          <td class="n">متوسط</td><td class="n">مرتفع</td>
+          <td>تخطيط هيكل الأجور فوق حد 4,000 ريال منذ التأسيس؛ مراجعة ربعية للتصنيف</td>
+        </tr>
+        <tr>
+          <td><strong>ارتفاع الإيجار عند التجديد</strong></td><td>الجميع</td>
+          <td class="n">مرتفع</td><td class="n">متوسط</td>
+          <td>عقود طويلة بسقوف زيادة صريحة؛ الإشغال 97%–98% يضعف الموقف التفاوضي لاحقاً</td>
+        </tr>
+        <tr>
+          <td><strong>امتداد دورة التحصيل التأميني</strong></td><td>(ب)</td>
+          <td class="n">مرتفع</td><td class="n">متوسط</td>
+          <td>رفع نسبة الدفع المباشر عبر باقات مدفوعة مقدماً؛ كل 10 أيام تكلّف ~780 ألف ريال</td>
+        </tr>
+        <tr>
+          <td><strong>دخول منافس مموّل جيداً</strong></td><td>(أ) و(ب)</td>
+          <td class="n">متوسط</td><td class="n">متوسط</td>
+          <td>التخصص في شريحة عملاء محددة بدل المنافسة على السعر</td>
+        </tr>
+        <tr>
+          <td><strong>حادثة سلامة أو سمعة</strong></td><td>(د) و(ب)</td>
+          <td class="n">منخفض</td><td class="n">حرج</td>
+          <td>إنفاق على السلامة والتأمين أعلى مما يبرره حساب العائد؛ لا تحوط مالي بديل</td>
+        </tr>
+        <tr>
+          <td><strong>تشديد مالي عام يضغط الإنفاق</strong></td><td>الجميع</td>
+          <td class="n">متوسط</td><td class="n">متوسط</td>
+          <td>تجنّب الاعتماد على التعاقد الحكومي؛ الثلاثة المقترحة مصممة على طلب خاص</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════ 12. خارطة التنفيذ ═══════════════════ -->
+<section id="s12">
+  <div class="sec-head"><span class="num">12</span><h2>خارطة التنفيذ — الثمانية عشر شهراً الأولى</h2></div>
+  <p class="lede">
+    المراحل أدناه مرتبة بتسلسل حقيقي: كل مرحلة تنتج قراراً يمكن على أساسه إيقاف المشروع
+    قبل إنفاق المرحلة التالية. الإنفاق التراكمي حتى نهاية المرحلة الثانية أقل من 4% من
+    التكلفة الكلية.
+  </p>
+
+  <div class="phases">
+    <div class="phase">
+      <span class="when">شهر 0–2</span>
+      <div class="what">
+        <h4>التحقق قبل الإنفاق</h4>
+        <ul>
+          <li>دراسة موقع على مستوى الحي: كثافة الطلب والمنافسة ضمن نطاق 5 كم</li>
+          <li>عروض أسعار موقّعة لأكبر ثلاثة بنود رأسمالية — لا تقديرات</li>
+          <li>رأي استشاري ضريبي وزكوي على هيكل الملكية المقترح</li>
+          <li><strong>بوابة قرار:</strong> إن تجاوزت العروض الفعلية التقدير 15%، أعد بناء النموذج قبل المتابعة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <span class="when">شهر 2–4</span>
+      <div class="what">
+        <h4>التثبيت التعاقدي</h4>
+        <ul>
+          <li>(أ): خطابات نوايا ملزمة من عميلين مؤسسيين تغطيان 35%–40% من طاقة السنة الأولى</li>
+          <li>(ب): اتفاق مبدئي مع استشاريين أساسيين على أساس المشاركة في الأرباح</li>
+          <li>(د): حجز المواقع الثلاثة بخيارات شراء لا بعقود نهائية</li>
+          <li><strong>بوابة قرار:</strong> بدون التثبيت التعاقدي لا يُوقَّع أي عقد إيجار</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <span class="when">شهر 4–6</span>
+      <div class="what">
+        <h4>التأسيس والتمويل</h4>
+        <ul>
+          <li>السجل التجاري وشهادة التسجيل الاستثماري إن كانت الملكية أجنبية</li>
+          <li>إغلاق التمويل البنكي مع كفالة — والتفاوض على السماح 24 شهراً حيث ينطبق</li>
+          <li>التراخيص القطاعية: وزارة الصحة، وزارة التعليم، الترخيص اللوجستي الموحد</li>
+          <li>توقيع عقود الإيجار بعد اجتياز البوابتين السابقتين</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <span class="when">شهر 6–11</span>
+      <div class="what">
+        <h4>التنفيذ والتجهيز</h4>
+        <ul>
+          <li>التشطيب والتجهيز وتركيب الأنظمة، بمتابعة أسبوعية للتكلفة مقابل الميزانية</li>
+          <li>استقطاب الكوادر بهيكل أجور مخطط فوق حد السعودة منذ اليوم الأول</li>
+          <li>التشغيل التجريبي بحجم محدود قبل الافتتاح الكامل</li>
+          <li>تفعيل الفوترة الإلكترونية والتسجيل في ضريبة القيمة المضافة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <span class="when">شهر 11–18</span>
+      <div class="what">
+        <h4>التشغيل ومتابعة الانحراف</h4>
+        <ul>
+          <li>لوحة مؤشرات شهرية: الرصيد النقدي، الإشغال، الهامش الإجمالي، تصنيف نطاقات</li>
+          <li><strong>مؤشر الإنذار الأول:</strong> انحراف الرصيد النقدي عن المسار المنمذج بأكثر من 20% لشهرين متتاليين</li>
+          <li>مراجعة نصف سنوية للنموذج المالي بالأرقام الفعلية لا المفترضة</li>
+          <li>(د): قرار الفرع الرابع عند تجاوز إشغال الفروع الثلاثة 75%</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>استراتيجيات الخروج</h3>
+  <p>
+    قيمة الخروج في النماذج محسوبة بمضاعف على أرباح التشغيل في السنة الخامسة: 7.0x
+    للحضانات و6.0x لمركز التلبية و7.5x للمجمع الطبي. هذه مضاعفات محافظة للأصول الصغيرة؛
+    الأصول المؤسسية في نفس القطاعات تُقيَّم أعلى، وسدّ هذه الفجوة هو تحديداً ما يخلق
+    قيمة الخروج.
+  </p>
+  <ul>
+    <li><strong>البيع لمشغّل استراتيجي</strong> — المسار الأرجح للثلاثة. السلاسل الإقليمية في التعليم والرعاية الصحية تشتري القدرة التشغيلية الجاهزة بدل بنائها. يشترط دفاتر نظيفة مدققة من السنة الأولى، لا من سنة الخروج.</li>
+    <li><strong>البيع لصندوق ملكية خاصة</strong> — يتطلب حجماً أكبر: أرباح تشغيلية فوق 15 مليون ريال عادةً، أي أن الحضانات تحتاج بلوغ ثمانية إلى عشرة فروع أولاً. هذا يرجّح إعادة الاستثمار على التوزيع في السنوات الأولى.</li>
+    <li><strong>الاحتفاظ والتوزيع</strong> — خيار مشروع تماماً في الحضانات: تدفق نقدي حر يبلغ 3.47 مليون ريال في السنة الخامسة على استثمار 13.09 مليون يمثل عائداً نقدياً سنوياً يفوق 26% دون أي خروج.</li>
+    <li><strong>ما يرفع المضاعف فعلياً:</strong> عقود إيجار طويلة مثبتة، واستقلال الإيراد عن أشخاص بعينهم، وأنظمة موثقة قابلة للنقل، وتاريخ مالي مدقق. الثلاثة الأولى قرارات تشغيلية تُتخذ في السنة الأولى، لا في سنة البيع.</li>
+  </ul>
+</section>
+
+<!-- ═══════════════════ 13. قائمة التحقق ═══════════════════ -->
+<section id="s13">
+  <div class="sec-head"><span class="num">13</span><h2>ما يجب التحقق منه قبل الالتزام</h2></div>
+  <p class="lede">
+    كل بند أدناه افتراض في هذه الدراسة يمكن أن يقلب النتيجة إن اختلف جوهرياً عن الواقع.
+    مرتبة بحجم الأثر على العائد.
+  </p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>ما يُتحقق منه</th><th>الافتراض الحالي</th><th>كيف يُتحقق</th><th class="n">أثر الخطأ</th></tr></thead>
+      <tbody>
+        <tr><td>منحنى بناء الإيراد في السنتين الأوليين</td><td>بلوغ 54%–59% من إيراد السنة 5 خلال سنتين</td><td>مقابلات مع مشغّلين قائمين؛ بيانات فعلية من منشأة مماثلة</td><td class="n">حرج</td></tr>
+        <tr><td>متوسط قيمة الوحدة (الطلب / الزيارة / الرسوم)</td><td>مبني على معايير قطاعية منشورة</td><td>مسح أسعار ميداني لعشرة منافسين في نفس النطاق الجغرافي</td><td class="n">حرج</td></tr>
+        <tr><td>الإيجار الفعلي وشروط التصعيد</td><td>208–238 ريال/م² لوجستي؛ نطاقات سوقية للباقي</td><td>عروض موقّعة، لا معدلات سوقية منشورة</td><td class="n">مرتفع</td></tr>
+        <tr><td>دورة التحصيل التأميني الفعلية</td><td>88 يوماً بمزيج 55/45</td><td>مراجعة أعمار ذمم مدينة فعلية لدى منشأة عاملة</td><td class="n">مرتفع</td></tr>
+        <tr><td>كلفة الامتثال للسعودة</td><td>مضمَّنة ضمن الرواتب في المصاريف الثابتة</td><td>محاكاة تصنيف نطاقات على هيكل التوظيف المخطط</td><td class="n">مرتفع</td></tr>
+        <tr><td>عروض المعدات الرأسمالية</td><td>نطاقات سوقية + احتياطي 8%</td><td>ثلاثة عروض موقّعة لكل بند يتجاوز 500 ألف ريال</td><td class="n">متوسط</td></tr>
+        <tr><td>شروط التمويل الفعلية</td><td>8.5%، 6 سنوات، سماح 1–2</td><td>عرض بنكي مبدئي قبل الالتزام بأي إنفاق رأسمالي</td><td class="n">متوسط</td></tr>
+        <tr><td>مدة استخراج التراخيص</td><td>مضمَّنة في خارطة 18 شهراً</td><td>استشاري تراخيص محلي؛ التأخير يستهلك رأس المال العامل مباشرة</td><td class="n">متوسط</td></tr>
+        <tr><td>مضاعف الخروج</td><td>6.0x–7.5x على أرباح التشغيل</td><td>صفقات مقارنة حديثة في القطاع نفسه بالسوق المحلي</td><td class="n">متوسط</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <h4>النموذج مرفق ومفتوح</h4>
+    <p>
+      ملف <span class="num-lat">financial_model.py</span> المرفق يحتوي كل الافتراضات في
+      مكان واحد قابل للتعديل. بعد جمع الأرقام الفعلية من الميدان، استبدل قوائم الإيراد
+      ونسب التكلفة والمصاريف الثابتة وأعد التشغيل — يعيد المحرك حساب كل شيء تلقائياً،
+      بما فيه تحجيم رأس المال العامل ومصفوفات الحساسية. لا حاجة لإعادة بناء أي شيء يدوياً.
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════════ 14. المصادر ═══════════════════ -->
+<section id="s14" class="sources">
+  <div class="sec-head"><span class="num">14</span><h2>المصادر</h2></div>
+  <p>
+    البيانات الكلية والقطاعية أدناه استُخدمت لتأطير الأسواق وتحديد النطاقات. الافتراضات
+    التشغيلية التفصيلية داخل النماذج المالية هي تقديرات المؤلف مبنية على معايير قطاعية
+    عامة، ومسؤولية التحقق منها تقع ضمن العناية الواجبة كما هو موضح في القسم
+    <span class="num-lat">13</span>.
+  </p>
+  <ol>
+    <li><a href="https://www.arabnews.com/node/2628458/business-economy">Arab News — توقعات نمو الاقتصاد السعودي 4.5% في 2026</a></li>
+    <li><a href="https://www.oecd.org/en/publications/oecd-economic-outlook-volume-2026-issue-1_2d1956f0-en/full-report/saudi-arabia_f2e17db1.html">OECD Economic Outlook 2026 — السعودية</a></li>
+    <li><a href="https://saudigazette.com.sa/article/660978">Saudi Gazette — نمو الناتج المحلي 2.8% في الربع الأول 2026</a></li>
+    <li><a href="https://vision2030.ai/encyclopedia/interest-rate-saudi-arabia/">أسعار الفائدة ومعدل إعادة الشراء 2026</a></li>
+    <li><a href="https://cms.law/en/sau/legal-updates/explore-investment-in-saudi-arabia-the-new-investment-law">CMS — نظام الاستثمار الجديد وشهادة التسجيل الاستثماري</a></li>
+    <li><a href="https://www.clydeco.com/en/insights/2025/09/ksa-investment-law-implementing-regulations">Clyde &amp; Co — اللائحة التنفيذية لنظام الاستثمار</a></li>
+    <li><a href="https://www.middleeastbriefing.com/news/saudi-arabias-nitaqat-2026-update-latest-quotas-by-sector-and-what-foreign-employers-need-to-comply-now/">تحديث نطاقات 2026 — الحصص القطاعية وإلغاء النطاق الأصفر</a></li>
+    <li><a href="https://mercans.com/glossary/saudization-nitaqat/">Mercans — حدود الأجور واحتساب السعودي في نطاقات</a></li>
+    <li><a href="https://alraee.com.sa/saudi-arabia-corporate-tax-guide-2026/">دليل الضرائب والزكاة وضريبة القيمة المضافة 2026</a></li>
+    <li><a href="https://www.kafalah.gov.sa/ar/Pages/default.aspx">برنامج كفالة — الموقع الرسمي</a></li>
+    <li><a href="https://www.sidf.gov.sa/ar/Initiatives/Industrial-Sector-Support-Initiative/Promising-Factories">صندوق التنمية الصناعية — مبادرة المصانع الواعدة</a></li>
+    <li><a href="https://modon.gov.sa/en/Products/FinancingSolutions/Pages/LandLoan.aspx">هيئة المدن الصناعية (مدن) — الأراضي والحلول التمويلية</a></li>
+    <li><a href="https://www.mordorintelligence.com/industry-reports/saudi-arabia-third-party-logistics-3pl-market">Mordor Intelligence — سوق الخدمات اللوجستية للطرف الثالث</a></li>
+    <li><a href="https://www.mordorintelligence.com/industry-reports/saudi-arabia-last-mile-delivery-market">Mordor Intelligence — سوق توصيل الميل الأخير</a></li>
+    <li><a href="https://www.mordorintelligence.com/industry-reports/saudi-arabia-ecommerce-market">Mordor Intelligence — سوق التجارة الإلكترونية السعودي</a></li>
+    <li><a href="https://marketplace.sirdab.co/en/guides/warehouse-rental-guide-riyadh">دليل إيجارات المستودعات في الرياض 2026</a></li>
+    <li><a href="https://www.satestate.com/insights/warehouse-logistics-riyadh">تقرير المساحات اللوجستية في الرياض 2026</a></li>
+    <li><a href="https://www.mordorintelligence.com/industry-reports/saudi-arabia-chain-logistics-market">Mordor Intelligence — سوق سلاسل التبريد اللوجستية</a></li>
+    <li><a href="https://www.researchandmarkets.com/reports/5819801/ksa-dental-services-market-outlook-f-driven">Research and Markets — سوق خدمات الأسنان السعودي حتى 2027</a></li>
+    <li><a href="https://www.openpr.com/news/4301634/saudi-arabia-dermatology-devices-market-size-to-expand-at-a-cagr">سوق أجهزة الأمراض الجلدية 2026–2034</a></li>
+    <li><a href="https://int.cbamedicine.com/aesthetic-medicine-market-in-saudi-arabia/">سوق طب التجميل في السعودية ورؤية 2030</a></li>
+    <li><a href="https://www.mordorintelligence.com/industry-reports/ksa-private-k12-education-market">Mordor Intelligence — سوق التعليم الخاص</a></li>
+    <li><a href="https://vision2030.ai/investment/education/">دليل الاستثمار في قطاع التعليم والملكية الأجنبية</a></li>
+    <li><a href="https://vision2030.ai/sectors/manufacturing/food-processing/">قطاع التصنيع الغذائي — الحجم وإحلال الاستيراد</a></li>
+    <li><a href="https://www.imarcgroup.com/saudi-arabia-cloud-kitchen-market">IMARC — سوق المطابخ السحابية السعودي</a></li>
+    <li><a href="https://www.kitchenpark.com/en/blog/the-cost-to-open-a-cloud-kitchen-in-saudi-arabia/">تكلفة إنشاء مطبخ سحابي في السعودية</a></li>
+    <li><a href="https://www.knightfrank.com.sa/en/newsroom/article/2026/6/ksa-hospitality--religious-tourism-report">Knight Frank — تقرير الضيافة والسياحة الدينية</a></li>
+    <li><a href="https://gulfbusiness.com/en/2026/tourism/saudi-tourist-spending-hits-sar82-7bn-in-q1-as-domestic-travel-offsets-fall-in-foreign-arrivals/">Gulf Business — الإنفاق السياحي في الربع الأول 2026</a></li>
+    <li><a href="https://www.mordorintelligence.com/industry-reports/saudi-arabia-waste-management-market">Mordor Intelligence — سوق إدارة النفايات</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>
+    دراسة تحليلية مقارنة · أغسطس 2026 · جميع المبالغ بالريال السعودي.
+    الأرقام المالية مولّدة بالمحرك المرفق <span class="num-lat">financial_model.py</span>
+    وقابلة لإعادة الإنتاج بالكامل.
+  </p>
+  <p style="margin-top:12px">
+    هذه الدراسة أداة تحليلية لدعم القرار وليست توصية استثمارية أو استشارة مالية أو
+    ضريبية أو قانونية. النتائج مبنية على افتراضات مصرَّح بها قابلة للخطأ، والأداء
+    المنمذج ليس ضماناً للأداء الفعلي. يلزم إجراء عناية واجبة مستقلة والحصول على
+    استشارة مهنية مرخّصة قبل أي التزام رأسمالي.
+  </p>
+</footer>
+
+</main>
+
+<nav class="toc" aria-label="أقسام الدراسة">
+  <h2>المحتويات</h2>
+  <ol>
+    <li><a href="#s1"><span class="n">01</span> الملخص التنفيذي</a></li>
+    <li><a href="#s2"><span class="n">02</span> المنهجية والحدود</a></li>
+    <li><a href="#s3"><span class="n">03</span> السياق الكلي</a></li>
+    <li><a href="#s4"><span class="n">04</span> الإطار التنظيمي</a></li>
+    <li><a href="#s5"><span class="n">05</span> مصفوفة الفرز</a></li>
+    <li><a href="#s6"><span class="n">06</span> (أ) مركز التلبية</a></li>
+    <li><a href="#s7"><span class="n">07</span> (ب) المجمع الطبي</a></li>
+    <li><a href="#s8"><span class="n">08</span> (د) الحضانات</a></li>
+    <li><a href="#s9"><span class="n">09</span> (ج) المصنع — مرفوض</a></li>
+    <li><a href="#s10"><span class="n">10</span> المقارنة والتوصية</a></li>
+    <li><a href="#s11"><span class="n">11</span> التمويل والمخاطر</a></li>
+    <li><a href="#s12"><span class="n">12</span> خارطة التنفيذ</a></li>
+    <li><a href="#s13"><span class="n">13</span> قائمة التحقق</a></li>
+    <li><a href="#s14"><span class="n">14</span> المصادر</a></li>
+  </ol>
+</nav>
+
+</div>
+</div>
