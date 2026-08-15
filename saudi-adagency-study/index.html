@@ -1,0 +1,1438 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>وكالة ومصنع: دراسة جدوى الدعاية والإعلان</title>
+<style>
+/* ───────────────────────────────────────────────────────────
+   اللوحة — عالم الطباعة: حبر، مجنتا، سماوي
+   ألوان السلاسل وألوان الحالة مُتحقَّق منها بمقياس عمى الألوان
+   ─────────────────────────────────────────────────────────── */
+:root{
+  color-scheme: light;
+  --ground:#F2F0F2; --surface:#FFFFFF; --surface-2:#FAF8FA; --surface-3:#EAE5EA;
+  --ink:#1A1419; --ink-2:#5A4E58; --ink-3:#8A7E88;
+  --rule:#DDD6DC; --rule-strong:#BFB4BE;
+  --accent:#A31456; --accent-2:#C4276E; --accent-soft:#F7E8EF;
+  --good:#008A62; --warn:#B57F00; --crit:#B03325;
+  --good-soft:#E2F0EB; --warn-soft:#F6EEDC; --crit-soft:#F6E6E3;
+  --s1:#BE2168; --s2:#3A72B0; --s3:#B06A1E; --s4:#7856A8;
+  --on-strong:#FFFFFF; --masthead-ink:#F7EDF2;
+  --shadow:0 1px 2px rgba(26,20,25,.06), 0 10px 28px -20px rgba(26,20,25,.3);
+
+  --font-display:"Sakkal Majalla","Traditional Arabic","Noto Naskh Arabic","Amiri",Georgia,serif;
+  --font-body:"SF Arabic","Segoe UI","Noto Sans Arabic","Dubai",Tahoma,sans-serif;
+  --font-data:ui-monospace,"SF Mono","IBM Plex Mono","Cascadia Mono","Roboto Mono",Consolas,monospace;
+
+  --col:70ch; --wide:1210px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --ground:#121016; --surface:#17141A; --surface-2:#1E1A22; --surface-3:#272230;
+    --ink:#EDE7EC; --ink-2:#AFA3AC; --ink-3:#847886;
+    --rule:#302935; --rule-strong:#453C4A;
+    --accent:#E86FA0; --accent-2:#F08CB4; --accent-soft:#2B1622;
+    --good:#1BA98C; --warn:#AD9026; --crit:#E05E74;
+    --good-soft:#132B27; --warn-soft:#2A2415; --crit-soft:#2E1A1E;
+    --s1:#D94F86; --s2:#5E95D2; --s3:#B87029; --s4:#9B85D6;
+    --on-strong:#0F0C12; --masthead-ink:#150E13;
+    --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -20px rgba(0,0,0,.9);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --ground:#121016; --surface:#17141A; --surface-2:#1E1A22; --surface-3:#272230;
+  --ink:#EDE7EC; --ink-2:#AFA3AC; --ink-3:#847886;
+  --rule:#302935; --rule-strong:#453C4A;
+  --accent:#E86FA0; --accent-2:#F08CB4; --accent-soft:#2B1622;
+  --good:#1BA98C; --warn:#AD9026; --crit:#E05E74;
+  --good-soft:#132B27; --warn-soft:#2A2415; --crit-soft:#2E1A1E;
+  --s1:#D94F86; --s2:#5E95D2; --s3:#B87029; --s4:#9B85D6;
+  --on-strong:#0F0C12; --masthead-ink:#150E13;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -20px rgba(0,0,0,.9);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{background:var(--ground);color:var(--ink);font-family:var(--font-body);
+     font-size:16.5px;line-height:1.88;-webkit-font-smoothing:antialiased}
+.shell{max-width:var(--wide);margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+
+/* ── الترويسة ── */
+.masthead{background:var(--accent);color:var(--masthead-ink);border-bottom:5px solid var(--ink)}
+.masthead .shell{padding-block:clamp(36px,6vw,60px)}
+.eyebrow{font-family:var(--font-data);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+         opacity:.82;display:block;margin-bottom:16px}
+.masthead h1{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,5.4vw,54px);
+             line-height:1.18;text-wrap:balance;max-width:19ch;margin-bottom:16px;letter-spacing:-.005em}
+.masthead .standfirst{font-size:clamp(16px,2vw,19px);max-width:62ch;opacity:.95;line-height:1.8}
+.stampline{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px;font-family:var(--font-data);font-size:12px}
+.stampline span{border:1px solid currentColor;opacity:.75;padding:4px 11px;border-radius:2px;font-variant-numeric:tabular-nums}
+.proofstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;
+            background:rgba(255,255,255,.2);margin-top:30px;border-radius:2px;overflow:hidden}
+.proof{background:var(--accent);padding:15px 17px}
+.proof .pl{font-family:var(--font-data);font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;
+           opacity:.75;display:block;margin-bottom:7px;line-height:1.45}
+.proof .pv{font-family:var(--font-data);font-size:25px;font-weight:600;font-variant-numeric:tabular-nums;
+           display:block;letter-spacing:-.02em}
+.proof .ps{font-size:12.5px;opacity:.78;display:block;margin-top:5px;line-height:1.5}
+
+/* ── التخطيط ── */
+.layout{display:grid;grid-template-columns:1fr}
+@media (min-width:1090px){ .layout{grid-template-columns:minmax(0,1fr) 240px;gap:50px;align-items:start} }
+nav.toc{display:none}
+@media (min-width:1090px){
+  nav.toc{display:block;position:sticky;top:24px;padding:20px 0 40px;
+          border-inline-start:1px solid var(--rule);padding-inline-start:20px;font-size:13px;line-height:1.55}
+  nav.toc h2{font-family:var(--font-data);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+             color:var(--ink-3);margin-bottom:14px;font-weight:600}
+  nav.toc ol{list-style:none;display:flex;flex-direction:column;gap:9px}
+  nav.toc a{color:var(--ink-2);text-decoration:none;display:flex;gap:9px;
+            border-inline-start:2px solid transparent;padding-inline-start:9px;margin-inline-start:-11px}
+  nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent);border-inline-start-color:var(--accent)}
+  nav.toc .n{font-family:var(--font-data);font-size:10.5px;color:var(--ink-3);padding-top:3px}
+}
+main{padding-block:clamp(30px,5vw,52px) 60px;min-width:0}
+
+/* ── الأقسام ── */
+section{margin-bottom:clamp(46px,7vw,76px);scroll-margin-top:20px}
+.sec-head{display:flex;gap:14px;align-items:baseline;border-top:3px solid var(--ink);padding-top:14px;margin-bottom:8px}
+.sec-head .num{font-family:var(--font-data);font-size:13px;font-weight:700;color:var(--accent);
+               font-variant-numeric:tabular-nums;padding-top:4px}
+h2{font-family:var(--font-display);font-size:clamp(23px,3.5vw,32px);line-height:1.28;font-weight:700;text-wrap:balance}
+h3{font-family:var(--font-display);font-size:clamp(19px,2.4vw,24px);font-weight:700;margin:34px 0 10px;line-height:1.35;text-wrap:balance}
+h4{font-family:var(--font-data);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-3);font-weight:600;margin:26px 0 10px}
+p{margin-bottom:15px;max-width:var(--col)}
+.lede{font-size:18px;color:var(--ink-2);max-width:var(--col);margin-bottom:22px;line-height:1.85}
+ul,ol.body-list{max-width:var(--col);margin:0 0 16px;padding-inline-start:1.3em}
+li{margin-bottom:8px}
+strong{font-weight:700;color:var(--ink)}
+em{font-style:normal;color:var(--accent);font-weight:700}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.num-lat{font-family:var(--font-data);font-variant-numeric:tabular-nums;font-size:.9em}
+
+/* ── الجداول ── */
+.tw{overflow-x:auto;margin:18px 0 24px;border:1px solid var(--rule);border-radius:2px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
+caption{text-align:right;font-family:var(--font-data);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+        color:var(--ink-3);padding:12px 14px 0;font-weight:600}
+th,td{padding:9px 13px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top;line-height:1.55}
+thead th{background:var(--surface-3);font-size:12px;font-weight:700;color:var(--ink);
+         border-bottom:1px solid var(--rule-strong);white-space:nowrap;line-height:1.5}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:var(--surface-2)}
+td.n,th.n{font-family:var(--font-data);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;font-size:12.5px}
+tfoot td{background:var(--surface-2);font-weight:700;border-top:1px solid var(--rule-strong)}
+.row-total td{background:var(--surface-2);font-weight:700}
+
+/* ── شرائح ولوحات ── */
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-family:var(--font-data);
+      font-size:11px;font-weight:600;padding:3px 9px;border-radius:2px;border:1px solid}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.chip-good{color:var(--good);background:var(--good-soft);border-color:color-mix(in srgb,var(--good) 40%,transparent)}
+.chip-warn{color:var(--warn);background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 40%,transparent)}
+.chip-crit{color:var(--crit);background:var(--crit-soft);border-color:color-mix(in srgb,var(--crit) 40%,transparent)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);
+      border:1px solid var(--rule);margin:20px 0 26px;border-radius:2px;overflow:hidden}
+.kpi{background:var(--surface);padding:15px 16px}
+.kpi .lab{font-family:var(--font-data);font-size:10px;letter-spacing:.11em;text-transform:uppercase;
+          color:var(--ink-3);display:block;margin-bottom:7px;line-height:1.45}
+.kpi .val{font-family:var(--font-data);font-size:23px;font-weight:600;font-variant-numeric:tabular-nums;
+          letter-spacing:-.02em;line-height:1.15;display:block}
+.kpi .sub{font-size:12.5px;color:var(--ink-3);display:block;margin-top:5px;line-height:1.5}
+.kpi.is-good .val{color:var(--good)} .kpi.is-warn .val{color:var(--warn)}
+.kpi.is-crit .val{color:var(--crit)} .kpi.is-accent .val{color:var(--accent)}
+
+.callout{border-inline-start:3px solid var(--accent);background:var(--surface);padding:16px 18px;margin:22px 0;
+         max-width:var(--col);border-radius:0 2px 2px 0;box-shadow:var(--shadow)}
+.callout h4{margin-top:0;color:var(--accent)}
+.callout p:last-child,.callout ul:last-child{margin-bottom:0}
+.callout.is-crit{border-inline-start-color:var(--crit)} .callout.is-crit h4{color:var(--crit)}
+.callout.is-warn{border-inline-start-color:var(--warn)} .callout.is-warn h4{color:var(--warn)}
+.callout.is-good{border-inline-start-color:var(--good)} .callout.is-good h4{color:var(--good)}
+
+/* ── الرسوم ── */
+figure{margin:24px 0 28px}
+figcaption{font-size:13px;color:var(--ink-3);margin-top:10px;line-height:1.65;max-width:var(--col)}
+.chart{background:var(--surface);border:1px solid var(--rule);border-radius:2px;padding:20px 22px}
+.chart-title{font-family:var(--font-data);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+             font-weight:700;margin-bottom:6px;color:var(--accent)}
+.chart-sub{font-size:12.5px;color:var(--ink-3);margin-bottom:18px}
+
+.bars{display:flex;flex-direction:column;gap:13px}
+.bar-row{display:grid;grid-template-columns:clamp(96px,24%,168px) 1fr 66px;gap:12px;align-items:center}
+.bar-lab{font-size:13px;line-height:1.35}
+.bar-track{position:relative;height:22px;background:var(--surface-3);border-radius:2px;overflow:hidden}
+.bar-fill{position:absolute;inset-block:0;inset-inline-start:0;border-radius:0 3px 3px 0;z-index:1;transition:filter .15s}
+.bar-row:hover .bar-fill{filter:brightness(1.1)}
+.bar-val{font-family:var(--font-data);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;text-align:left}
+.thresh{position:absolute;inset-block:-4px;width:0;border-inline-start:2px dashed var(--ink-3);z-index:2;pointer-events:none}
+
+.stack{display:flex;flex-direction:column;gap:11px}
+.stack-row{display:grid;grid-template-columns:clamp(56px,12%,96px) 1fr 58px;gap:12px;align-items:center}
+.stack-track{display:flex;height:24px;border-radius:2px;overflow:hidden;background:var(--surface-3);gap:2px}
+.seg{height:100%;transition:filter .15s}
+.stack-row:hover .seg{filter:brightness(1.12)}
+
+/* أعمدة موسمية */
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;align-items:end;height:200px;position:relative;margin-bottom:6px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;gap:2px;height:100%}
+.cseg{width:100%;transition:filter .15s}
+.col:hover .cseg{filter:brightness(1.15)}
+.colnames{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;font-family:var(--font-data);
+          font-size:9.5px;color:var(--ink-3);text-align:center;margin-bottom:14px}
+.fixedline{position:absolute;inset-inline:0;border-top:2px dashed var(--ink-3);z-index:3;pointer-events:none}
+
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;padding-top:14px;border-top:1px solid var(--rule);
+        font-size:12.5px;color:var(--ink-2)}
+.legend .k{display:inline-flex;align-items:center;gap:7px}
+.legend .sw{width:12px;height:12px;border-radius:2px;flex:none}
+.legend .sw-dash{width:14px;height:0;border-top:2px dashed var(--ink-3)}
+
+.heat{width:100%;border-collapse:separate;border-spacing:2px;min-width:480px;font-size:12.5px}
+.heat th{background:none;border:none;font-family:var(--font-data);font-size:10.5px;color:var(--ink-3);
+         font-weight:600;padding:5px;white-space:nowrap;text-align:center}
+.heat th.rh{text-align:right;padding-inline-end:10px}
+.heat td{border:none;border-radius:2px;text-align:center;padding:9px 4px;font-family:var(--font-data);
+         font-variant-numeric:tabular-nums;font-weight:600;font-size:12.5px}
+.heat td.base{outline:2px solid var(--ink);outline-offset:-2px}
+
+.funnel{display:flex;flex-direction:column;gap:2px}
+.fstep{background:var(--accent-soft);border-inline-end:4px solid var(--accent);padding:13px 16px;
+       display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:baseline}
+.fstep .fl{font-size:14px}
+.fstep .fv{font-family:var(--font-data);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}
+.fstep.f2{margin-inline-start:8%} .fstep.f3{margin-inline-start:16%} .fstep.f4{margin-inline-start:24%}
+
+.phases{display:flex;flex-direction:column;gap:1px;background:var(--rule);border:1px solid var(--rule);
+        border-radius:2px;overflow:hidden;margin:20px 0}
+.phase{background:var(--surface);padding:16px 18px;display:grid;grid-template-columns:minmax(92px,auto) 1fr;gap:16px}
+.phase .when{font-family:var(--font-data);font-size:12px;color:var(--accent);font-weight:600;
+             font-variant-numeric:tabular-nums;padding-top:2px}
+.phase .what h4{margin:0 0 6px;color:var(--ink);font-family:var(--font-body);font-size:14.5px;
+                letter-spacing:0;text-transform:none;font-weight:700}
+.phase .what ul{margin:0;font-size:14.5px;color:var(--ink-2)}
+.phase .what li{margin-bottom:4px}
+
+.sources{font-size:14px;line-height:1.75}
+.sources ol{padding-inline-start:1.4em}
+.sources li{margin-bottom:9px;color:var(--ink-2)}
+footer{border-top:1px solid var(--rule);padding:26px 0 50px;font-size:13.5px;color:var(--ink-3)}
+footer p{max-width:var(--col)}
+
+/* ───────────────── الطباعة و PDF ───────────────── */
+@page{ size:A4; margin:17mm 15mm 18mm; }
+@media print{
+  :root{
+    --ground:#FFF; --surface:#FFF; --surface-2:#FAF8FA; --surface-3:#EAE5EA;
+    --ink:#1A1419; --ink-2:#4C424A; --ink-3:#7A6E78;
+    --rule:#CFC6CE; --rule-strong:#AFA3AE;
+    --accent:#A31456; --accent-2:#C4276E; --accent-soft:#F7E8EF;
+    --good:#008A62; --warn:#B57F00; --crit:#B03325;
+    --good-soft:#E2F0EB; --warn-soft:#F6EEDC; --crit-soft:#F6E6E3;
+    --s1:#BE2168; --s2:#3A72B0; --s3:#B06A1E; --s4:#7856A8;
+    --on-strong:#FFF; --masthead-ink:#F7EDF2; --shadow:none;
+  }
+  html,body{background:#fff}
+  body{font-size:10pt;line-height:1.68;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .shell{max-width:none;padding:0}
+  .masthead{break-after:page;border-bottom:2.5pt solid var(--ink)}
+  .masthead .shell{padding:38mm 14mm 30mm}
+  .masthead h1{font-size:29pt;max-width:none}
+  .masthead .standfirst{font-size:12pt;max-width:none}
+  .proofstrip{margin-top:13mm;grid-template-columns:repeat(2,1fr);background:rgba(255,255,255,.24)}
+  .layout{display:flex;flex-direction:column}
+  main{padding-block:0;order:2}
+  nav.toc{order:1;display:block;position:static;break-after:page;border:none;padding:0;margin:0;font-size:11pt}
+  nav.toc h2{font-size:9pt;margin-bottom:8mm}
+  nav.toc ol{display:block}
+  nav.toc li{margin-bottom:3.2mm;border-bottom:1px dotted var(--rule);padding-bottom:2.2mm}
+  nav.toc a{color:var(--ink);text-decoration:none;display:flex;gap:10px;border:none;padding:0;margin:0}
+  nav.toc .n{color:var(--accent);font-weight:600}
+  section{break-before:page;margin-bottom:0;padding-bottom:6mm}
+  section:first-of-type{break-before:auto}
+  h2{font-size:18pt} h3{font-size:13.5pt} h4{font-size:8.5pt}
+  h2,h3,h4{break-after:avoid}
+  p,li{orphans:3;widows:3}
+  p,.lede,ul,ol.body-list,figcaption,.callout,footer p{max-width:none}
+  .lede{font-size:11pt}
+  figure,.callout,.kpis,.phase,.chart,.funnel{break-inside:avoid}
+  .bar-row,.stack-row,.fstep{break-inside:avoid}
+  .cols{height:150px}
+  .tw{overflow:visible;break-inside:auto;width:100%}
+  table{min-width:0;width:100%;font-size:8pt;table-layout:auto}
+  .heat{min-width:0;font-size:7.6pt}
+  thead{display:table-header-group} tfoot{display:table-footer-group}
+  tr{break-inside:avoid}
+  th,td{padding:4px 6px}
+  thead th,th.n{white-space:normal;font-size:7.6pt;line-height:1.35}
+  td.n{font-size:7.8pt}
+  caption{font-size:8pt;padding:8px 8px 0}
+  .chip{white-space:normal;font-size:7.5pt}
+  .kpi .val{font-size:15pt} .kpi .lab{font-size:7.5pt}
+  .colnames{font-size:6.5pt}
+  tbody tr:hover{background:none}
+  a{color:var(--ink);text-decoration:none}
+  .sources a{color:var(--accent);text-decoration:underline}
+  footer{break-before:page;border-top:1.5pt solid var(--rule)}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="shell">
+    <span class="eyebrow">دراسة جدوى كاملة · دعاية وإعلان وفعاليات وتصنيع لوحات · المملكة العربية السعودية</span>
+    <h1>وكالة ومصنع: أين تُصنع القيمة في سوق الدعاية السعودي؟</h1>
+    <p class="standfirst">
+      دراسة لشركة دعاية وإعلان متوسطة الحجم بأربعة خطوط عمل — فعاليات ومعارض،
+      ولوحات وتصنيع، وخدمات إبداعية وإعلامية، وبيع طاقة المصنع للغير. الدراسة
+      تجيب على سؤال واحد قبل كل شيء: <strong>هل يستحق امتلاك مصنع؟</strong>
+      والجواب ليس نعم ولا لا — بل يتوقف على شرط واحد يقلب العائد من
+      <span class="num-lat">7.6%</span> إلى <span class="num-lat">38.4%</span>.
+    </p>
+
+    <div class="proofstrip">
+      <div class="proof">
+        <span class="pl">عائد المشروع</span>
+        <span class="pv">27.9%</span>
+        <span class="ps">حقوق الملكية <span class="num-lat">30.8%</span> · مضاعف <span class="num-lat">4.53x</span></span>
+      </div>
+      <div class="proof">
+        <span class="pl">رأس المال المطلوب</span>
+        <span class="pv">25.78 م</span>
+        <span class="ps"><span class="num-lat">19.78</span> ملكية · <span class="num-lat">6.0</span> دين</span>
+      </div>
+      <div class="proof">
+        <span class="pl">إيراد السنة الخامسة</span>
+        <span class="pv">71.0 م</span>
+        <span class="ps">هامش تشغيلي <span class="num-lat">20.7%</span></span>
+      </div>
+      <div class="proof">
+        <span class="pl">سوق الفعاليات 2026</span>
+        <span class="pv">3.54 مليار $</span>
+        <span class="ps">نمو مركّب <span class="num-lat">10.9%</span> حتى <span class="num-lat">2033</span></span>
+      </div>
+    </div>
+
+    <div class="stampline">
+      <span>أغسطس 2026</span>
+      <span>العملة: الريال السعودي</span>
+      <span>أفق التحليل: 5 سنوات</span>
+      <span>3 سيناريوهات هيكلية</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+<div class="layout">
+
+<main>
+
+<!-- ═════════ 01 ═════════ -->
+<section id="s1">
+  <div class="sec-head"><span class="num">01</span><h2>الملخص التنفيذي</h2></div>
+
+  <p class="lede">
+    سوق الدعاية والإعلان في المملكة يتوسع على جبهتين في وقت واحد: الإنفاق الإعلاني
+    الرقمي يبلغ <span class="num-lat">4.68</span> مليار دولار في <span class="num-lat">2026</span>
+    بنمو <span class="num-lat">16.8%</span>، وسوق الفعاليات والمعارض يبلغ
+    <span class="num-lat">3.54</span> مليار دولار متجهاً إلى <span class="num-lat">16.96</span>
+    مليار بحلول <span class="num-lat">2033</span>. الوكالة المتوسطة لا تنافس على الإنفاق
+    الإعلامي — بل على <strong>الإنتاج والتنفيذ</strong>: ما يُصنع ويُركّب ويُدار على الأرض.
+  </p>
+
+  <h3>ثلاثة هياكل، وثلاث نتائج مختلفة تماماً</h3>
+  <p>
+    بنينا نموذجاً كاملاً لثلاثة هياكل لنفس الشركة، بنفس خطة المبيعات في خطوط الوكالة
+    الثلاثة. الفارق الوحيد بينها هو قرار المصنع.
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>الهياكل الثلاثة — القاعدة الأساسية</caption>
+      <thead>
+        <tr><th>الهيكل</th><th class="n">رأس المال</th><th class="n">عائد المشروع</th>
+            <th class="n">القيمة الحالية</th><th class="n">إيراد س5</th>
+            <th class="n">هامش س5</th><th class="n">المتشائم</th><th>الحكم</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>وكالة + مصنع يبيع للغير</strong></td>
+          <td class="n">25.78 م</td><td class="n">27.9%</td><td class="n">29.24 م</td>
+          <td class="n">71.0 م</td><td class="n">20.7%</td><td class="n">−13.3%</td>
+          <td><span class="chip chip-good">موصى به</span></td>
+        </tr>
+        <tr>
+          <td>وكالة بلا مصنع (تصنيع من الباطن)</td>
+          <td class="n">15.85 م</td><td class="n">20.0%</td><td class="n">8.47 م</td>
+          <td class="n">57.0 م</td><td class="n">13.5%</td><td class="n">−48.9%</td>
+          <td><span class="chip chip-warn">مقبول</span></td>
+        </tr>
+        <tr>
+          <td>وكالة + مصنع للطلب الداخلي فقط</td>
+          <td class="n">27.03 م</td><td class="n">15.7%</td><td class="n">6.38 م</td>
+          <td class="n">57.0 م</td><td class="n">17.5%</td><td class="n">−46.0%</td>
+          <td><span class="chip chip-crit">مدمّر للقيمة</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout is-crit">
+    <h4>الاكتشاف المركزي: المصنع الذي يخدم نفسه فقط يخسر</h4>
+    <p>
+      قياس العائد الكلي بين خيارين مختلفَي الحجم مضلّل. السؤال الصحيح هو:
+      <strong>ما عائد الريال الإضافي المستثمَر في المصنع وحده؟</strong> حسبناه بطرح
+      مجموعتي التدفقات، والنتيجة قاطعة:
+    </p>
+    <ul>
+      <li><strong>مصنع يخدم الطلب الداخلي فقط:</strong> <span class="num-lat">11.18</span> مليون
+      رأس مال إضافي بعائد تفاضلي <span class="num-lat">7.6%</span> — <em>دون تكلفة رأس
+      المال (<span class="num-lat">11.5%</span>)</em> — وقيمة حالية سالبة
+      <span class="num-lat">−2.09</span> مليون. الوكالة تدفع ثمن مصنع لتوفّر هامش
+      مقاول الباطن، فتنتهي بخسارة أكبر مما وفّرت.</li>
+      <li><strong>مصنع يبيع طاقته للغير:</strong> <span class="num-lat">9.93</span> مليون
+      رأس مال إضافي بعائد تفاضلي <span class="num-lat">38.4%</span> وقيمة حالية موجبة
+      <span class="num-lat">+20.78</span> مليون.</li>
+    </ul>
+    <p>
+      المفارقة أن السيناريو الأنجح <strong>يحتاج رأس مال أقل</strong> من الفاشل
+      (<span class="num-lat">25.78</span> مقابل <span class="num-lat">27.03</span> مليون):
+      المبيعات الخارجية تولّد نقداً مبكراً فتقلّص حاجة رأس المال العامل.
+    </p>
+  </div>
+
+  <h3>أربع نتائج أخرى</h3>
+
+  <p>
+    <strong>أولاً: الموسمية هي الخطر الذي لا يظهر في الأرقام السنوية.</strong>
+    الفعاليات تتبع تقويماً حاداً — موسم الرياض من أكتوبر إلى مارس، ورمضان والصيف قاعان
+    عميقان. الفارق بين شهر الذروة وشهر القاع في خط الفعاليات وحده
+    <span class="num-lat">2.8</span> ضعف. <em>شركة فعاليات صرفة تسجّل خمسة أشهر بخسارة
+    تشغيلية كل عام</em> — والمصنع وخط الإبداع يخفضان الفارق إلى
+    <span class="num-lat">1.82</span> ضعف ويمحوان الأشهر الخاسرة تماماً.
+  </p>
+
+  <p>
+    <strong>ثانياً: المصنع ليس مصدر هامش فحسب — بل مثبّت للأعمال.</strong> في السيناريو
+    المتشائم يهبط العائد إلى <span class="num-lat">−48.9%</span> بلا مصنع، وإلى
+    <span class="num-lat">−13.3%</span> مع مصنع يبيع للغير. الفرق
+    <span class="num-lat">35.5</span> نقطة. السبب أن مبيعات المصنع الخارجية طلب
+    مستقل عن دورة الميزانيات التسويقية للعملاء.
+  </p>
+
+  <p>
+    <strong>ثالثاً: الربح المحاسبي يتأخر ثلاث سنوات.</strong> أرباح التشغيل تصبح موجبة
+    في السنة الثانية، لكن صافي الربح يبقى سالباً حتى السنة الثالثة بسبب إطفاء مصاريف
+    التأسيس والإهلاك والزكاة المستحقة على الوعاء. <strong>المستثمر الذي يقيس بالربح
+    السنوي سينزعج في وقت يكون فيه المشروع سليماً تماماً</strong> — ولذلك نعرض التدفق
+    النقدي والرصيد النقدي في كل جدول.
+  </p>
+
+  <p>
+    <strong>رابعاً: رأس المال العامل نصف المشروع.</strong>
+    <span class="num-lat">12.75</span> مليون من أصل <span class="num-lat">25.78</span> —
+    أي <span class="num-lat">49%</span>. الوكالات تُحصّل ببطء (<span class="num-lat">85</span>
+    يوماً)، والفعاليات تُنفق قبل الحدث بأسابيع وتُحصّل بعده بشهور. من يقدّر رأس المال
+    بجمع أثمان المعدات سيتوقف في الشهر الثامن.
+  </p>
+</section>
+
+<!-- ═════════ 02 ═════════ -->
+<section id="s2">
+  <div class="sec-head"><span class="num">02</span><h2>الأطروحة والفرصة</h2></div>
+
+  <h3>لماذا هذا التوقيت</h3>
+  <ul>
+    <li><strong>الإنفاق الإعلاني الرقمي</strong> ينمو <span class="num-lat">16.8%</span> سنوياً ليبلغ <span class="num-lat">4.68</span> مليار دولار في <span class="num-lat">2026</span>، بعد نمو مركّب <span class="num-lat">13.9%</span> خلال <span class="num-lat">2020–2025</span>.</li>
+    <li><strong>سوق الفعاليات والمعارض</strong> يتضاعف تقريباً كل سبع سنوات: من <span class="num-lat">3.54</span> مليار دولار في <span class="num-lat">2026</span> إلى <span class="num-lat">16.96</span> مليار بحلول <span class="num-lat">2033</span>.</li>
+    <li><strong>الإعلان الخارجي الرقمي</strong> ينمو <span class="num-lat">9.81%</span> سنوياً من <span class="num-lat">220.2</span> مليون دولار في <span class="num-lat">2025</span> إلى <span class="num-lat">511.2</span> مليون بحلول <span class="num-lat">2034</span>.</li>
+    <li><strong>منظمو المعارض العالميون يفتحون مكاتبهم في المملكة</strong> — وهذا يعني طلباً متنامياً ومستقراً على مقاولي التنفيذ المحليين.</li>
+  </ul>
+
+  <h3>أين تقف الوكالة المتوسطة في سلسلة القيمة</h3>
+  <p>
+    الإنفاق الإعلاني الكلي ليس السوق المتاح لنا. الجزء الأكبر منه <strong>شراء إعلامي</strong>
+    يذهب إلى المنصات والوسائل، وتتنافس عليه وكالات الإعلام الكبرى بميزانياتها وعلاقاتها
+    العالمية. ما يتبقى — ونقدّره بـ<span class="num-lat">18%</span> من الإنفاق — هو
+    <strong>الإنتاج والتنفيذ</strong>: الهوية، والمحتوى، واللوحات، وبناء الأجنحة، وتفعيل
+    الفعاليات. هذا هو ملعبنا، وهو ملعب يتطلب قدرة تشغيلية لا علاقات إعلامية.
+  </p>
+
+  <div class="callout">
+    <h4>الأطروحة في جملة واحدة</h4>
+    <p>
+      <strong>نبني شركة تنفيذ لا شركة أفكار.</strong> الأفكار سلعة وفيرة ورخيصة وقابلة
+      للاستنساخ؛ أما القدرة على تصميم جناح ثم تصنيعه في مصنعك ثم تركيبه في موعده ثم
+      صيانته — فهذه قدرة قليلة ومكلّفة البناء وصعبة النسخ. <em>الميزة التنافسية في هذا
+      القطاع تشغيلية لا إبداعية.</em>
+    </p>
+  </div>
+
+  <h3>الطموح — بصراحة عن حدوده</h3>
+  <p>
+    الهدف خلال خمس سنوات: <strong>وكالة تنفيذ متكاملة بإيراد <span class="num-lat">71</span>
+    مليون ريال وهامش تشغيلي <span class="num-lat">20.7%</span>، تملك مصنعاً يعمل كوحدة
+    أعمال مستقلة</strong>. هذا يضع الشركة في مصاف الوكالات المتوسطة الكبرى محلياً، لا في
+    مصاف الشبكات العالمية — والفارق بينهما ليس في الحجم فحسب بل في طبيعة العمل: الشبكات
+    تبيع الاستراتيجية والشراء الإعلامي، ونحن نبيع التنفيذ.
+  </p>
+  <p>
+    وما نتجنب الوعد به: <strong>لا نعد بأن نصبح شبكة إعلانية</strong>، ولا بالتوسع الخليجي
+    قبل السنة الخامسة، ولا بأن الإبداع سيكون مصدر التمايز. من يريد الاستثمار في وكالة
+    إبداعية نجمية يبحث عن نموذج آخر بمخاطر أخرى.
+  </p>
+</section>
+
+<!-- ═════════ 03 ═════════ -->
+<section id="s3">
+  <div class="sec-head"><span class="num">03</span><h2>تحجيم السوق</h2></div>
+
+  <p class="lede">
+    نبني الحجم من الأعلى نزولاً، وكل مُعامل تضييق معلن ومنفصل — ليتمكن المستثمر من
+    الاعتراض على أي خطوة وحدها بدل قبول رقم واحد أو رفضه.
+  </p>
+
+  <figure>
+    <div class="chart">
+      <div class="chart-title">سلسلة الاشتقاق</div>
+      <div class="chart-sub">سوقان منفصلان يخدمهما كيان واحد · التحويل بسعر 3.75 ريال للدولار</div>
+      <div class="funnel">
+        <div class="fstep"><span class="fl">الإنفاق الإعلاني الرقمي <span style="color:var(--ink-3)">(4.68 مليار دولار)</span></span><span class="fv">17.55 مليار ريال</span></div>
+        <div class="fstep f2"><span class="fl">حصة الإنتاج والتنفيذ منه <span style="color:var(--ink-3)">(18% — الباقي شراء إعلامي)</span></span><span class="fv">3.16 مليار ريال</span></div>
+        <div class="fstep"><span class="fl">سوق الفعاليات والمعارض <span style="color:var(--ink-3)">(3.54 مليار دولار)</span></span><span class="fv">13.28 مليار ريال</span></div>
+        <div class="fstep f2"><span class="fl">حصة المعارض منه <span style="color:var(--ink-3)">(40.1%)</span></span><span class="fv">5.32 مليار ريال</span></div>
+        <div class="fstep f3"><span class="fl">حصة بناء الأجنحة والإنتاج الميداني <span style="color:var(--ink-3)">(22%)</span></span><span class="fv">1.17 مليار ريال</span></div>
+        <div class="fstep f4" style="background:var(--surface-3);border-inline-end-color:var(--ink)"><span class="fl"><strong>السوق الكلي المتاح</strong></span><span class="fv" style="color:var(--ink)">4.33 مليار ريال</span></div>
+        <div class="fstep f4" style="margin-inline-start:32%"><span class="fl">القابل للخدمة <span style="color:var(--ink-3)">(جغرافياً 62% × نطاق الحجم 45%)</span></span><span class="fv">1.21 مليار ريال</span></div>
+        <div class="fstep f4" style="margin-inline-start:40%;background:var(--surface-3);border-inline-end-color:var(--ink)"><span class="fl"><strong>حصتنا المستهدفة سنة 5</strong> <span style="color:var(--ink-3)">(57 مليون من خطوط الوكالة)</span></span><span class="fv" style="color:var(--ink)">4.7%</span></div>
+      </div>
+    </div>
+    <figcaption>
+      لاحظ أن حصة الـ<span class="num-lat">4.7%</span> محسوبة على إيراد خطوط الوكالة
+      (<span class="num-lat">57</span> مليون) لا على الإيراد الكلي
+      (<span class="num-lat">71</span> مليون) — لأن مبيعات المصنع للغير تخدم سوقاً
+      مختلفاً (تصنيع لحساب الغير) لا يقع ضمن هذا التحجيم. إدراجها كان سيضخّم الحصة
+      المعلنة دون وجه حق.
+    </figcaption>
+  </figure>
+
+  <h3>حدود هذا التحجيم</h3>
+  <p>
+    مُعاملا <span class="num-lat">18%</span> (حصة الإنتاج) و<span class="num-lat">22%</span>
+    (حصة بناء الأجنحة) هما أضعف حلقتين في السلسلة: كلاهما تقدير مهني لا رقم منشور. لو
+    كان الأول <span class="num-lat">12%</span> بدل <span class="num-lat">18%</span>،
+    ينكمش السوق المتاح إلى <span class="num-lat">3.28</span> مليار وترتفع حصتنا المستهدفة
+    إلى <span class="num-lat">6.2%</span> — وهي لا تزال معقولة. <strong>الأطروحة لا تنهار
+    بتغيير هذين المعاملين، لكن يجب التحقق منهما ميدانياً</strong> كما في القسم
+    <span class="num-lat">15</span>.
+  </p>
+</section>
+
+<!-- ═════════ 04 ═════════ -->
+<section id="s4">
+  <div class="sec-head"><span class="num">04</span><h2>قطاع الفعاليات والمؤتمرات</h2></div>
+
+  <p class="lede">
+    هذا القطاع هو محرك النمو في الأطروحة، ويستحق تفصيلاً منفصلاً: حجمه، وتقويمه،
+    ولاعبوه، وكيف يترجَم إلى عقود لشركة تنفيذ.
+  </p>
+
+  <div class="kpis">
+    <div class="kpi is-accent"><span class="lab">حجم السوق 2026</span><span class="val">3.54 مليار $</span><span class="sub">مقاييس أخرى تضعه أعلى — نأخذ بالأدنى</span></div>
+    <div class="kpi"><span class="lab">النمو السنوي المركّب</span><span class="val">10.9%</span><span class="sub">حتى 2033</span></div>
+    <div class="kpi"><span class="lab">حصة المعارض</span><span class="val">40.1%</span><span class="sub">من سوق الفعاليات — أكبر شريحة</span></div>
+    <div class="kpi"><span class="lab">زوار موسم الرياض</span><span class="val">20+ مليون</span><span class="sub">لكل نسخة</span></div>
+  </div>
+
+  <h3>البنية المؤسسية للقطاع</h3>
+  <p>
+    القطاع انتقل من فعاليات متفرقة إلى صناعة منظّمة. <strong>مِسّه فرانكفورت</strong> و<strong>كولنمِسّه</strong>
+    و<strong>مجموعة MCH</strong> و<strong>Oak View Group</strong> أكّدت فتح مكاتب لها في المملكة،
+    و<strong>Comexposium</strong> و<strong>Honegger</strong> أعلنتا دخول السوق في
+    <span class="num-lat">2026</span>. وفي قمة MICE الدولية بالرياض أُعلن عن
+    <span class="num-lat">20</span> صفقة في القطاع.
+  </p>
+  <p>
+    <strong>هذا أهم من أرقام النمو نفسها.</strong> دخول المنظمين العالميين يعني معارض
+    متكررة بمواعيد ثابتة ومعايير تنفيذ عالية — أي طلباً <em>قابلاً للتخطيط</em> بدل طلب
+    موسمي عشوائي. ومنظم المعرض لا يبني الأجنحة بنفسه، بل يعتمد على مقاولي تنفيذ محليين
+    معتمدين لديه. <strong>الاعتماد لدى ثلاثة منظمين كبار أثمن من أي حملة تسويقية.</strong>
+  </p>
+
+  <h3>التقويم — ولماذا يحكم كل شيء</h3>
+  <div class="tw">
+    <table>
+      <caption>البنية الموسمية للطلب</caption>
+      <thead><tr><th>الفترة</th><th>ما يجري</th><th class="n">مؤشر الطلب</th><th>الأثر التشغيلي</th></tr></thead>
+      <tbody>
+        <tr><td><strong>أكتوبر – مارس</strong></td>
+            <td>موسم الرياض، معارض الخريف والشتاء، المؤتمرات الكبرى، فورمولا 1 في جدة</td>
+            <td class="n">1.10 – 1.40</td>
+            <td>ذروة مطلقة: الطاقة التنفيذية هي القيد لا الطلب</td></tr>
+        <tr><td><strong>سبتمبر</strong></td>
+            <td>بداية الموسم، معرض الفعاليات السعودي، تجهيز ما بعد الصيف</td>
+            <td class="n">1.05</td>
+            <td>شهر التعاقد — يُحسم فيه ثلث العام</td></tr>
+        <tr><td><strong>أبريل ورمضان</strong></td>
+            <td>توقف شبه كامل للفعاليات، وحملات موسمية محدودة</td>
+            <td class="n">0.70</td>
+            <td>هبوط حاد مع بقاء التكاليف الثابتة</td></tr>
+        <tr><td><strong>يونيو – أغسطس</strong></td>
+            <td>الصيف: سفر، حرارة، توقف المعارض الداخلية</td>
+            <td class="n">0.50 – 0.60</td>
+            <td><strong>القاع</strong> — أخطر ثلاثة أشهر في السنة</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>كيف يُترجَم القطاع إلى عقود</h3>
+  <div class="tw">
+    <table>
+      <caption>أنواع العمل وتسعيره</caption>
+      <thead><tr><th>نوع العمل</th><th class="n">نطاق السعر</th><th>ملاحظة</th></tr></thead>
+      <tbody>
+        <tr><td>جناح معياري (مودولار)</td><td class="n">~970 ريال/م²</td><td>هامش أرفع، تنفيذ سريع، قابل لإعادة الاستخدام</td></tr>
+        <tr><td>جناح مصمّم خصيصاً</td><td class="n">~1,680 ريال/م²</td><td>الشريحة المستهدفة — هامش أفضل وتمايز حقيقي</td></tr>
+        <tr><td>جناح كبير أو بطابقين</td><td class="n">2,450 ريال/م² فأكثر</td><td>يتطلب هندسة إنشائية واعتمادات سلامة</td></tr>
+        <tr><td>تفعيل فعالية أو منطقة</td><td class="n">حسب النطاق</td><td>يشمل التصميم والتصنيع والتركيب والتشغيل والفك</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    السعر يشمل عادةً التصميم والتصنيع والجرافيك والنقل والتركيب والدعم الميداني والفك.
+    <strong>وهذه بالضبط سلسلة القيمة التي يملكها من لديه مصنع</strong>: أربع من الحلقات
+    السبع تُنفَّذ داخلياً بدل شرائها من الباطن.
+  </p>
+
+  <div class="callout is-warn">
+    <h4>المخاطرة الخاصة بالفعاليات: الموعد لا يتأجل</h4>
+    <p>
+      في المقاولات العادية يمكن التفاوض على تمديد. في الفعاليات، المعرض يفتح أبوابه في
+      موعده سواء اكتمل جناحك أم لا. هذا يفرض ثلاثة قيود على النموذج: <strong>احتياطي
+      طاقة تنفيذية</strong> في أشهر الذروة، و<strong>غرامات تأخير</strong> يجب تسعيرها
+      في العقد لا تجاهلها، و<strong>مخزون أمان</strong> من المواد الحرجة قبل الموسم —
+      وهو أحد أسباب افتراض <span class="num-lat">30</span> يوم مخزون في النموذج بدل
+      <span class="num-lat">10</span> للوكالة بلا مصنع.
+    </p>
+  </div>
+</section>
+
+<!-- ═════════ 05 ═════════ -->
+<section id="s5">
+  <div class="sec-head"><span class="num">05</span><h2>سؤال المصنع</h2></div>
+
+  <p class="lede">
+    هذا القسم يجيب على السؤال الذي بُنيت الدراسة حوله. الجواب مبني على تحليل تفاضلي:
+    ليس «أي الهيكلين أعلى عائداً» بل «ما عائد رأس المال الإضافي المستثمَر في المصنع وحده».
+  </p>
+
+  <figure>
+    <div class="chart">
+      <div class="chart-title">العائد على رأس المال الإضافي للمصنع</div>
+      <div class="chart-sub">الفرق بين تدفقات كل هيكل وتدفقات الوكالة بلا مصنع · الخط المتقطع = تكلفة رأس المال 11.5%</div>
+      <div class="bars">
+        <div class="bar-row">
+          <span class="bar-lab">مصنع للطلب الداخلي فقط<br><span style="color:var(--ink-3);font-size:11.5px">+11.18 مليون رأس مال</span></span>
+          <div class="bar-track" title="عائد تفاضلي 7.6% — دون تكلفة رأس المال"><span class="thresh" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:15.2%;background:var(--crit)"></div></div>
+          <span class="bar-val" style="color:var(--crit)">7.6%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-lab">مصنع يبيع طاقته للغير<br><span style="color:var(--ink-3);font-size:11.5px">+9.93 مليون رأس مال</span></span>
+          <div class="bar-track" title="عائد تفاضلي 38.4%"><span class="thresh" style="inset-inline-start:23%"></span><div class="bar-fill" style="width:76.8%;background:var(--good)"></div></div>
+          <span class="bar-val" style="color:var(--good)">38.4%</span>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="k"><span class="sw" style="background:var(--crit)"></span> دون تكلفة رأس المال — لا يستحق</span>
+        <span class="k"><span class="sw" style="background:var(--good)"></span> فوقها بفارق واسع</span>
+        <span class="k"><span class="sw sw-dash"></span> تكلفة رأس المال 11.5%</span>
+        <span class="k">المقياس 0–50%</span>
+      </div>
+    </div>
+    <figcaption>
+      نفس المعدات، نفس المبنى، نفس الفريق الفني. الفارق الوحيد أن أحدهما يبيع طاقته
+      الفائضة والآخر يتركها عاطلة. <strong>المصنع ليس قراراً هندسياً بل قرار استغلال طاقة.</strong>
+    </figcaption>
+  </figure>
+
+  <h3>لماذا يخسر المصنع المغلق</h3>
+  <p>
+    المنطق الشائع: «سنوفّر هامش مقاول الباطن». والحساب يبدو مقنعاً — التصنيع الداخلي
+    يرفع الهامش الإجمالي للوحات من <span class="num-lat">24.5%</span> إلى
+    <span class="num-lat">50%</span> في السنة الخامسة، وللفعاليات من
+    <span class="num-lat">31.5%</span> إلى <span class="num-lat">38%</span>. لكن هذا
+    التوفير يُقارَن بثلاث تكاليف تُنسى عادة:
+  </p>
+  <ul>
+    <li><strong>رأس المال المجمّد:</strong> <span class="num-lat">5.53</span> مليون معدات لا تعمل إلا بقدر ما تطلبه الوكالة منها.</li>
+    <li><strong>التكلفة الثابتة الجديدة:</strong> نحو <span class="num-lat">2.05–4.45</span> مليون ريال سنوياً رواتب وإيجاراً وصيانةً وكهرباءً — تُدفع في يوليو كما تُدفع في نوفمبر.</li>
+    <li><strong>الطاقة العاطلة:</strong> طلب الوكالة الداخلي في السنة الخامسة يشغّل جزءاً من طاقة المصنع فقط. الباقي إهلاك على معدات ساكنة.</li>
+  </ul>
+  <p>
+    المحصلة: <span class="num-lat">2.28</span> مليون ريال أرباح تشغيل إضافية في السنة
+    الخامسة مقابل <span class="num-lat">11.18</span> مليون رأس مال — عائد
+    <span class="num-lat">7.6%</span>. <em>لو كان المصنع صندوق ادخار لكان أداؤه أفضل.</em>
+  </p>
+
+  <h3>ولماذا يربح المصنع المفتوح</h3>
+  <p>
+    ببيع الطاقة الفائضة لأطراف ثالثة — وكالات أخرى، مقاولي تشطيب، سلاسل تجزئة، منظمي
+    معارض — ترتفع مبيعات المصنع من صفر إلى <span class="num-lat">14</span> مليون ريال في
+    السنة الخامسة بهامش إجمالي <span class="num-lat">44%</span>. التكلفة الثابتة الإضافية
+    لهذا الخط محدودة (فريق مبيعات وورديّة ثانية:
+    <span class="num-lat">0.4</span> إلى <span class="num-lat">1.4</span> مليون سنوياً)
+    لأن المعدات والمبنى والإدارة موجودة أصلاً. <strong>كل ريال إضافي من المبيعات
+    الخارجية يمر على تكلفة ثابتة مدفوعة مسبقاً.</strong>
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>الأثر التفاضلي للمصنع — مقابل الوكالة بلا مصنع</caption>
+      <thead><tr><th>المؤشر</th><th class="n">مصنع داخلي فقط</th><th class="n">مصنع + بيع للغير</th></tr></thead>
+      <tbody>
+        <tr><td>رأس المال الإضافي</td><td class="n">+11,180,000</td><td class="n">+9,930,000</td></tr>
+        <tr><td>العائد على الإضافة وحدها</td><td class="n">+7.6%</td><td class="n">+38.4%</td></tr>
+        <tr><td>القيمة الحالية للإضافة</td><td class="n">−2,085,492</td><td class="n">+20,778,506</td></tr>
+        <tr><td>فرق أرباح التشغيل — السنة 5</td><td class="n">+2,275,000</td><td class="n">+7,035,000</td></tr>
+        <tr class="row-total"><td>فرق العائد في السيناريو المتشائم</td><td class="n">+2.9 نقطة</td><td class="n">+35.5 نقطة</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout is-warn">
+    <h4>الشرط الذي يجعل هذا حقيقياً لا ورقياً</h4>
+    <p>
+      بيع طاقة المصنع للغير ليس قراراً يُتخذ في الميزانية — بل <strong>عمل مختلف يحتاج
+      فريق مبيعات مختلف</strong>. بيع خدمة تصنيع لوكالة منافسة يختلف كلياً عن بيع حملة
+      لعميل نهائي: العميل هنا فنّي، يقارن بالسعر والموعد والجودة لا بالفكرة. إن لم يُبنَ
+      هذا الفريق فعلياً — وله ميزانية مرصودة في النموذج — <em>فالمصنع سيكون النسخة
+      الخاسرة لا الرابحة، ويهبط العائد الكلي من <span class="num-lat">27.9%</span> إلى
+      <span class="num-lat">15.7%</span></em>.
+    </p>
+  </div>
+</section>
+
+<!-- ═════════ 06 ═════════ -->
+<section id="s6">
+  <div class="sec-head"><span class="num">06</span><h2>موسمية الطلب</h2></div>
+
+  <p class="lede">
+    الأرقام السنوية تخفي أخطر ما في هذا النشاط. الشركة لا تفلس في سنة سيئة — بل في
+    ثلاثة أشهر سيئة متتالية لا تملك سيولة لتجاوزها.
+  </p>
+
+  <figure>
+    <div class="chart">
+      <div class="chart-title">توزيع إيراد السنة الخامسة شهرياً</div>
+      <div class="chart-sub">خطوط الوكالة الثلاثة فقط — بلا مبيعات المصنع الخارجية · الخط المتقطع = مصاريفها الثابتة الشهرية (1.375 مليون ريال)</div>
+      <div class="cols">
+        <span class="fixedline" style="bottom:22.09%"></span>
+        <div class="col" title="يناير 5.31 مليون"><div class="cseg" style="height:17.67%;background:var(--s3)"></div><div class="cseg" style="height:28.12%;background:var(--s2)"></div><div class="cseg" style="height:39.48%;background:var(--s1)"></div></div>
+        <div class="col" title="فبراير 5.36 مليون"><div class="cseg" style="height:16.87%;background:var(--s3)"></div><div class="cseg" style="height:28.12%;background:var(--s2)"></div><div class="cseg" style="height:41.20%;background:var(--s1)"></div></div>
+        <div class="col" title="مارس 5.02 مليون"><div class="cseg" style="height:16.07%;background:var(--s3)"></div><div class="cseg" style="height:26.78%;background:var(--s2)"></div><div class="cseg" style="height:37.77%;background:var(--s1)"></div></div>
+        <div class="col" title="أبريل 3.85 مليون"><div class="cseg" style="height:13.66%;background:var(--s3)"></div><div class="cseg" style="height:24.10%;background:var(--s2)"></div><div class="cseg" style="height:24.03%;background:var(--s1)"></div></div>
+        <div class="col" title="مايو 4.35 مليون"><div class="cseg" style="height:15.26%;background:var(--s3)"></div><div class="cseg" style="height:25.44%;background:var(--s2)"></div><div class="cseg" style="height:29.18%;background:var(--s1)"></div></div>
+        <div class="col" title="يونيو 3.68 مليون"><div class="cseg" style="height:14.46%;background:var(--s3)"></div><div class="cseg" style="height:24.10%;background:var(--s2)"></div><div class="cseg" style="height:20.60%;background:var(--s1)"></div></div>
+        <div class="col" title="يوليو 3.29 مليون"><div class="cseg" style="height:12.85%;background:var(--s3)"></div><div class="cseg" style="height:22.76%;background:var(--s2)"></div><div class="cseg" style="height:17.17%;background:var(--s1)"></div></div>
+        <div class="col" title="أغسطس 3.53 مليون"><div class="cseg" style="height:13.66%;background:var(--s3)"></div><div class="cseg" style="height:24.10%;background:var(--s2)"></div><div class="cseg" style="height:18.88%;background:var(--s1)"></div></div>
+        <div class="col" title="سبتمبر 5.18 مليون"><div class="cseg" style="height:17.67%;background:var(--s3)"></div><div class="cseg" style="height:29.46%;background:var(--s2)"></div><div class="cseg" style="height:36.05%;background:var(--s1)"></div></div>
+        <div class="col" title="أكتوبر 5.95 مليون"><div class="cseg" style="height:18.48%;background:var(--s3)"></div><div class="cseg" style="height:30.80%;background:var(--s2)"></div><div class="cseg" style="height:46.35%;background:var(--s1)"></div></div>
+        <div class="col" title="نوفمبر 5.97 مليون"><div class="cseg" style="height:18.48%;background:var(--s3)"></div><div class="cseg" style="height:29.46%;background:var(--s2)"></div><div class="cseg" style="height:48.07%;background:var(--s1)"></div></div>
+        <div class="col" title="ديسمبر 5.52 مليون"><div class="cseg" style="height:17.67%;background:var(--s3)"></div><div class="cseg" style="height:28.12%;background:var(--s2)"></div><div class="cseg" style="height:42.92%;background:var(--s1)"></div></div>
+      </div>
+      <div class="colnames">
+        <span>ينا</span><span>فبر</span><span>مار</span><span>أبر</span><span>ماي</span><span>يون</span><span>يول</span><span>أغس</span><span>سبت</span><span>أكت</span><span>نوف</span><span>ديس</span>
+      </div>
+      <div class="legend">
+        <span class="k"><span class="sw" style="background:var(--s1)"></span> فعاليات ومعارض</span>
+        <span class="k"><span class="sw" style="background:var(--s2)"></span> لوحات وتصنيع</span>
+        <span class="k"><span class="sw" style="background:var(--s3)"></span> إبداع وإعلام</span>
+        <span class="k"><span class="sw sw-dash"></span> المصاريف الثابتة الشهرية</span>
+      </div>
+    </div>
+    <figcaption>
+      الشريحة الوردية (الفعاليات) هي التي تتقلص وتتمدد؛ الزرقاء (اللوحات) تكاد تكون
+      مستوية. هذا هو الدور الثاني للمصنع الذي لا يظهر في حساب الهامش:
+      <strong>إنه يملأ القاع الصيفي بطلب لا يتبع تقويم المعارض.</strong>
+    </figcaption>
+  </figure>
+
+  <div class="tw">
+    <table>
+      <caption>أثر التنويع على التقلب</caption>
+      <thead><tr><th>القياس</th><th class="n">فعاليات فقط</th><th class="n">الخطوط الثلاثة معاً</th></tr></thead>
+      <tbody>
+        <tr><td>نسبة شهر الذروة إلى شهر القاع</td><td class="n">2.80x</td><td class="n">1.82x</td></tr>
+        <tr><td>أشهر بأرباح تشغيل سالبة سنوياً</td><td class="n">5 أشهر</td><td class="n">صفر</td></tr>
+        <tr><td>أدنى ربح تشغيل شهري</td><td class="n">سالب</td><td class="n">203,316 ريال</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout is-crit">
+    <h4>ما يعنيه هذا للمستثمر عملياً</h4>
+    <p>
+      شركة فعاليات صرفة تحتاج أن تربح في سبعة أشهر ما يغطي اثني عشر. هذا ممكن، لكنه
+      يفرض <strong>احتياطي سيولة دائماً</strong>، ويجعل أي خطأ في تقدير موسم واحد كارثة
+      سنوية كاملة. الشركة متعددة الخطوط لا تلغي الموسمية — بل تخفضها إلى مستوى يمكن
+      إدارته بالتخطيط بدل الاقتراض.
+    </p>
+    <p>
+      <strong>التطبيق التشغيلي:</strong> جدولة الصيانة والإجازات والتدريب في يوليو
+      وأغسطس، وتحويل طاقة المصنع إلى المبيعات الخارجية في هذين الشهرين تحديداً، وربط
+      جزء من أجور الفرق الميدانية بالإنتاجية لا بالحضور.
+    </p>
+  </div>
+</section>
+
+<!-- ═════════ 07 ═════════ -->
+<section id="s7">
+  <div class="sec-head"><span class="num">07</span><h2>نموذج العمل والخطوط الأربعة</h2></div>
+
+  <div class="tw">
+    <table>
+      <caption>الخطوط الأربعة ودور كل منها</caption>
+      <thead><tr><th>الخط</th><th>المحتوى</th><th class="n">إيراد س5</th><th class="n">الهامش س5</th><th>الدور</th></tr></thead>
+      <tbody>
+        <tr><td><strong>الفعاليات والمعارض</strong></td>
+            <td>تصميم وبناء أجنحة، تفعيل فعاليات، إنتاج ميداني، تشغيل وفك</td>
+            <td class="n">25.0 م</td><td class="n">38%</td><td>محرك النمو والسمعة</td></tr>
+        <tr><td><strong>اللوحات والتصنيع</strong></td>
+            <td>لوحات محلات، حروف بارزة، توتيمات، إرشادية، تغليف مركبات، طباعة كبيرة</td>
+            <td class="n">20.0 م</td><td class="n">50%</td><td>الاستقرار والهامش</td></tr>
+        <tr><td><strong>بيع طاقة المصنع للغير</strong></td>
+            <td>تصنيع لحساب وكالات ومقاولين وسلاسل تجزئة</td>
+            <td class="n">14.0 م</td><td class="n">44%</td><td>استغلال الطاقة — رافع العائد</td></tr>
+        <tr><td><strong>الإبداع والإعلام</strong></td>
+            <td>هوية، حملات، محتوى، رقمي، إدارة حسابات</td>
+            <td class="n">12.0 م</td><td class="n">58%</td><td>مدخل العلاقة وأعلى هامش</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <figure>
+    <div class="chart">
+      <div class="chart-title">تطور تركيبة الإيراد</div>
+      <div class="chart-sub">بملايين الريالات · العرض متناسب مع إيراد السنة الخامسة (71 مليون)</div>
+      <div class="stack">
+        <div class="stack-row"><span class="bar-lab">السنة 1</span>
+          <div class="stack-track">
+            <div class="seg" style="width:8.45%;background:var(--s1)" title="فعاليات 6.0"></div>
+            <div class="seg" style="width:6.34%;background:var(--s2)" title="لوحات 4.5"></div>
+            <div class="seg" style="width:2.11%;background:var(--s4)" title="بيع للغير 1.5"></div>
+            <div class="seg" style="width:3.52%;background:var(--s3)" title="إبداع 2.5"></div>
+          </div><span class="bar-val">14.5</span></div>
+        <div class="stack-row"><span class="bar-lab">السنة 2</span>
+          <div class="stack-track">
+            <div class="seg" style="width:16.20%;background:var(--s1)" title="فعاليات 11.5"></div>
+            <div class="seg" style="width:11.97%;background:var(--s2)" title="لوحات 8.5"></div>
+            <div class="seg" style="width:5.63%;background:var(--s4)" title="بيع للغير 4.0"></div>
+            <div class="seg" style="width:7.04%;background:var(--s3)" title="إبداع 5.0"></div>
+          </div><span class="bar-val">29.0</span></div>
+        <div class="stack-row"><span class="bar-lab">السنة 3</span>
+          <div class="stack-track">
+            <div class="seg" style="width:23.94%;background:var(--s1)" title="فعاليات 17.0"></div>
+            <div class="seg" style="width:18.31%;background:var(--s2)" title="لوحات 13.0"></div>
+            <div class="seg" style="width:10.56%;background:var(--s4)" title="بيع للغير 7.5"></div>
+            <div class="seg" style="width:10.56%;background:var(--s3)" title="إبداع 7.5"></div>
+          </div><span class="bar-val">45.0</span></div>
+        <div class="stack-row"><span class="bar-lab">السنة 4</span>
+          <div class="stack-track">
+            <div class="seg" style="width:30.28%;background:var(--s1)" title="فعاليات 21.5"></div>
+            <div class="seg" style="width:23.94%;background:var(--s2)" title="لوحات 17.0"></div>
+            <div class="seg" style="width:15.49%;background:var(--s4)" title="بيع للغير 11.0"></div>
+            <div class="seg" style="width:14.08%;background:var(--s3)" title="إبداع 10.0"></div>
+          </div><span class="bar-val">59.5</span></div>
+        <div class="stack-row"><span class="bar-lab">السنة 5</span>
+          <div class="stack-track">
+            <div class="seg" style="width:35.21%;background:var(--s1)" title="فعاليات 25.0"></div>
+            <div class="seg" style="width:28.17%;background:var(--s2)" title="لوحات 20.0"></div>
+            <div class="seg" style="width:19.72%;background:var(--s4)" title="بيع للغير 14.0"></div>
+            <div class="seg" style="width:16.90%;background:var(--s3)" title="إبداع 12.0"></div>
+          </div><span class="bar-val">71.0</span></div>
+      </div>
+      <div class="legend">
+        <span class="k"><span class="sw" style="background:var(--s1)"></span> فعاليات ومعارض</span>
+        <span class="k"><span class="sw" style="background:var(--s2)"></span> لوحات وتصنيع</span>
+        <span class="k"><span class="sw" style="background:var(--s4)"></span> بيع طاقة المصنع للغير</span>
+        <span class="k"><span class="sw" style="background:var(--s3)"></span> إبداع وإعلام</span>
+      </div>
+    </div>
+    <figcaption>
+      لا يوجد خط يتجاوز <span class="num-lat">36%</span> من الإيراد في السنة الخامسة.
+      هذا تصميم مقصود: الشركة التي يعتمد نصف إيرادها على خط واحد رهينة لدورة ذلك الخط.
+    </figcaption>
+  </figure>
+
+  <h3>كيف تتغذى الخطوط بعضها على بعض</h3>
+  <ul>
+    <li><strong>الإبداع يفتح الباب.</strong> مشروع هوية بقيمة <span class="num-lat">120</span> ألف ريال يفتح علاقة تُنتج لاحقاً لوحات فروع وجناح معرض بمئات الآلاف. أعلى هامش وأقل قيمة مطلقة — دوره مدخل لا محرك.</li>
+    <li><strong>الفعاليات تبني السمعة.</strong> جناح لافت في معرض كبير يُشاهده مئات العملاء المحتملين في أسبوع واحد. هذا أفضل تسويق متاح لهذا النشاط، وهو مموَّل من العميل نفسه.</li>
+    <li><strong>اللوحات تدفع الفواتير.</strong> إيراد متكرر ومنخفض التقلب: تجهيز فروع جديدة، وتجديد لوحات قديمة، وامتثال لاشتراطات بلدية متغيرة.</li>
+    <li><strong>المصنع يحوّل التكلفة إلى إيراد.</strong> نفس المعدات التي تخدم الثلاثة تبيع طاقتها الفائضة لمن ليس لديه مصنع — بمن فيهم المنافسون.</li>
+  </ul>
+</section>
+
+<!-- ═════════ 08 ═════════ -->
+<section id="s8">
+  <div class="sec-head"><span class="num">08</span><h2>المصنع: المواصفات والطاقة</h2></div>
+
+  <p class="lede">
+    مصنع لوحات وإعلانات متكامل على مساحة نحو <span class="num-lat">1,800</span> متر مربع
+    مستأجرة في مدينة صناعية، قادر على تنفيذ اللوحة من التصميم إلى التركيب دون مقاول باطن.
+  </p>
+
+  <h3>خط الإنتاج والمعدات</h3>
+  <div class="tw">
+    <table>
+      <caption>قائمة معدات المصنع — 5.53 مليون ريال</caption>
+      <thead><tr><th>المعدة</th><th class="n">التكلفة</th><th>ما تُنتجه</th></tr></thead>
+      <tbody>
+        <tr><td>طابعة UV مسطحة كبيرة الحجم</td><td class="n">950,000</td><td>طباعة مباشرة على الأكريليك والألمنيوم والخشب والزجاج — قلب الورشة</td></tr>
+        <tr><td>ماكينة قص ليزر ألياف للمعادن (1.5 ك.و)</td><td class="n">620,000</td><td>قص الستانلس والألمنيوم للحروف والهياكل بدقة عالية</td></tr>
+        <tr><td>خط طلاء إلكتروستاتيكي (بودرة) وفرن</td><td class="n">480,000</td><td>تشطيب مقاوم للشمس والغبار — بند حاسم في مناخ المملكة</td></tr>
+        <tr><td>مكبس ثني ومقص ومثقاب وعدد ورشة معادن</td><td class="n">430,000</td><td>تشكيل الهياكل والصناديق المعدنية</td></tr>
+        <tr><td>ماكينة CNC راوتر (2×3 م)</td><td class="n">380,000</td><td>قص الأكريليك والألوكوبوند وقواطع الأجنحة</td></tr>
+        <tr><td>طابعة لفائف سولفنت 3.2 م وقاطع فينيل</td><td class="n">320,000</td><td>الفلكس واللافتات الكبيرة وتغليف المركبات</td></tr>
+        <tr><td>ورشة نجارة: منشار طاولة وحواف وشفط غبار</td><td class="n">310,000</td><td>هياكل أجنحة المعارض والمنصات والديكور</td></tr>
+        <tr><td>ماكينة ثني الحروف البارزة ومعدات لحام</td><td class="n">240,000</td><td>الحروف المضيئة — أعلى بنود اللوحات هامشاً</td></tr>
+        <tr><td>رافعة شوكية ومعدات مناولة</td><td class="n">220,000</td><td>مناولة الألواح والهياكل الثقيلة</td></tr>
+        <tr><td>معدات تجميع وحدات LED وفحص</td><td class="n">180,000</td><td>تجميع الإضاءة واختبارها قبل التركيب</td></tr>
+        <tr class="row-total"><td>معدات الإنتاج</td><td class="n">4,130,000</td><td>—</td></tr>
+        <tr><td>شاحنة تركيب برافعة ومركبتا خدمة</td><td class="n">680,000</td><td>التركيب على الواجهات دون استئجار رافعات</td></tr>
+        <tr><td>تهيئة المصنع: كهرباء ثلاثية وضغط هواء وشفط وسلامة</td><td class="n">720,000</td><td>البنية التي بدونها لا تعمل المعدات</td></tr>
+      </tbody>
+      <tfoot><tr><td>إجمالي المصنع</td><td class="n">5,530,000</td><td>—</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="callout">
+    <h4>لماذا شاحنة التركيب بند استراتيجي لا لوجستي</h4>
+    <p>
+      تركيب لوحة على واجهة مبنى يتطلب رافعة. استئجارها يعني الانتظار في الطابور وارتفاع
+      التكلفة والتقيّد بجدول المؤجّر — وفي موسم الذروة تُحجز الرافعات قبل أسابيع.
+      امتلاكها يحوّل التركيب من عنق زجاجة إلى ميزة: <strong>القدرة على الالتزام بمواعيد
+      لا يستطيع المنافس الالتزام بها</strong>، وهي بالضبط ما يشتريه عميل الفعاليات.
+    </p>
+  </div>
+
+  <h3>استغلال الطاقة — المتغيّر الحاكم</h3>
+  <p>
+    المصنع في السنة الخامسة يُنتج ما قيمته <span class="num-lat">34</span> مليون ريال:
+    <span class="num-lat">20</span> مليون لوحات للعملاء المباشرين و<span class="num-lat">14</span>
+    مليون تصنيعاً لحساب الغير، إضافة إلى تصنيع أجنحة الفعاليات داخلياً. نسبة الإيراد إلى
+    قيمة المعدات نحو <span class="num-lat">6</span> أضعاف — وهي نسبة تتطلب
+    <strong>ورديتين في موسم الذروة</strong> لا وردية واحدة. هذا الافتراض مبني في المصاريف
+    الثابتة ويجب التحقق منه هندسياً قبل الالتزام.
+  </p>
+
+  <h3>الاعتبارات التشغيلية الخاصة</h3>
+  <ul>
+    <li><strong>الطلاء الإلكتروستاتيكي ليس ترفاً.</strong> الشمس والغبار في المملكة يتلفان التشطيبات العادية خلال مواسم قليلة، واللوحة الباهتة شكوى عميل وتكلفة إصلاح على الضمان.</li>
+    <li><strong>الشفط والسلامة بند نظامي لا اختياري.</strong> غبار النجارة وأبخرة الطلاء واللحام تخضع لاشتراطات سلامة مهنية، ومخالفتها توقف المصنع.</li>
+    <li><strong>مخزون المواد الحرجة قبل الموسم.</strong> الأكريليك والألوكوبوند ووحدات LED مستوردة، ومهل التوريد تطول في الربع الرابع عالمياً — وهو موسم ذروتنا.</li>
+    <li><strong>فصل التسعير الداخلي.</strong> يجب أن يبيع المصنع للوكالة بسعر السوق لا بالتكلفة، وإلا استحال قياس أداء أي منهما — وضاع الأساس الذي يقوم عليه قرار الاستثمار كله.</li>
+  </ul>
+</section>
+
+<!-- ═════════ 09 ═════════ -->
+<section id="s9">
+  <div class="sec-head"><span class="num">09</span><h2>الإطار التنظيمي</h2></div>
+
+  <h3>اشتراطات اللوحات التجارية</h3>
+  <p>
+    تخضع اللوحات التجارية لاشتراطات وزارة البلديات والإسكان وتُصرَّح عبر منصة «بلدي».
+    وأهم ما يعني المصنع تجارياً:
+  </p>
+  <ul>
+    <li><strong>اللغة العربية أساس</strong> في اللوحة، ويُسمح بإضافة لغة أخرى بشرط ألا تتجاوز العربية حجماً. ويمكن استثناء نسبة تصل إلى <span class="num-lat">50%</span> لحاملي الامتياز أو العلامات التجارية العالمية المسجلة لدى الهيئة المختصة.</li>
+    <li><strong>الاشتراطات تختلف باختلاف الأمانة</strong> ونوع النشاط والشارع وطبيعة المبنى — فلا توجد مواصفة واحدة تصلح للمملكة كلها.</li>
+    <li><strong>كل لوحة إضافية تحتاج تصريحاً مستقلاً</strong>: الشاشات الإلكترونية، ولوحات التوتيم أمام المحل، واللوحات البارزة — ولكل منها رسوم واشتراطات سلامة مختلفة.</li>
+  </ul>
+
+  <div class="callout is-good">
+    <h4>التعقيد التنظيمي فرصة لا عائق</h4>
+    <p>
+      اختلاف الاشتراطات بين الأمانات وتغيّرها الدوري يجعل <strong>خدمة استخراج التصاريح
+      جزءاً من المنتج لا خدمة مجانية</strong>. صاحب المحل لا يريد لوحة فحسب — بل لوحة
+      مصرّحة لا تُغرّم ولا تُزال. الشركة التي تتقن التعامل مع «بلدي» وتضمن الامتثال تبيع
+      طمأنينة، والطمأنينة تُسعَّر. وهذا أيضاً حاجز أمام المنافس الصغير الذي يبيع اللوحة
+      ويترك التصريح على العميل.
+    </p>
+  </div>
+
+  <h3>التراخيص المطلوبة</h3>
+  <ul>
+    <li>السجل التجاري وشهادة تسجيل الاستثمار للملكية الأجنبية</li>
+    <li><strong>رخصة صناعية</strong> للمصنع من الجهة المختصة، وعقد إيجار في مدينة صناعية</li>
+    <li>ترخيص نشاط الدعاية والإعلان، وتراخيص الإنتاج المرئي والمسموع عند إنتاج محتوى</li>
+    <li>تصاريح «بلدي» لكل لوحة تُنفَّذ — إجراء متكرر يحتاج فريقاً مخصصاً</li>
+    <li>شهادات السلامة المهنية للورشة والعمل على المرتفعات</li>
+    <li>شهادة المحتوى المحلي — مؤهِّلة للمنافسة على المشاريع الحكومية وشبه الحكومية</li>
+    <li>التسجيل في ضريبة القيمة المضافة وتفعيل الفوترة الإلكترونية</li>
+  </ul>
+
+  <div class="callout is-warn">
+    <h4>التوطين — قيد يتشدد</h4>
+    <p>
+      دخلت مرحلة جديدة من برنامج نطاقات حيّز التطبيق في أبريل <span class="num-lat">2026</span>،
+      وارتفعت قيم الاستحقاق لمعظم القطاعات، و<strong>أُلغي النطاق الأصفر وأُعيد تصنيف
+      منشآته ضمن الأحمر</strong>. كما ارتفع الحد الأدنى لاحتساب السعودي ضمن النسبة من
+      <span class="num-lat">3,000</span> إلى <span class="num-lat">4,000</span> ريال شهرياً،
+      وبعض المهن لها حدود أعلى — <strong>التسويق مثلاً <span class="num-lat">5,500</span>
+      ريال</strong>، وهو مسمى وظيفي أساسي في هذا النشاط. كما تشمل المهن المقصورة خدمة
+      العملاء والمبيعات والدعم الإداري.
+    </p>
+    <p>
+      الأثر الحقيقي ليس التكلفة بل <strong>القدرة على الاستقدام</strong>: الوقوع في النطاق
+      الأحمر يوقف التأشيرات، وهو ما يشلّ مصنعاً وفرق تركيب ميدانية. يجب أن يُبنى هيكل
+      الأجور فوق هذه الحدود منذ التأسيس لا أن يُلاحَق بعد الوقوع دونها.
+    </p>
+  </div>
+</section>
+
+<!-- ═════════ 10 ═════════ -->
+<section id="s10">
+  <div class="sec-head"><span class="num">10</span><h2>النموذج المالي</h2></div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="lab">التكلفة الكلية</span><span class="val">25.78 م</span><span class="sub">19.78 م ملكية · 6.00 م دين</span></div>
+    <div class="kpi is-good"><span class="lab">عائد المشروع</span><span class="val">27.9%</span><span class="sub">حقوق الملكية 30.8%</span></div>
+    <div class="kpi is-good"><span class="lab">القيمة الحالية الصافية</span><span class="val">29.24 م</span><span class="sub">بخصم 11.5%</span></div>
+    <div class="kpi"><span class="lab">الاسترداد</span><span class="val">4.27 سنة</span><span class="sub">مضاعف نقدي 4.53x</span></div>
+    <div class="kpi is-warn"><span class="lab">السيناريو المتشائم</span><span class="val">−13.3%</span><span class="sub">أفضل بكثير من بدائله</span></div>
+  </div>
+
+  <h3>التكلفة الاستثمارية</h3>
+  <div class="tw">
+    <table>
+      <caption>توزيع الاستثمار — 25.78 مليون ريال</caption>
+      <thead><tr><th>البند</th><th class="n">المبلغ</th><th class="n">النسبة</th></tr></thead>
+      <tbody>
+        <tr><td>معدات المصنع وتهيئته وشاحنة التركيب</td><td class="n">5,530,000</td><td class="n">21%</td></tr>
+        <tr><td>معدات فعاليات قابلة لإعادة الاستخدام (هياكل، شاشات LED، إضاءة، تراس)</td><td class="n">1,650,000</td><td class="n">6%</td></tr>
+        <tr><td>استوديو إنتاج محتوى: كاميرات وإضاءة وصوت ومونتاج</td><td class="n">850,000</td><td class="n">3%</td></tr>
+        <tr><td>مكاتب وتأثيث وأجهزة وشبكة</td><td class="n">620,000</td><td class="n">2%</td></tr>
+        <tr><td>أنظمة: تخطيط موارد وإدارة مشاريع وأرشفة تصميم</td><td class="n">430,000</td><td class="n">2%</td></tr>
+        <tr><td>مستودع الفعاليات: رفوف وصناديق نقل</td><td class="n">260,000</td><td class="n">1%</td></tr>
+        <tr class="row-total"><td>مجموع الأصول الرأسمالية</td><td class="n">9,340,000</td><td class="n">36%</td></tr>
+        <tr><td>احتياطي طوارئ 8%</td><td class="n">1,020,000</td><td class="n">4%</td></tr>
+        <tr><td>استقطاب وتدريب الفريق التأسيسي</td><td class="n">850,000</td><td class="n">3%</td></tr>
+        <tr><td>ضمانات ومقدم إيجار (مصنع ومكتب ومستودع)</td><td class="n">720,000</td><td class="n">3%</td></tr>
+        <tr><td>هوية الشركة والموقع وأعمال مرجعية أولى</td><td class="n">620,000</td><td class="n">2%</td></tr>
+        <tr><td>تأسيس وتراخيص ورخصة صناعية وتصنيف</td><td class="n">480,000</td><td class="n">2%</td></tr>
+        <tr class="row-total"><td>مجموع ما قبل التشغيل</td><td class="n">3,690,000</td><td class="n">14%</td></tr>
+        <tr><td><strong>رأس المال العامل</strong> — محجّم عددياً</td><td class="n"><strong>12,750,000</strong></td><td class="n"><strong>49%</strong></td></tr>
+      </tbody>
+      <tfoot><tr><td>التكلفة الكلية</td><td class="n">25,780,000</td><td class="n">100%</td></tr></tfoot>
+    </table>
+  </div>
+
+  <h3>الأداء المتوقع</h3>
+  <div class="tw">
+    <table>
+      <caption>قائمة الدخل والتدفق النقدي — بالريال</caption>
+      <thead><tr><th>البند</th><th class="n">السنة 1</th><th class="n">السنة 2</th><th class="n">السنة 3</th><th class="n">السنة 4</th><th class="n">السنة 5</th></tr></thead>
+      <tbody>
+        <tr><td>فعاليات ومعارض</td><td class="n">6,000,000</td><td class="n">11,500,000</td><td class="n">17,000,000</td><td class="n">21,500,000</td><td class="n">25,000,000</td></tr>
+        <tr><td>لوحات وتصنيع</td><td class="n">4,500,000</td><td class="n">8,500,000</td><td class="n">13,000,000</td><td class="n">17,000,000</td><td class="n">20,000,000</td></tr>
+        <tr><td>بيع طاقة المصنع للغير</td><td class="n">1,500,000</td><td class="n">4,000,000</td><td class="n">7,500,000</td><td class="n">11,000,000</td><td class="n">14,000,000</td></tr>
+        <tr><td>إبداع وإعلام</td><td class="n">2,500,000</td><td class="n">5,000,000</td><td class="n">7,500,000</td><td class="n">10,000,000</td><td class="n">12,000,000</td></tr>
+        <tr class="row-total"><td>الإيراد</td><td class="n">14,500,000</td><td class="n">29,000,000</td><td class="n">45,000,000</td><td class="n">59,500,000</td><td class="n">71,000,000</td></tr>
+        <tr><td>هامش الربح الإجمالي</td><td class="n">39.2%</td><td class="n">41.4%</td><td class="n">43.3%</td><td class="n">44.9%</td><td class="n">45.9%</td></tr>
+        <tr><td>المصاريف الثابتة</td><td class="n">7,600,000</td><td class="n">10,500,000</td><td class="n">13,500,000</td><td class="n">16,000,000</td><td class="n">17,900,000</td></tr>
+        <tr class="row-total"><td>أرباح التشغيل قبل الفوائد والإهلاك</td><td class="n">−1,920,000</td><td class="n">1,517,500</td><td class="n">5,995,000</td><td class="n">10,700,000</td><td class="n">14,720,000</td></tr>
+        <tr><td>الهامش التشغيلي</td><td class="n">−13.2%</td><td class="n">5.2%</td><td class="n">13.3%</td><td class="n">18.0%</td><td class="n">20.7%</td></tr>
+        <tr><td>صافي الربح</td><td class="n">−5,518,037</td><td class="n">−2,146,562</td><td class="n">2,264,912</td><td class="n">8,290,637</td><td class="n">12,436,488</td></tr>
+        <tr><td>التدفق النقدي الحر</td><td class="n">−5,338,779</td><td class="n">−2,579,729</td><td class="n">1,180,184</td><td class="n">5,878,690</td><td class="n">10,312,596</td></tr>
+        <tr><td>الرصيد النقدي</td><td class="n">6,931,221</td><td class="n">3,871,493</td><td class="n">3,371,677</td><td class="n">7,666,367</td><td class="n">16,490,963</td></tr>
+        <tr><td>نسبة تغطية خدمة الدين</td><td class="n">سماح</td><td class="n">سماح</td><td class="n">3.21</td><td class="n">6.37</td><td class="n">9.50</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    نقطة التعادل في السنة الخامسة <span class="num-lat">38.96</span> مليون ريال — أي
+    <span class="num-lat">55%</span> من الإيراد المتوقع. هذا هامش أمان معقول: الشركة
+    تحتمل فقدان <strong>نحو نصف مبيعاتها</strong> قبل أن تصل إلى الخسارة التشغيلية.
+  </p>
+
+  <figure>
+    <div class="chart">
+      <div class="chart-title">حساسية عائد المشروع</div>
+      <div class="chart-sub">تغير الإيراد (صفوف) × تغير نسبة التكلفة المباشرة (أعمدة) · المعدل المرجعي 11.5%</div>
+      <div class="tw" style="border:none;background:none;margin:0">
+        <table class="heat">
+          <thead><tr><th class="rh">الإيراد ↓ / التكلفة ←</th><th>−3 نقاط</th><th>−1.5</th><th>القاعدة</th><th>+1.5</th><th>+3 نقاط</th></tr></thead>
+          <tbody>
+            <tr><th class="rh">−25%</th>
+              <td style="background:var(--warn-soft);color:var(--warn)">9.2%</td>
+              <td style="background:var(--warn-soft);color:var(--warn)">5.8%</td>
+              <td style="background:var(--warn-soft);color:var(--warn)">2.0%</td>
+              <td style="background:var(--crit-soft);color:var(--crit)">−2.1%</td>
+              <td style="background:var(--crit-soft);color:var(--crit)">−6.8%</td></tr>
+            <tr><th class="rh">−15%</th>
+              <td style="background:var(--good);color:var(--on-strong)">20.5%</td>
+              <td style="background:var(--good-soft);color:var(--good)">17.6%</td>
+              <td style="background:var(--good-soft);color:var(--good)">14.5%</td>
+              <td style="background:var(--good-soft);color:var(--good)">11.1%</td>
+              <td style="background:var(--warn-soft);color:var(--warn)">7.5%</td></tr>
+            <tr><th class="rh">القاعدة</th>
+              <td style="background:var(--good);color:var(--on-strong)">33.3%</td>
+              <td style="background:var(--good);color:var(--on-strong)">30.7%</td>
+              <td class="base" style="background:var(--good-soft);color:var(--good)">27.9%</td>
+              <td style="background:var(--good);color:var(--on-strong)">25.0%</td>
+              <td style="background:var(--good);color:var(--on-strong)">22.0%</td></tr>
+            <tr><th class="rh">+15%</th>
+              <td style="background:var(--good);color:var(--on-strong)">43.4%</td>
+              <td style="background:var(--good);color:var(--on-strong)">40.9%</td>
+              <td style="background:var(--good);color:var(--on-strong)">38.3%</td>
+              <td style="background:var(--good);color:var(--on-strong)">35.6%</td>
+              <td style="background:var(--good);color:var(--on-strong)">32.7%</td></tr>
+            <tr><th class="rh">+25%</th>
+              <td style="background:var(--good);color:var(--on-strong)">49.1%</td>
+              <td style="background:var(--good);color:var(--on-strong)">46.7%</td>
+              <td style="background:var(--good);color:var(--on-strong)">44.1%</td>
+              <td style="background:var(--good);color:var(--on-strong)">41.5%</td>
+              <td style="background:var(--good);color:var(--on-strong)">38.7%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span class="k"><span class="sw" style="background:var(--good)"></span> فوق المعدل المرجعي بوضوح</span>
+        <span class="k"><span class="sw" style="background:var(--warn)"></span> قريب منه</span>
+        <span class="k"><span class="sw" style="background:var(--crit)"></span> مدمّر للقيمة</span>
+        <span class="k">الإطار الأسود = القاعدة الأساسية</span>
+      </div>
+    </div>
+    <figcaption>
+      المصفوفة أمتن مما في نشاط المقاولات الصرفة: حتى بانخفاض الإيراد
+      <span class="num-lat">25%</span> يبقى العائد موجباً في ثلاث خانات من خمس. الفضل
+      يعود إلى تعدد الخطوط — لا إلى أن السوق أسهل.
+    </figcaption>
+  </figure>
+
+  <h3>هيكل التمويل</h3>
+  <div class="tw">
+    <table>
+      <caption>مصادر التمويل</caption>
+      <thead><tr><th>المصدر</th><th class="n">المبلغ</th><th class="n">النسبة</th><th>الشروط</th></tr></thead>
+      <tbody>
+        <tr><td>حقوق ملكية المستثمر</td><td class="n">19,780,000</td><td class="n">77%</td><td>على دفعتين مرتبطتين ببوابات القرار</td></tr>
+        <tr><td>تمويل بنكي (معدات المصنع)</td><td class="n">6,000,000</td><td class="n">23%</td><td>8.0%، 7 سنوات، سماح 24 شهراً</td></tr>
+        <tr class="row-total"><td>الإجمالي</td><td class="n">25,780,000</td><td class="n">100%</td><td>—</td></tr>
+        <tr><td colspan="4" style="color:var(--ink-3)">
+          <strong>إضافة غير ممولة:</strong> تسهيل متجدد مكفول بـ4 ملايين ريال يُرتَّب في
+          السنة الثانية لتجاوز القاع الصيفي، وتسهيل ضمانات بنكية لضمانات حسن التنفيذ في
+          مشاريع الفعاليات. الرخصة الصناعية للمصنع قد تفتح باب التمويل الصناعي الميسّر —
+          بند يستحق التحقق منه ولم نبنِ عليه في النموذج.
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═════════ 11 ═════════ -->
+<section id="s11">
+  <div class="sec-head"><span class="num">11</span><h2>المخاطر ومعالجتها</h2></div>
+
+  <div class="tw">
+    <table>
+      <caption>مصفوفة المخاطر — مرتبة بالأثر المتوقع</caption>
+      <thead><tr><th>الخطر</th><th class="n">الاحتمال</th><th class="n">الأثر</th><th>المعالجة</th></tr></thead>
+      <tbody>
+        <tr><td><strong>فشل بيع طاقة المصنع للغير</strong></td><td class="n">متوسط</td><td class="n">حرج</td>
+            <td>هذا الخطر الأول قاطبةً — يهبط بالعائد من 27.9% إلى 15.7%. فريق مبيعات مخصص بميزانية مرصودة، وبوابة قرار في الشهر 18 تشترط بلوغ 4 ملايين مبيعات خارجية</td></tr>
+        <tr><td><strong>القاع الصيفي يستنزف السيولة</strong></td><td class="n">مرتفع</td><td class="n">حرج</td>
+            <td>تسهيل متجدد مكفول غير مسحوب؛ جدولة الصيانة والإجازات في القاع؛ تحويل طاقة المصنع للمبيعات الخارجية صيفاً</td></tr>
+        <tr><td><strong>تأخر التحصيل عن 85 يوماً</strong></td><td class="n">مرتفع</td><td class="n">مرتفع</td>
+            <td>دفعات مقدمة إلزامية في الفعاليات (الإنفاق يسبق الحدث)؛ مراجعة أعمار الذمم أسبوعياً؛ سقف ائتمان لكل عميل</td></tr>
+        <tr><td><strong>تعثر تسليم في موعد معرض</strong></td><td class="n">متوسط</td><td class="n">مرتفع</td>
+            <td>احتياطي طاقة في الذروة؛ مخزون مواد حرجة قبل الموسم؛ تسعير غرامات التأخير في العقد؛ تأمين مسؤولية</td></tr>
+        <tr><td><strong>هبوط تصنيف نطاقات إلى الأحمر</strong></td><td class="n">متوسط</td><td class="n">مرتفع</td>
+            <td>هيكل أجور فوق الحدود النظامية منذ التأسيس؛ مراجعة ربعية؛ خطة توطين صريحة للمسميات المقصورة</td></tr>
+        <tr><td><strong>فقدان مدير إبداعي أو مدير إنتاج مفتاحي</strong></td><td class="n">متوسط</td><td class="n">متوسط</td>
+            <td>توثيق العمليات في النظام لا في الأشخاص؛ حوافز مرتبطة بالبقاء؛ بناء العلامة على الشركة لا على الأسماء</td></tr>
+        <tr><td><strong>ضغط أسعار من وكالات صغيرة</strong></td><td class="n">مرتفع</td><td class="n">متوسط</td>
+            <td>التمايز بالقدرة على الالتزام بالموعد والتصريح لا بالسعر؛ رفض الأعمال دون هامش مستهدف</td></tr>
+        <tr><td><strong>تقلب أسعار المواد المستوردة</strong></td><td class="n">مرتفع</td><td class="n">متوسط</td>
+            <td>صلاحية عروض لا تتجاوز 30 يوماً؛ بند تعديل سعر في العقود الطويلة؛ تعدد الموردين</td></tr>
+        <tr><td><strong>تغيّر اشتراطات اللوحات البلدية</strong></td><td class="n">مرتفع</td><td class="n">منخفض</td>
+            <td>أثره إيجابي غالباً — التغيير يولّد طلب استبدال. المطلوب متابعة نظامية لا تحوّط</td></tr>
+        <tr><td><strong>حادث سلامة في الورشة أو التركيب</strong></td><td class="n">منخفض</td><td class="n">مرتفع</td>
+            <td>اعتمادات سلامة إلزامية؛ تأمين شامل؛ إنفاق يفوق ما يبرره حساب العائد</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═════════ 12 ═════════ -->
+<section id="s12">
+  <div class="sec-head"><span class="num">12</span><h2>الطموح: ما بعد السنة الخامسة</h2></div>
+
+  <p class="lede">
+    النموذج المالي يتوقف عند السنة الخامسة. هذا القسم يرسم ما بعدها — ونفصل بوضوح بين
+    ما هو مبنيّ في الأرقام وما هو خيار مفتوح لم نحتسبه.
+  </p>
+
+  <div class="tw">
+    <table>
+      <caption>مسارات النمو وترتيب أولوياتها</caption>
+      <thead><tr><th>المسار</th><th>المسوّغ</th><th>الحكم</th></tr></thead>
+      <tbody>
+        <tr><td><strong>توسيع المصنع وتحويله لوحدة أعمال</strong></td>
+            <td>ثبت أنه أعلى عائد تفاضلي في الدراسة. التوسع في الطاقة يخدم نمو الخطوط الأربعة معاً ويزيد المبيعات الخارجية</td>
+            <td><span class="chip chip-good">الأولوية الأولى</span></td></tr>
+        <tr><td><strong>الإعلان الخارجي الرقمي — امتلاك شاشات</strong></td>
+            <td>سوق ينمو 9.81% سنوياً إلى 511 مليون دولار بحلول 2034. يحوّل جزءاً من الإيراد إلى دخل إيجاري متكرر بدل مشاريعي</td>
+            <td><span class="chip chip-good">مسار التحول</span></td></tr>
+        <tr><td><strong>الأجنحة المعيارية المؤجَّرة</strong></td>
+            <td>بناء مخزون أجنحة تُؤجَّر مراراً بدل تصنيعها لكل معرض — يحوّل تكلفة إلى أصل مدرّ</td>
+            <td><span class="chip chip-good">مبكر ومجدٍ</span></td></tr>
+        <tr><td><strong>فرع في جدة أو الشرقية</strong></td>
+            <td>قرب من العملاء وتقليل كلفة النقل؛ لكنه يضاعف التكلفة الثابتة قبل نضج الأساس</td>
+            <td><span class="chip chip-warn">بعد السنة الرابعة</span></td></tr>
+        <tr><td><strong>الاستحواذ على وكالة صغيرة</strong></td>
+            <td>شراء محفظة عملاء وفريق جاهز؛ يسرّع النمو ويستهلك إدارة</td>
+            <td><span class="chip chip-warn">انتهازي فقط</span></td></tr>
+        <tr><td><strong>التوسع الخليجي</strong></td>
+            <td>أسواق مجاورة بديناميات مشابهة</td>
+            <td><span class="chip chip-crit">مشتّت قبل 2032</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <h4>التحول الاستراتيجي: من بيع المشاريع إلى بيع الأصول</h4>
+    <p>
+      المسارات الثلاثة الأولى تشترك في منطق واحد: <strong>تحويل الإيراد المشاريعي إلى
+      إيراد متكرر مدعوم بأصل</strong>. شاشة إعلانية تُؤجَّر شهرياً، وجناح معياري يُؤجَّر
+      لكل معرض، ومصنع يبيع طاقته — ثلاثتها تحوّل الشركة من كيان يبدأ كل عام من الصفر إلى
+      كيان يملك قاعدة دخل. <em>وهذا ما يفصل بين مضاعف تقييم <span class="num-lat">5</span>
+      ومضاعف <span class="num-lat">8</span> عند الخروج.</em>
+    </p>
+  </div>
+
+  <div class="callout is-warn">
+    <h4>ما لا تعد به هذه الدراسة</h4>
+    <p>
+      العائد المعروض (<span class="num-lat">27.9%</span>) مبني على الخطوط الأربعة وحدها.
+      <strong>لم نحتسب أي إيراد من الشاشات ولا من تأجير الأجنحة ولا من التوسع الجغرافي.</strong>
+      ذكرناها لأن المستثمر يشتري خياراً على المستقبل، لكن أي دراسة تدرج عوائد مسارات لم
+      تبدأ بعد في أرقامها تبيع أملاً لا تحليلاً.
+    </p>
+  </div>
+</section>
+
+<!-- ═════════ 13 ═════════ -->
+<section id="s13">
+  <div class="sec-head"><span class="num">13</span><h2>خارطة التنفيذ والفريق</h2></div>
+
+  <div class="phases">
+    <div class="phase">
+      <span class="when">شهر 0–4</span>
+      <div class="what">
+        <h4>التأسيس والبنية</h4>
+        <ul>
+          <li>السجل التجاري والرخصة الصناعية وعقد المصنع في مدينة صناعية</li>
+          <li>استقطاب النواة: مدير عام، مدير إنتاج، مدير مصنع، مدير إبداعي</li>
+          <li>طلب المعدات طويلة المهلة أولاً — طابعة UV وماكينة الليزر وخط الطلاء</li>
+          <li><strong>بوابة قرار:</strong> إن تجاوزت عروض المعدات الفعلية التقدير 15%، يُعاد بناء النموذج قبل الالتزام</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <span class="when">شهر 4–9</span>
+      <div class="what">
+        <h4>التشغيل الأول</h4>
+        <ul>
+          <li>تركيب المعدات والتشغيل التجريبي واعتمادات السلامة</li>
+          <li>تنفيذ أول أعمال مرجعية — بميزانية مرصودة ضمن ما قبل التشغيل</li>
+          <li>التقدم للاعتماد لدى منظمي المعارض الكبار — إجراء طويل يبدأ مبكراً</li>
+          <li>بناء فريق مبيعات المصنع <strong>منفصلاً</strong> عن فريق مبيعات الوكالة</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <span class="when">شهر 9–18</span>
+      <div class="what">
+        <h4>الموسم الأول الكامل</h4>
+        <ul>
+          <li>تنفيذ موسم أكتوبر–مارس بكامل طاقته — أول اختبار حقيقي</li>
+          <li>ترتيب التسهيل المتجدد <strong>قبل</strong> القاع الصيفي الأول لا أثناءه</li>
+          <li><strong>بوابة قرار الشهر 18:</strong> بلوغ 4 ملايين ريال مبيعات خارجية للمصنع. إن لم تتحقق، تُراجَع الأطروحة كلها لأن هذا هو الشرط الذي يقوم عليه العائد</li>
+        </ul>
+      </div>
+    </div>
+    <div class="phase">
+      <span class="when">شهر 18–36</span>
+      <div class="what">
+        <h4>التوسع المنضبط</h4>
+        <ul>
+          <li>الوصول إلى 45 مليون ريال إيراداً وتشغيل ورديتين في الذروة</li>
+          <li>بدء بناء مخزون الأجنحة المعيارية القابلة للتأجير</li>
+          <li>دراسة أول استثمار في شاشات الإعلان الخارجي</li>
+          <li><strong>مؤشر الإنذار:</strong> تجاوز متوسط أيام التحصيل 100 يوم لشهرين متتاليين</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>هيكل الفريق</h3>
+  <div class="tw">
+    <table>
+      <caption>تطور الفريق — عدد الموظفين</caption>
+      <thead><tr><th>الوحدة</th><th class="n">السنة 1</th><th class="n">السنة 3</th><th class="n">السنة 5</th><th>ملاحظة</th></tr></thead>
+      <tbody>
+        <tr><td>الإدارة العليا</td><td class="n">3</td><td class="n">5</td><td class="n">6</td><td>—</td></tr>
+        <tr><td>الإبداع والتصميم</td><td class="n">6</td><td class="n">12</td><td class="n">17</td><td>—</td></tr>
+        <tr><td>إدارة الحسابات والمبيعات</td><td class="n">5</td><td class="n">10</td><td class="n">14</td><td>مسمى التسويق يخضع لحد 5,500 ريال</td></tr>
+        <tr><td><strong>مبيعات المصنع (منفصلة)</strong></td><td class="n">2</td><td class="n">4</td><td class="n">6</td><td><strong>لا تُدمج مع مبيعات الوكالة</strong></td></tr>
+        <tr><td>إدارة المشاريع والإنتاج</td><td class="n">5</td><td class="n">11</td><td class="n">15</td><td>—</td></tr>
+        <tr><td>المصنع: تشغيل وورش</td><td class="n">14</td><td class="n">30</td><td class="n">44</td><td>يحتاج تأشيرات — مرهون بالتصنيف</td></tr>
+        <tr><td>التركيب الميداني</td><td class="n">8</td><td class="n">16</td><td class="n">22</td><td>يزيد بعمالة موسمية في الذروة</td></tr>
+        <tr><td>المالية والإدارة والمشتريات</td><td class="n">4</td><td class="n">7</td><td class="n">9</td><td>محاسبة خاضعة لخطة توطين متدرجة</td></tr>
+        <tr class="row-total"><td>الإجمالي</td><td class="n">47</td><td class="n">95</td><td class="n">133</td><td>عمالة موسمية إضافية في الذروة</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>الخروج</h3>
+  <div class="tw">
+    <table>
+      <caption>خيارات الخروج في السنة الخامسة</caption>
+      <thead><tr><th>المسار</th><th class="n">المضاعف</th><th class="n">قيمة المنشأة</th><th>الشرط</th></tr></thead>
+      <tbody>
+        <tr><td><strong>بيع لمجموعة إعلانية إقليمية</strong></td><td class="n">6.0x</td><td class="n">88,320,000</td>
+            <td>المسار الأساسي. يشترط دفاتر مدققة من السنة الأولى وعقود موثّقة</td></tr>
+        <tr><td>بيع للمصنع منفصلاً عن الوكالة</td><td class="n">5.0–6.0x</td><td class="n">—</td>
+            <td>ممكن فقط إذا فُصل التسعير الداخلي منذ البداية بسعر السوق</td></tr>
+        <tr><td>الاحتفاظ والتوزيع</td><td class="n">—</td><td class="n">10.31 مليون سنوياً</td>
+            <td>تدفق حر في السنة الخامسة = عائد نقدي 40% على رأس المال</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═════════ 14 ═════════ -->
+<section id="s14">
+  <div class="sec-head"><span class="num">14</span><h2>ما يجب التحقق منه قبل الالتزام</h2></div>
+  <p class="lede">
+    كل بند أدناه افتراض يمكن أن يقلب النتيجة، مرتباً بحجم أثره على العائد.
+  </p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>ما يُتحقق منه</th><th>الافتراض</th><th>كيف يُتحقق</th><th class="n">أثر الخطأ</th></tr></thead>
+      <tbody>
+        <tr><td><strong>قابلية بيع طاقة المصنع للغير</strong></td><td>14 مليون ريال في السنة 5 بهامش 44%</td><td>خطابات نوايا من 5 وكالات ومقاولين قبل شراء المعدات</td><td class="n">حرج</td></tr>
+        <tr><td>طاقة المصنع الفعلية</td><td>34 مليون ريال إنتاجاً بورديتين</td><td>دراسة هندسية لتدفق الإنتاج وأزمنة الدورة لكل ماكينة</td><td class="n">حرج</td></tr>
+        <tr><td>الهوامش القابلة للتحقيق</td><td>38% فعاليات / 50% لوحات / 58% إبداع</td><td>تسعير مفصّل لثلاثة مشاريع نموذجية ببنود التكلفة الفعلية</td><td class="n">حرج</td></tr>
+        <tr><td>مُعاملا تحجيم السوق</td><td>18% حصة الإنتاج و22% حصة بناء الأجنحة</td><td>مقابلات مع منظمي معارض ومديري تسويق؛ بيانات مناقصات فعلية</td><td class="n">مرتفع</td></tr>
+        <tr><td>دورة التحصيل الفعلية</td><td>85 يوماً</td><td>مراجعة أعمار ذمم لدى وكالتين عاملتين</td><td class="n">مرتفع</td></tr>
+        <tr><td>عمق القاع الصيفي</td><td>مؤشر 0.50 في يوليو</td><td>بيانات إيراد شهرية فعلية من مشغّل قائم لثلاث سنوات</td><td class="n">مرتفع</td></tr>
+        <tr><td>عروض المعدات</td><td>5.53 مليون ريال + احتياطي 8%</td><td>ثلاثة عروض موقّعة لكل بند فوق 300 ألف، شاملة التركيب والتدريب</td><td class="n">مرتفع</td></tr>
+        <tr><td>مدة وكلفة الاعتماد لدى منظمي المعارض</td><td>مضمّنة في السنة الأولى</td><td>تواصل مباشر مع المنظمين قبل الالتزام</td><td class="n">متوسط</td></tr>
+        <tr><td>كلفة الامتثال للتوطين</td><td>مضمّنة في الرواتب</td><td>محاكاة تصنيف نطاقات على هيكل التوظيف المخطط</td><td class="n">متوسط</td></tr>
+        <tr><td>مضاعف الخروج</td><td>6.0x</td><td>صفقات مقارنة في قطاع خدمات التسويق بالسوق المحلي</td><td class="n">متوسط</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <h4>النموذج مرفق ومفتوح</h4>
+    <p>
+      ملف <span class="num-lat">agency_model.py</span> يحتوي الوحدات الأربع — تحجيم السوق،
+      والموسمية، واقتصاديات المصنع، والنموذج المالي — بافتراضات مجمّعة في مكان واحد.
+      استبدل الأرقام الميدانية وأعد التشغيل: يعيد المحرك حساب كل شيء تلقائياً، بما فيه
+      تحجيم رأس المال العامل ومصفوفات الحساسية والتحليل التفاضلي للمصنع بالسيناريوهات الثلاثة.
+    </p>
+  </div>
+</section>
+
+<!-- ═════════ 15 ═════════ -->
+<section id="s15" class="sources">
+  <div class="sec-head"><span class="num">15</span><h2>المصادر</h2></div>
+  <p>
+    البيانات السوقية والتنظيمية أدناه استُخدمت لتأطير السوق وتحديد النطاقات. الافتراضات
+    التشغيلية التفصيلية تقديرات مبنية على معايير قطاعية، ومسؤولية التحقق منها ضمن العناية
+    الواجبة كما في القسم <span class="num-lat">14</span>.
+  </p>
+  <ol>
+    <li><a href="https://www.globenewswire.com/news-release/2026/02/10/3235538/0/en/Saudi-Arabia-Digital-Ad-Spend-Business-Databook-Report-2026-Market-to-Grow-by-16-8-to-Reach-4-68-Billion-this-Year-Market-Size-Forecast-by-Spend-Value-Across-100-KPIs-2020-2029.html">تقرير الإنفاق الإعلاني الرقمي السعودي 2026 — 4.68 مليار دولار بنمو 16.8%</a></li>
+    <li><a href="https://www.imarcgroup.com/saudi-arabia-digital-ooh-advertising-market">IMARC — سوق الإعلان الخارجي الرقمي حتى 2034</a></li>
+    <li><a href="https://www.statista.com/outlook/amo/advertising/out-of-home-advertising/saudi-arabia">Statista — توقعات الإعلان الخارجي في السعودية</a></li>
+    <li><a href="https://wifitalents.com/saudi-advertising-industry-statistics/">إحصاءات صناعة الإعلان السعودية 2026</a></li>
+    <li><a href="https://www.marketdataforecast.com/market-reports/middle-east-advertising-market">سوق الإعلان في الشرق الأوسط حتى 2034</a></li>
+    <li><a href="https://www.coherentmarketinsights.com/industry-reports/saudi-arabia-meetings-incentives-conferences-and-exhibitions-mice-market">سوق الفعاليات والمعارض السعودي — الحجم والنمو حتى 2033</a></li>
+    <li><a href="https://www.mordorintelligence.com/industry-reports/saudi-arabia-mice-industry">Mordor Intelligence — تقرير قطاع MICE السعودي</a></li>
+    <li><a href="https://www.kenresearch.com/industry-reports/ksa-mice-market">Ken Research — حصص السوق واللاعبون في قطاع الفعاليات</a></li>
+    <li><a href="https://informaconnect.com/saudi-event-show/">معرض الفعاليات السعودي 2026 — سبتمبر بالرياض</a></li>
+    <li><a href="https://meetingmediagroup.com/article/saudi-arabia-unveils-major-global-investments-as-ims25-opens-in-riyadh">قمة MICE الدولية بالرياض — دخول المنظمين العالميين</a></li>
+    <li><a href="https://vision2030.ai/sectors/tourism/mice-industry/">قطاع الفعاليات والمعارض ضمن رؤية 2030</a></li>
+    <li><a href="https://houseofsaud.com/travel/riyadh-season-calendar/">تقويم موسم الرياض شهراً بشهر</a></li>
+    <li><a href="https://www.timeoutriyadh.com/attractions/attractions-features/saudi-events-in-2026">أبرز فعاليات المملكة في 2026</a></li>
+    <li><a href="https://houseofsaud.com/travel/saudi-arabia-events-2026/">تقويم الفعاليات السعودية 2026</a></li>
+    <li><a href="https://standsbay.com/exhibition-stand-builder-saudi-arabia/">أسعار بناء أجنحة المعارض في السعودية</a></li>
+    <li><a href="https://prolines.sa/exhibition-booth-designs/">تصميم وبناء الأجنحة في الرياض 2026/2027</a></li>
+    <li><a href="https://exhibition-stand.builders/saudi-arabia/">مقاولو بناء الأجنحة في المملكة</a></li>
+    <li><a href="https://momah.gov.sa/ar/node/13140">وزارة البلديات والإسكان — اشتراطات اللوحات التجارية</a></li>
+    <li><a href="https://www.qassim.gov.sa/ar/KC/EL/Documents/RGCS-QM.pdf">دليل اللوحات التجارية (النص الكامل)</a></li>
+    <li><a href="https://mass-for-ads.com/%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D8%B7%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D9%88%D8%AD%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9/">اشتراطات اللوحات التجارية والضوابط 2026</a></li>
+    <li><a href="https://mz-mz.net/1651661/">رسوم اللوحات الإعلانية في السعودية 2026 — جدول التصنيف</a></li>
+    <li><a href="https://holool2030.com/%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%AA%D8%B5%D8%B1%D9%8A%D8%AD-%D9%84%D9%88%D8%AD%D8%A9-%D9%85%D8%AD%D9%84-%D8%B9%D8%A8%D8%B1-%D8%A8%D9%84%D8%AF%D9%8A-%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7/">إصدار تصريح لوحة محل عبر منصة بلدي — الشروط والرسوم</a></li>
+    <li><a href="https://www.middleeastbriefing.com/news/saudi-arabias-nitaqat-2026-update-latest-quotas-by-sector-and-what-foreign-employers-need-to-comply-now/">تحديث نطاقات 2026 — الحصص القطاعية</a></li>
+    <li><a href="https://mercans.com/glossary/saudization-nitaqat/">Mercans — حدود الأجور واحتساب السعودي في نطاقات</a></li>
+    <li><a href="https://www.kafalah.gov.sa/ar/Pages/default.aspx">برنامج كفالة</a></li>
+  </ol>
+</section>
+
+<footer>
+  <p>
+    دراسة جدوى · أغسطس 2026 · جميع المبالغ بالريال السعودي. الأرقام مولّدة بالمحرك المرفق
+    <span class="num-lat">agency_model.py</span> وقابلة لإعادة الإنتاج بالكامل.
+  </p>
+  <p style="margin-top:12px">
+    هذه الدراسة أداة تحليلية لدعم القرار وليست توصية استثمارية أو استشارة مالية أو ضريبية
+    أو قانونية، ولا تشكّل عرضاً لبيع أوراق مالية. النتائج مبنية على افتراضات مصرَّح بها
+    قابلة للخطأ، والأداء المنمذج ليس ضماناً للأداء الفعلي. يلزم إجراء عناية واجبة مستقلة
+    والحصول على استشارة مهنية مرخّصة قبل أي التزام رأسمالي.
+  </p>
+</footer>
+
+</main>
+
+<nav class="toc" aria-label="أقسام الدراسة">
+  <h2>المحتويات</h2>
+  <ol>
+    <li><a href="#s1"><span class="n">01</span> الملخص التنفيذي</a></li>
+    <li><a href="#s2"><span class="n">02</span> الأطروحة والفرصة</a></li>
+    <li><a href="#s3"><span class="n">03</span> تحجيم السوق</a></li>
+    <li><a href="#s4"><span class="n">04</span> الفعاليات والمؤتمرات</a></li>
+    <li><a href="#s5"><span class="n">05</span> سؤال المصنع</a></li>
+    <li><a href="#s6"><span class="n">06</span> موسمية الطلب</a></li>
+    <li><a href="#s7"><span class="n">07</span> نموذج العمل</a></li>
+    <li><a href="#s8"><span class="n">08</span> المصنع: المواصفات</a></li>
+    <li><a href="#s9"><span class="n">09</span> الإطار التنظيمي</a></li>
+    <li><a href="#s10"><span class="n">10</span> النموذج المالي</a></li>
+    <li><a href="#s11"><span class="n">11</span> المخاطر</a></li>
+    <li><a href="#s12"><span class="n">12</span> الطموح</a></li>
+    <li><a href="#s13"><span class="n">13</span> التنفيذ والفريق</a></li>
+    <li><a href="#s14"><span class="n">14</span> قائمة التحقق</a></li>
+    <li><a href="#s15"><span class="n">15</span> المصادر</a></li>
+  </ol>
+</nav>
+
+</div>
+</div>
+
+</body>
+</html>
