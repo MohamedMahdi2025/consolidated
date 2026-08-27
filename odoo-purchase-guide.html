@@ -161,6 +161,8 @@ caption{caption-side:top;text-align:start;font-family:"Readex Pro",sans-serif;fo
 th,td{padding:9px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--rule)}
 thead th{background:var(--surface-2);font-family:"Readex Pro",sans-serif;font-size:12.5px;font-weight:600;color:var(--plum-deep);letter-spacing:.01em;border-bottom:1.5px solid var(--rule-2);white-space:nowrap;position:sticky;top:0}
 tbody tr:last-child td{border-bottom:none}
+tbody tr.tot td{border-top:2px solid var(--rule-2);font-weight:600;background:var(--surface-2)}
+tbody tr.tot td.money{color:var(--plum);font-size:14.5px}
 tbody tr:hover{background:var(--surface-2)}
 td.c{text-align:center;white-space:nowrap}
 td.en,th.en{direction:ltr;unicode-bidi:isolate;font-family:"Inter",sans-serif;font-size:13.6px;color:var(--ink-2);white-space:nowrap}
@@ -397,12 +399,13 @@ table.o-list td.desc{white-space:normal;min-width:150px}
   <div class="inner">
     <p class="eyebrow">دليل تشغيل — أودو 17 / 18</p>
     <h1>دورة الشراء الكاملة على أودو: من الطلب حتى الفاتورة</h1>
-    <p class="sub">كل خطوة، كل حقل، كل زر، وكل خطأ متوقّع — مشروحة بالترتيب لشخص لم يفتح شاشة المشتريات من قبل. تبدأ بطلب عرض سعر، وتنتهي بفاتورة مورد مُرحَّلة ومخزون داخل المستودع.</p>
+    <p class="sub">كل خطوة، كل حقل، كل زر، وكل خطأ متوقّع — مشروحة بالترتيب لشخص لم يفتح شاشة المشتريات من قبل. تبدأ بطلب عرض سعر، وتنتهي بفاتورة مُرحَّلة ومخزون مُقيَّم بتكلفته الحقيقية — يختمها مثال واحد محلول بكل رقم وكل قيد.</p>
     <div class="chips">
       <span>أودو 17 / 18</span>
       <span>المسار القياسي: RFQ ← أمر شراء</span>
-      <span>٦ مراحل · ٣٨ خطوة</span>
+      <span>٧ مراحل · ٢٧ شاشة مشروحة</span>
       <span>يشمل الاعتماد والاستلام والفاتورة والقيود</span>
+      <span>+ صفقة كاملة محلولة و٦ ملاحق</span>
     </div>
   </div>
 </header>
@@ -422,13 +425,16 @@ table.o-list td.desc{white-space:normal;min-width:150px}
     </li>
     <li><a href="#s1"><span class="num">١</span>الإعدادات المسبقة</a>
       <ol>
-        <li><a href="#s1-1">تثبيت تطبيق المشتريات</a></li>
+        <li><a href="#s1-1">تثبيت التطبيقات</a></li>
         <li><a href="#s1-2">إعدادات المشتريات</a></li>
         <li><a href="#s1-3">صلاحيات المستخدمين</a></li>
         <li><a href="#s1-4">بيانات المورد</a></li>
         <li><a href="#s1-5">بيانات الصنف</a></li>
         <li><a href="#s1-6">الضرائب وشروط الدفع</a></li>
         <li><a href="#s1-7">المستودع وخطوات الاستلام</a></li>
+        <li><a href="#s1-8">فئة الصنف والتقييم</a></li>
+        <li><a href="#s1-9">إعدادات المخزون</a></li>
+        <li><a href="#s1-10">التسلسلات الرقمية</a></li>
       </ol>
     </li>
     <li><a href="#s2"><span class="num">٢</span>إنشاء طلب الشراء</a>
@@ -438,9 +444,12 @@ table.o-list td.desc{white-space:normal;min-width:150px}
         <li><a href="#s2-3">تبويب الأصناف</a></li>
         <li><a href="#s2-4">تبويب المعلومات الأخرى</a></li>
         <li><a href="#s2-5">الحفظ ورقم المستند</a></li>
-        <li><a href="#s2-6">طرق أخرى لإنشاء الطلب</a></li>
+        <li><a href="#s2-6">طرق أخرى للإنشاء</a></li>
         <li><a href="#s2-7">إرسال الطلب للمورد</a></li>
         <li><a href="#s2-8">تسجيل العرض والمقارنة</a></li>
+        <li><a href="#s2-9">قواعد إعادة الطلب</a></li>
+        <li><a href="#s2-10">اتفاقيات الشراء</a></li>
+        <li><a href="#s2-11">شكل الأمر المطبوع</a></li>
       </ol>
     </li>
     <li><a href="#s3"><span class="num">٣</span>متابعة الاعتماد</a>
@@ -465,6 +474,7 @@ table.o-list td.desc{white-space:normal;min-width:150px}
         <li><a href="#s4-5">الدفعات والأرقام التسلسلية</a></li>
         <li><a href="#s4-6">الإرجاع للمورد</a></li>
         <li><a href="#s4-7">الأثر المخزني والمحاسبي</a></li>
+        <li><a href="#s4-8">التحقق من الأثر</a></li>
       </ol>
     </li>
     <li><a href="#s5"><span class="num">٥</span>فاتورة المورد</a>
@@ -472,18 +482,40 @@ table.o-list td.desc{white-space:normal;min-width:150px}
         <li><a href="#s5-1">أربع طرق للإدخال</a></li>
         <li><a href="#s5-2">إنشاء من أمر الشراء</a></li>
         <li><a href="#s5-3">شاشة الفاتورة حقلاً حقلاً</a></li>
-        <li><a href="#s5-4">رفع ملف الفاتورة الأصلي</a></li>
+        <li><a href="#s5-4">رفع ملف الفاتورة</a></li>
         <li><a href="#s5-5">المطابقة الثلاثية</a></li>
         <li><a href="#s5-6">الترحيل والقيد</a></li>
         <li><a href="#s5-7">تسجيل الدفع</a></li>
         <li><a href="#s5-8">الفروقات والإشعارات</a></li>
+        <li><a href="#s5-9">التكاليف المضافة</a></li>
+        <li><a href="#s5-10">إشعار الدائن</a></li>
+        <li><a href="#s5-11">الرفع بالبريد والرقمنة</a></li>
       </ol>
     </li>
-    <li><a href="#s6"><span class="num">٦</span>الإقفال والتقارير</a></li>
+    <li><a href="#s6"><span class="num">٦</span>الإقفال والتقارير</a>
+      <ol>
+        <li><a href="#s6-3">تحليل المشتريات</a></li>
+        <li><a href="#s6-4">أعمار الدائنين</a></li>
+      </ol>
+    </li>
+    <li><a href="#s7"><span class="num">٧</span>صفقة كاملة من أولها لآخرها</a>
+      <ol>
+        <li><a href="#s7-1">الخط الزمني الكامل</a></li>
+        <li><a href="#s7-2">القيود بالترتيب</a></li>
+        <li><a href="#s7-3">التحقق النهائي</a></li>
+      </ol>
+    </li>
     <li><a href="#a1"><span class="num">أ</span>أخطاء شائعة وحلولها</a></li>
     <li><a href="#a2"><span class="num">ب</span>قاموس المصطلحات</a></li>
     <li><a href="#a3"><span class="num">ج</span>قائمة تحقق للطباعة</a></li>
     <li><a href="#a4"><span class="num">د</span>اختصارات مفيدة</a></li>
+    <li><a href="#a5"><span class="num">هـ</span>قائمة اللقطات</a>
+      <ol>
+        <li><a href="#a5-1">قبل أن تبدأ التصوير</a></li>
+        <li><a href="#a5-2">اللقطات السبع والعشرون</a></li>
+      </ol>
+    </li>
+    <li><a href="#a6"><span class="num">و</span>خريطة القوائم الكاملة</a></li>
   </ol>
 </nav>
 
@@ -987,6 +1019,206 @@ table.o-list td.desc{white-space:normal;min-width:150px}
   <p>كل خطوة إضافية تعني إذناً إضافياً يجب على أمين المخزن تأكيده يدوياً لكل شحنة. الشركات التي تبدأ بثلاث خطوات «للدقة» تجد بعد شهر أن الأذون الوسيطة متراكمة بالمئات دون تأكيد، فيصبح رصيد المخزون خاطئاً. ابدأ بخطوة واحدة، وزد فقط عند وجود حاجة تشغيلية حقيقية.</p>
 </div>
 
+
+<h3 id="s1-8">١.٨ فئة الصنف — حيث تُقرَّر كل القيود المحاسبية</h3>
+<p>أشرنا للفئة أكثر من مرة، وهذه هي شاشتها. <b>فئة الصنف ليست تصنيفاً شكلياً</b>: هي التي تقرّر كيف يُقيَّم المخزون وعلى أي حساب يُرحَّل كل جنيه في دورة الشراء. خطأ واحد هنا يتكرّر في كل عملية شراء لكل صنف داخل الفئة.</p>
+<p>المسار: <span class="path">Inventory → Configuration → Product Categories</span>.</p>
+
+<div class="shot">
+  <div class="shot-scroll"><div class="shot-in">
+    <div class="o-cp">
+      <div class="o-crumb">Product Categories <span class="sep">/</span> <b>All / Office Supplies</b><span class="save"><i>☁</i></span></div>
+      <div class="o-btns"><button class="btn">New</button></div>
+    </div>
+    <div class="o-sheet"><div class="o-paper">
+      <div class="o-smart"><div class="sb"><b>34</b><span>Products</span></div><div class="sb"><b>18,420</b><span>Valuation</span></div></div>
+      <div class="o-title">Office Supplies</div>
+      <div class="o-grid">
+        <div>
+          <div class="f"><span class="k"><span class="m">١</span> Parent Category</span><span class="v">All</span></div>
+          <div class="f"><span class="k"><span class="m">٢</span> Costing Method</span><span class="v req">Average Cost (AVCO)</span></div>
+          <div class="f"><span class="k"><span class="m">٣</span> Inventory Valuation</span><span class="v req">Automated</span></div>
+        </div>
+        <div>
+          <div class="f"><span class="k"><span class="m">٤</span> Force Removal Strategy</span><span class="v">First In First Out (FIFO)</span></div>
+          <div class="f"><span class="k">Routes</span><span class="v">Buy</span></div>
+        </div>
+      </div>
+      <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--ui-line)">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ui-label);margin-bottom:8px">Account Stock Properties</div>
+        <div class="o-grid">
+          <div>
+            <div class="f"><span class="k"><span class="m">٥</span> Stock Valuation Account</span><span class="v">110200 Inventory</span></div>
+            <div class="f"><span class="k"><span class="m">٦</span> Stock Input Account</span><span class="v">110300 Stock Interim (Received)</span></div>
+          </div>
+          <div>
+            <div class="f"><span class="k"><span class="m">٧</span> Stock Output Account</span><span class="v">110400 Stock Interim (Delivered)</span></div>
+            <div class="f"><span class="k"><span class="m">٨</span> Stock Journal</span><span class="v">Inventory Valuation</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--ui-line)">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ui-label);margin-bottom:8px">Account Properties</div>
+        <div class="o-grid">
+          <div>
+            <div class="f"><span class="k"><span class="m">٩</span> Expense Account</span><span class="v">510100 Cost of Goods Sold</span></div>
+          </div>
+          <div>
+            <div class="f"><span class="k"><span class="m">١٠</span> Price Difference Account</span><span class="v">510900 Purchase Price Difference</span></div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div></div>
+</div>
+<p class="cap"><b>شاشة</b> فئة الصنف — حقول التقييم والحسابات تظهر فقط عند اختيار <b>Automated</b> في الحقل <span class="m">٣</span>.</p>
+
+<div class="legend">
+  <h5>حقول فئة الصنف</h5>
+  <dl>
+    <dt><span class="m">١</span></dt><dd><span class="fn">Parent Category</span> — <span class="ar">الفئة الأم</span><em>الفئات شجرية، والفئة الابنة <b>ترث إعدادات الأم</b> ما لم تُحدَّد لها قيم خاصة. استفد من ذلك: اضبط الحسابات على <code>All</code> مرة واحدة، ثم لا تعدّل إلا الاستثناءات.</em></dd>
+
+    <dt><span class="m">٢</span></dt><dd><span class="fn">Costing Method</span> — <span class="ar">طريقة التكلفة</span> <span class="must">إجباري</span>
+      <em>كيف يحسب أودو تكلفة الوحدة عند كل استلام. القرار الأهم في الشاشة:
+      <br>· <b>Standard Price / السعر المعياري</b> — تكلفة ثابتة تحدّدها أنت يدوياً على بطاقة الصنف، ولا تتغيّر بالاستلام. أي فرق بين سعر الشراء والتكلفة المعيارية يُرحَّل على <b>حساب فرق السعر</b>. مناسب للتسعير المعياري في الصناعة.
+      <br>· <b>FIFO / الوارد أولاً صادر أولاً</b> — كل استلام يحتفظ بتكلفته الخاصة، والصرف يستهلك أقدم الطبقات أولاً. الأدق محاسبياً والأثقل حسابياً.
+      <br>· <b>Average Cost (AVCO) / المتوسط المرجّح</b> — يعاد حساب متوسط التكلفة بعد كل استلام. <b>الأشيع والأنسب لأغلب الشركات التجارية.</b>
+      <br><b class="yes">تحذير:</b> تغيير الطريقة بعد وجود حركات يولّد قيد إعادة تقييم للمخزون كله. غيّرها فقط بموافقة المدير المالي وفي بداية فترة.</em></dd>
+
+    <dt><span class="m">٣</span></dt><dd><span class="fn">Inventory Valuation</span> — <span class="ar">تقييم المخزون</span> <span class="must">إجباري</span>
+      <em>هذا الحقل بالذات هو الذي يقرّر <b>هل يُسجَّل قيد عند تأكيد الاستلام أم لا</b> — وهو ما وعدنا بشرحه في <a href="#s4-7">٤.٧</a>:
+      <br>· <b>Manual / يدوي</b> (الافتراضي) — <b>لا قيد عند الاستلام إطلاقاً</b>. المخزون رقم كمّي فقط، والمصروف يُسجَّل كاملاً عند ترحيل الفاتورة. أبسط، ويكفي الشركات الصغيرة، لكن قيمة المخزون في الميزانية لا تتحدّث إلا بقيد جرد يدوي.
+      <br>· <b>Automated / آلي</b> — <b>كل حركة مخزنية تولّد قيداً فورياً</b>. الميزانية تعكس قيمة المخزون لحظياً. يتطلب ضبط الحسابات الأربعة أدناه بدقة.
+      <br>لا تُفعّل <b>Automated</b> إلا والحسابات جاهزة، وإلا فستفشل كل عملية استلام برسالة عن حساب ناقص.</em></dd>
+
+    <dt><span class="m">٤</span></dt><dd><span class="fn">Force Removal Strategy</span> — <span class="ar">استراتيجية الصرف</span> <span class="opt">اختياري</span><em>ترتيب سحب الدفعات عند الصرف: <b>FIFO</b>، <b>LIFO</b>، <b>FEFO</b> (الأقرب انتهاءً أولاً — للأغذية والأدوية)، أو <b>Closest Location</b>. مستقل تماماً عن طريقة التكلفة: الأولى حركة مادية والثانية حساب مالي.</em></dd>
+
+    <dt><span class="m">٥</span></dt><dd><span class="fn">Stock Valuation Account</span> — <span class="ar">حساب تقييم المخزون</span>
+      <em>حساب أصول في الميزانية يحمل <b>قيمة البضاعة الموجودة عندك الآن</b>. يزيد بالاستلام وينقص بالصرف. رصيده يجب أن يساوي دائماً إجمالي تقرير تقييم المخزون — أي فارق يعني قيداً يدوياً خاطئاً على الحساب.</em></dd>
+
+    <dt><span class="m">٦</span></dt><dd><span class="fn">Stock Input Account</span> — <span class="ar">حساب المخزون الوارد الوسيط</span>
+      <em>الحساب الذي وعدنا بشرحه في <a href="#s4-7">٤.٧</a> باسم <b>Goods Received Not Invoiced</b>. يُدان عند تأكيد الاستلام ويُقفَل عند ترحيل الفاتورة.
+      <br><b>هذا هو الحساب الذي يجب مراجعة رصيده في نهاية كل شهر</b>: رصيده = قيمة البضاعة التي دخلت مخزنك ولم تصل فاتورتها بعد. تضخّمه المستمر يعني فواتير موردين ضائعة أو استلامات وهمية.</em></dd>
+
+    <dt><span class="m">٧</span></dt><dd><span class="fn">Stock Output Account</span> — <span class="ar">حساب المخزون الصادر الوسيط</span><em>نظيره في اتجاه البيع: يحمل قيمة البضاعة التي خرجت ولم تُفوتَر للعميل بعد. لا يخصّ دورة الشراء لكنه إجباري عند تفعيل التقييم الآلي.</em></dd>
+
+    <dt><span class="m">٨</span></dt><dd><span class="fn">Stock Journal</span> — <span class="ar">دفتر يومية المخزون</span><em>الدفتر الذي تُرحَّل عليه قيود التقييم. اجعله دفتراً مستقلاً باسم <b>Inventory Valuation</b> ولا تخلطه بدفتر المشتريات — الفصل يجعل مراجعة قيود المخزون ممكنة في سطر واحد.</em></dd>
+
+    <dt><span class="m">٩</span></dt><dd><span class="fn">Expense Account</span> — <span class="ar">حساب المصروف</span>
+      <em>وجهته تختلف جذرياً حسب الحقل <span class="m">٣</span>:
+      <br>· مع <b>Manual</b>: يُرحَّل عليه <b>سطر الفاتورة مباشرة</b> — أي أنه حساب مشتريات/مصروف فعلي.
+      <br>· مع <b>Automated</b> + أنجلوسكسوني: يُرحَّل عليه <b>عند البيع فقط</b> كتكلفة مبيعات، ولا تمرّ عليه فاتورة الشراء إطلاقاً.
+      <br>الخلط بين الحالتين هو سبب السؤال المتكرر: «ليه الفاتورة راحت على المخزون مش على المصروفات؟»</em></dd>
+
+    <dt><span class="m">١٠</span></dt><dd><span class="fn">Price Difference Account</span> — <span class="ar">حساب فرق السعر</span>
+      <em>يظهر مع المحاسبة الأنجلوسكسونية. عندما يختلف سعر الفاتورة عن سعر أمر الشراء الذي قُيّم به الاستلام، يُرحَّل الفارق هنا آلياً بدل أن يشوّه قيمة المخزون.
+      <br><b>مثال:</b> استُلمت بضاعة بسعر أمر شراء ١٠٠، ثم جاءت الفاتورة بـ١٠٥. الفارق ٥ يُرحَّل على هذا الحساب. تركه فارغاً يعني رسالة خطأ تمنع ترحيل الفاتورة.</em></dd>
+  </dl>
+</div>
+
+<div class="tw">
+<table>
+<caption>أي تركيبة تختار — دليل قرار</caption>
+<thead><tr><th>حالتك</th><th>Costing Method</th><th>Inventory Valuation</th><th>لماذا</th></tr></thead>
+<tbody>
+<tr><td>شركة تجارية صغيرة، محاسب واحد</td><td class="en">AVCO</td><td class="en">Manual</td><td>أبسط تشغيل. المخزون كمّي، والمصروف عند الفاتورة. جرد دوري يصحّح القيمة.</td></tr>
+<tr><td>شركة تجارية متوسطة، تقارير شهرية</td><td class="en">AVCO</td><td class="en">Automated</td><td><b>التركيبة الأشيع.</b> ميزانية دقيقة لحظياً بجهد إعداد يُبذل مرة واحدة.</td></tr>
+<tr><td>أصناف عالية القيمة أو منتهية الصلاحية</td><td class="en">FIFO</td><td class="en">Automated</td><td>كل قطعة بتكلفتها الحقيقية. ضروري للأجهزة والأدوية.</td></tr>
+<tr><td>تصنيع بتسعير معياري</td><td class="en">Standard</td><td class="en">Automated</td><td>يعزل انحرافات السعر في حساب مستقل لتحليلها.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note err">
+  <span class="lbl">قبل أن تلمس هذه الشاشة على نظام يعمل</span>
+  <p>تغيير <b>Costing Method</b> أو <b>Inventory Valuation</b> على فئة تحتوي أصنافاً لها حركات <b>يولّد قيود إعادة تقييم فورية</b> قد تكون بملايين. لا تجرّبه على قاعدة الإنتاج. الترتيب الصحيح: انسخ قاعدة البيانات، جرّب، راجع القيود الناتجة مع المدير المالي، ثم طبّق في بداية فترة محاسبية.</p>
+</div>
+
+<h3 id="s1-9">١.٩ إعدادات المخزون التي تؤثر على الشراء</h3>
+<p>من <span class="path">Inventory → Configuration → Settings</span>. هذه الشاشة تفتح أو تغلق حقولاً بأكملها في شاشات الشراء والاستلام.</p>
+
+<div class="shot">
+  <div class="shot-scroll"><div class="shot-in">
+    <div class="o-cp">
+      <div class="o-crumb"><b>Settings</b> <span class="sep">·</span> Inventory</div>
+      <div class="o-btns"><button class="btn p">Save</button><button class="btn g">Discard</button></div>
+    </div>
+    <div class="o-sheet"><div class="o-paper" style="padding:0">
+      <div class="o-set">
+        <h5>Warehouse</h5>
+        <div class="row"><span class="tog on"></span><div class="txt"><b><span class="m">١</span> Storage Locations</b>
+          <p>Track product location within your warehouse (shelves, zones).</p></div></div>
+        <div class="row"><span class="tog"></span><div class="txt"><b><span class="m">٢</span> Multi-Step Routes</b>
+          <p>Use routes to define receipt and delivery in multiple steps.</p></div></div>
+      </div>
+      <div class="o-set" style="border-top:1px solid var(--ui-line)">
+        <h5>Traceability</h5>
+        <div class="row"><span class="tog on"></span><div class="txt"><b><span class="m">٣</span> Lots &amp; Serial Numbers</b>
+          <p>Track products by lot or serial number.</p></div></div>
+        <div class="row"><span class="tog on"></span><div class="txt"><b><span class="m">٤</span> Expiration Dates</b>
+          <p>Track expiry dates on lots and get alerts.</p></div></div>
+      </div>
+      <div class="o-set" style="border-top:1px solid var(--ui-line)">
+        <h5>Products</h5>
+        <div class="row"><span class="tog on"></span><div class="txt"><b><span class="m">٥</span> Units of Measure</b>
+          <p>Sell and purchase products in different units.</p></div></div>
+        <div class="row"><span class="tog on"></span><div class="txt"><b><span class="m">٦</span> Product Packagings</b>
+          <p>Purchase and sell products in packs (pallets, boxes).</p></div></div>
+      </div>
+      <div class="o-set" style="border-top:1px solid var(--ui-line)">
+        <h5>Valuation</h5>
+        <div class="row"><span class="tog on"></span><div class="txt"><b><span class="m">٧</span> Landed Costs</b>
+          <p>Add additional costs (shipping, customs) to product cost.</p></div></div>
+      </div>
+      <div class="o-set" style="border-top:1px solid var(--ui-line)">
+        <h5>Operations</h5>
+        <div class="row"><span class="tog"></span><div class="txt"><b><span class="m">٨</span> Barcode Scanner</b>
+          <p>Process operations faster with barcodes.</p></div></div>
+      </div>
+    </div></div>
+  </div></div>
+</div>
+<p class="cap"><b>شاشة</b> إعدادات المخزون — الحقول المؤثرة على دورة الشراء فقط.</p>
+
+<div class="legend">
+  <h5>أثر كل إعداد على شاشات الشراء</h5>
+  <dl>
+    <dt><span class="m">١</span></dt><dd><span class="fn">Storage Locations</span> — <span class="ar">مواقع التخزين</span><em>يُظهر حقل <b>Destination Location</b> في إذن الاستلام (الحقل <span class="m">٧</span> في <a href="#s4-2">٤.٢</a>) ويتيح تحديد رف لكل سطر. بدونه كل البضاعة تدخل <code>WH/Stock</code> بلا تفصيل. فعّله إذا كان مخزنك أكبر من غرفة.</em></dd>
+    <dt><span class="m">٢</span></dt><dd><span class="fn">Multi-Step Routes</span> — <span class="ar">المسارات متعددة الخطوات</span><em><b>شرط إجباري</b> لخيارَي الاستلام على خطوتين أو ثلاث في <a href="#s1-7">١.٧</a>. إن لم تجد هذين الخيارين في إعداد المستودع فالسبب أن هذا المفتاح مغلق. يفعّل أيضاً مسار <b>MTO</b> والشحن المباشر.</em></dd>
+    <dt><span class="m">٣</span></dt><dd><span class="fn">Lots &amp; Serial Numbers</span> — <span class="ar">الدفعات والأرقام التسلسلية</span><em>يُظهر تبويب التتبّع على بطاقة الصنف وأيقونة <span class="mono">≣</span> في إذن الاستلام (<a href="#s4-5">٤.٥</a>). بدونه لا يمكن تتبّع أي صنف.</em></dd>
+    <dt><span class="m">٤</span></dt><dd><span class="fn">Expiration Dates</span> — <span class="ar">تواريخ الصلاحية</span><em>يضيف أربعة تواريخ لكل دفعة (الانتهاء، الإزالة، أفضل قبل، التنبيه) وينشئ تنبيهات آلية. يتطلب تفعيل الدفعات أولاً. إلزامي عملياً للأغذية والأدوية ومواد التجميل.</em></dd>
+    <dt><span class="m">٥</span></dt><dd><span class="fn">Units of Measure</span> — <span class="ar">وحدات القياس</span><em><b>شرط إجباري</b> لفصل <b>Purchase UoM</b> عن <b>UoM</b> الذي شرحناه في <a href="#s1-5">١.٥</a>. بدونه تشتري وتخزّن بنفس الوحدة إجبارياً — أي لا «كرتونة عند الشراء ووحدة في المخزن».</em></dd>
+    <dt><span class="m">٦</span></dt><dd><span class="fn">Product Packagings</span> — <span class="ar">التعبئة</span><em>يضيف عمود <b>Packaging</b> في سطور أمر الشراء (انظر الأعمدة المخفية في <a href="#s2-3">٢.٣</a>). الفرق عن وحدة القياس: التعبئة تصف <b>شكل</b> الشحنة (طبلية من ٤٠ كرتونة) لا وحدة الحساب.</em></dd>
+    <dt><span class="m">٧</span></dt><dd><span class="fn">Landed Costs</span> — <span class="ar">التكاليف المضافة</span><em>يفعّل توزيع الشحن والجمارك والتأمين على تكلفة الأصناف. <b>ضروري لأي شركة تستورد.</b> الشرح الكامل والشاشة في <a href="#s5-9">٥.٩</a>. يتطلب تقييماً آلياً على فئة الصنف.</em></dd>
+    <dt><span class="m">٨</span></dt><dd><span class="fn">Barcode Scanner</span> — <span class="ar">قارئ الباركود</span> <span class="opt">اختياري</span><em>يفتح تطبيق الباركود لمسح الأصناف والأرقام التسلسلية عند الاستلام بدل كتابتها. يوفّر وقتاً حقيقياً عند استلام عشرات الأصناف المتتبَّعة.</em></dd>
+  </dl>
+</div>
+
+<h3 id="s1-10">١.١٠ التسلسلات الرقمية — تغيير شكل أرقام المستندات</h3>
+<p>أودو يرقّم أوامر الشراء افتراضياً <code>P00001</code>. كثير من الشركات تريد صيغة مثل <code>PO/2026/0001</code> لتحمل السنة. المسار: <span class="path">Settings → Technical → Sequences &amp; Identifiers → Sequences</span> ثم ابحث عن <code>Purchase Order</code>.</p>
+
+<div class="tw">
+<table>
+<caption>حقول التسلسل الرقمي</caption>
+<thead><tr><th>الحقل</th><th>المعنى</th><th>مثال</th></tr></thead>
+<tbody>
+<tr><td class="en">Prefix</td><td>البادئة. تقبل متغيّرات التاريخ.</td><td><code>PO/%(year)s/</code></td></tr>
+<tr><td class="en">Suffix</td><td>اللاحقة بعد الرقم.</td><td>تُترك فارغة عادة</td></tr>
+<tr><td class="en">Sequence Size</td><td>عدد خانات الرقم مع أصفار التصفير.</td><td><code>4</code> ← <code>0001</code></td></tr>
+<tr><td class="en">Step</td><td>مقدار الزيادة بين رقم وآخر.</td><td><code>1</code></td></tr>
+<tr><td class="en">Next Number</td><td>الرقم التالي الذي سيُعطى.</td><td><code>1</code></td></tr>
+<tr><td class="en">Implementation</td><td><b>Standard</b> أسرع وقد يترك فجوات عند إلغاء سجل. <b>No gap</b> يضمن تسلسلاً بلا فجوات وهو أبطأ.</td><td>انظر التحذير</td></tr>
+<tr><td class="en">Use subsequences per date range</td><td>يبدأ الترقيم من ١ مع كل سنة جديدة.</td><td>مفعّل غالباً</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note err">
+  <span class="lbl">قاعدتان لا تُكسران</span>
+  <p><b>(١)</b> غيّر صيغة الترقيم <b>قبل إصدار أول مستند</b>، أو في بداية سنة مالية جديدة فقط. التغيير في منتصف السنة ينتج أرقاماً بصيغتين مختلفتين في نفس الدفتر — كابوس عند المراجعة.
+  <br><b>(٢)</b> لفواتير الموردين والقيود المحاسبية استخدم <b>No gap</b> إن كان قانون بلدك يوجب تسلسلاً غير منقطع. لأوامر الشراء <b>Standard</b> كافٍ لأنها ليست مستنداً ضريبياً.</p>
+</div>
+
 <div class="note ok">
   <span class="lbl">اكتملت المرحلة الأولى</span>
   <p>لديك الآن: تطبيقات مثبّتة، اعتماد مفعّل بحدّ مالي، صلاحيات موزّعة، مورد وصنف جاهزان، وضرائب ومستودع مضبوطان. لن تعود لهذه المرحلة مرة أخرى.</p>
@@ -1373,6 +1605,218 @@ table.o-list td.desc{white-space:normal;min-width:150px}
     <p>ألغِها ولا تحذفها. الطلبات الملغاة هي دليلك أمام المراجع الداخلي على أن المقارنة تمّت فعلاً وأن الاختيار كان مبرّراً. الحذف يمحو هذا الأثر نهائياً.</p>
   </div>
 </div>
+
+<h3 id="s2-9">٢.٩ قواعد إعادة الطلب — الشراء الذي يقترحه النظام</h3>
+<p>وعدنا في <a href="#s2-6">٢.٦</a> بشرحها. هذه هي الطريقة التي يتوقّف بها الشراء عن كونه ردّ فعل على نفاد الرصيد. المسار: <span class="path">Inventory → Operations → Replenishment</span>.</p>
+
+<div class="shot">
+  <div class="shot-scroll"><div class="shot-in">
+    <div class="o-cp">
+      <div class="o-crumb"><b>Replenishment</b></div>
+      <div class="o-btns"><button class="btn">New</button></div>
+      <div class="o-search"><span class="facet"><b>To Reorder</b></span><span class="ph">Search…</span></div>
+    </div>
+    <table class="o-list">
+      <thead><tr>
+        <th><span class="m">١</span> Product</th><th><span class="m">٢</span> Location</th>
+        <th class="n"><span class="m">٣</span> On Hand</th><th class="n"><span class="m">٤</span> Forecast</th>
+        <th><span class="m">٥</span> Route</th>
+        <th class="n"><span class="m">٦</span> Min</th><th class="n"><span class="m">٧</span> Max</th>
+        <th class="n"><span class="m">٨</span> To Order</th><th>UoM</th><th><span class="m">٩</span></th>
+      </tr></thead>
+      <tbody>
+        <tr><td>[STA-A4-80] A4 Copy Paper</td><td>WH/Stock</td><td class="n">18.00</td><td class="n" style="color:#C0392B">-12.00</td><td>Buy</td>
+            <td class="n">40.00</td><td class="n">200.00</td><td class="n" style="color:var(--ui-primary);font-weight:600">212.00</td><td>Units</td>
+            <td style="color:var(--ui-primary)">Order Once</td></tr>
+        <tr><td>[STA-PEN-BL] Ballpoint Pen Blue</td><td>WH/Stock</td><td class="n">140.00</td><td class="n">140.00</td><td>Buy</td>
+            <td class="n">100.00</td><td class="n">600.00</td><td class="n">0.00</td><td>Units</td>
+            <td style="color:var(--ui-muted)">—</td></tr>
+        <tr><td>[IT-DOC-USB] USB-C Dock</td><td>WH/Stock</td><td class="n">2.00</td><td class="n">2.00</td><td>Buy</td>
+            <td class="n">5.00</td><td class="n">15.00</td><td class="n" style="color:var(--ui-primary);font-weight:600">13.00</td><td>Units</td>
+            <td style="color:var(--ui-primary)">Order Once</td></tr>
+      </tbody>
+    </table>
+    <div style="padding:10px 14px;border-top:1px solid var(--ui-line);display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn p"><span class="m">١٠</span> Order Once</button>
+      <button class="btn"><span class="m">١١</span> Automate Orders</button>
+      <button class="btn g"><span class="m">١٢</span> Snooze 1 Month</button>
+    </div>
+  </div></div>
+</div>
+<p class="cap"><b>شاشة</b> لوحة إعادة التخزين — صنفان تحت الحد الأدنى والنظام حسب الكمية الواجب طلبها.</p>
+
+<div class="legend">
+  <h5>أعمدة لوحة إعادة التخزين</h5>
+  <dl>
+    <dt><span class="m">١</span></dt><dd><span class="fn">Product</span> — <span class="ar">الصنف</span><em>يجب أن يكون <b>Storable</b> ومعلَّماً <b>Can be Purchased</b>، وأن يحمل مسار <b>Buy</b>.</em></dd>
+    <dt><span class="m">٢</span></dt><dd><span class="fn">Location</span> — <span class="ar">الموقع</span><em>القاعدة تُضبط لكل موقع على حدة. مستودعان يعنيان قاعدتين منفصلتين بحدود مختلفة.</em></dd>
+    <dt><span class="m">٣</span></dt><dd><span class="fn">On Hand</span> — <span class="ar">الرصيد الفعلي</span><em>ما هو موجود في الرف الآن.</em></dd>
+    <dt><span class="m">٤</span></dt><dd><span class="fn">Forecast</span> — <span class="ar">الرصيد المتوقع</span>
+      <em><b>هذا هو الرقم الذي يبني عليه أودو قراره، لا الرصيد الفعلي.</b> المعادلة: الرصيد الفعلي + الوارد المؤكَّد − المحجوز لأوامر البيع.
+      <br>في المثال: ١٨ في الرف، لكن ٣٠ محجوزة لأوامر بيع مؤكَّدة، فالمتوقع <b>−١٢</b>. لهذا يقترح النظام الطلب رغم وجود رصيد ظاهر. الرقم الأحمر السالب معناه <b>عجز مؤكَّد قادم</b>.</em></dd>
+    <dt><span class="m">٥</span></dt><dd><span class="fn">Route</span> — <span class="ar">المسار</span><em><b>Buy</b> يولّد طلب شراء، <b>Manufacture</b> يولّد أمر تصنيع. إن ظهر فارغاً فبطاقة الصنف لا تحمل مسار الشراء — راجع تبويب <b>Inventory</b> فيها.</em></dd>
+    <dt><span class="m">٦</span></dt><dd><span class="fn">Min Quantity</span> — <span class="ar">الحد الأدنى</span>
+      <em>نقطة إعادة الطلب: عند نزول <b>المتوقع</b> تحتها يقترح النظام الشراء. اضبطها = متوسط الاستهلاك اليومي × مهلة التوريد + مخزون أمان.
+      <br><b>مثال حسابي:</b> استهلاك ٨ وحدات/يوم، مهلة المورد ٣ أيام، مخزون أمان ٥ أيام ⟵ الحد الأدنى = ٨ × (٣+٥) = <b>٦٤</b>.</em></dd>
+    <dt><span class="m">٧</span></dt><dd><span class="fn">Max Quantity</span> — <span class="ar">الحد الأقصى</span><em>المستوى الذي يُعاد الرصيد إليه. الفارق بينه وبين الأدنى يحدّد حجم الطلبة: فارق صغير = طلبات كثيرة صغيرة، فارق كبير = طلبات نادرة كبيرة تكلّف تخزيناً. وازن بينهما حسب تكلفة الشحن ومساحة المخزن.</em></dd>
+    <dt><span class="m">٨</span></dt><dd><span class="fn">To Order</span> — <span class="ar">الكمية الواجب طلبها</span> <span class="auto">محسوب</span><em>= الحد الأقصى − المتوقع. في المثال: ٢٠٠ − (−١٢) = <b>٢١٢</b>. يمكن تعديله يدوياً قبل الطلب. لاحظ أن العجز المؤكَّد يُضاف للطلبية لا يُطرح منها.</em></dd>
+    <dt><span class="m">٩</span></dt><dd><span class="ar">عمود الإجراء</span><em>يظهر <b>Order Once</b> فقط للسطور التي تحتاج طلباً فعلاً.</em></dd>
+    <dt><span class="m">١٠</span></dt><dd><span class="fn">Order Once</span> — <span class="ar">اطلب مرة واحدة</span><em>يولّد <b>طلب عرض سعر في حالة RFQ</b> للمورد الأول في قائمة أسعار الصنف. <b>لا يؤكّده</b> — يبقى تحت مراجعتك، وتكمل عليه من <a href="#s2-2">٢.٢</a> كأي طلب عادي.</em></dd>
+    <dt><span class="m">١١</span></dt><dd><span class="fn">Automate Orders</span> — <span class="ar">أتمتة الطلبات</span><em>يحوّل السطر إلى قاعدة دائمة تعمل يومياً دون تدخل. <b>ابدأ بـ Order Once لشهر</b> وراقب اقتراحات النظام قبل الأتمتة — قاعدة بحدود خاطئة تولّد طلبات يومية بلا معنى.</em></dd>
+    <dt><span class="m">١٢</span></dt><dd><span class="fn">Snooze</span> — <span class="ar">تأجيل</span><em>يُخفي الاقتراح مدة محددة دون حذف القاعدة. مفيد للأصناف الموسمية أو عند وجود شحنة في الطريق لم تُسجَّل بعد.</em></dd>
+  </dl>
+</div>
+
+<h3 id="s2-10">٢.١٠ اتفاقيات الشراء — العقود الإطارية والمناقصات</h3>
+<p>وعدنا بشرحها في <a href="#s1-2">١.٢</a>. تحتاج تفعيل <b>Purchase Agreements</b> أولاً، ثم تظهر قائمة <span class="path">Purchase → Orders → Purchase Agreements</span>.</p>
+
+<div class="tw">
+<table>
+<caption>النوعان وما يصلح له كل منهما</caption>
+<thead><tr><th>النوع</th><th>الفكرة</th><th>مثال عملي</th></tr></thead>
+<tbody>
+<tr><td><b>Blanket Order</b><br>أمر إطاري</td><td>اتفاق مع <b>مورد واحد</b> على سعر ثابت لكمية مفتوحة خلال فترة. تسحب منه طلبات متعددة على مدار السنة.</td><td>عقد سنوي مع مورد القرطاسية: ٢٠٠٠ كرتونة ورق بسعر ١١٩ للكرتونة طوال ٢٠٢٦، تُسحب على دفعات شهرية.</td></tr>
+<tr><td><b>Call for Tender</b><br>كراسة شروط / مناقصة</td><td>تطلب عروضاً من <b>عدة موردين</b> لنفس الأصناف، وتقارن، وتختار الفائز.</td><td>شراء ٦ لابتوبات: تطلب من ثلاثة موردين، تقارن الأسعار بنداً ببند، تعتمد واحداً وتلغي الباقي.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="shot">
+  <div class="shot-scroll"><div class="shot-in">
+    <div class="o-cp">
+      <div class="o-crumb">Purchase Agreements <span class="sep">/</span> <b>PA00003</b></div>
+      <div class="o-btns">
+        <button class="btn p"><span class="m">١</span> New Quotation</button>
+        <button class="btn"><span class="m">٢</span> Validate</button>
+        <button class="btn g"><span class="m">٣</span> Close</button>
+      </div>
+      <div class="o-status"><span>Draft</span><span class="on">Ongoing</span><span>Closed</span></div>
+    </div>
+    <div class="o-sheet"><div class="o-paper">
+      <div class="o-smart"><div class="sb"><b>3</b><span>RFQs / Orders</span></div></div>
+      <div class="o-title">PA00003</div>
+      <div class="o-grid">
+        <div>
+          <div class="f"><span class="k"><span class="m">٤</span> Agreement Type</span><span class="v req">Call for Tender</span></div>
+          <div class="f"><span class="k"><span class="m">٥</span> Vendor</span><span class="v empty">Leave empty for multiple vendors</span></div>
+          <div class="f"><span class="k">Purchase Representative</span><span class="v link">Mohamed A.</span></div>
+        </div>
+        <div>
+          <div class="f"><span class="k"><span class="m">٦</span> Agreement Deadline</span><span class="v">02/09/2026 17:00:00</span></div>
+          <div class="f"><span class="k"><span class="m">٧</span> Delivery Date</span><span class="v">15/09/2026</span></div>
+          <div class="f"><span class="k">Operation Type</span><span class="v">YourCompany: Receipts</span></div>
+        </div>
+      </div>
+      <div class="o-tabs"><span class="on"><span class="m">٨</span> Products</span><span><span class="m">٩</span> Purchase Orders</span></div>
+      <div class="o-tabbody">
+        <table class="o-list">
+          <thead><tr><th class="drag"></th><th>Product</th><th class="desc">Description</th><th class="n">Quantity</th><th>UoM</th><th class="n">Unit Price</th><th class="n">Ordered</th></tr></thead>
+          <tbody>
+            <tr><td class="drag">⠿</td><td>[IT-LAP-14] Laptop 14"</td><td class="desc">Laptop 14" i5 16GB</td><td class="n">6.00</td><td>Units</td><td class="n">0.00</td><td class="n">6.00</td></tr>
+            <tr><td class="drag">⠿</td><td>[IT-DOC-USB] USB-C Dock</td><td class="desc">USB-C Docking Station</td><td class="n">6.00</td><td>Units</td><td class="n">0.00</td><td class="n">6.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
+  </div></div>
+</div>
+<p class="cap"><b>شاشة</b> مناقصة في حالة <b>Ongoing</b> وقد وُلِّدت منها ثلاثة طلبات عروض أسعار.</p>
+
+<div class="legend">
+  <h5>حقول الاتفاقية</h5>
+  <dl>
+    <dt><span class="m">١</span></dt><dd><span class="fn">New Quotation</span> — <span class="ar">عرض سعر جديد</span><em>الزر الأساسي. كل ضغطة تولّد <b>طلب عرض سعر كاملاً</b> بأصناف الاتفاقية وكمياتها، تختار له مورداً. اضغطه ثلاث مرات لثلاثة موردين — وفّرت إعادة إدخال الأصناف ثلاث مرات.</em></dd>
+    <dt><span class="m">٢</span></dt><dd><span class="fn">Validate</span> — <span class="ar">تثبيت</span><em>ينقل الاتفاقية من <b>Draft</b> إلى <b>Ongoing</b> فتصبح قابلة لتوليد الطلبات.</em></dd>
+    <dt><span class="m">٣</span></dt><dd><span class="fn">Close</span> — <span class="ar">إقفال</span><em>يُنهي الاتفاقية فلا تولّد طلبات جديدة. للمناقصة: اضغطه بعد اختيار الفائز وإلغاء الباقي. للأمر الإطاري: عند انتهاء مدة العقد أو استنفاد الكمية.</em></dd>
+    <dt><span class="m">٤</span></dt><dd><span class="fn">Agreement Type</span> — <span class="ar">نوع الاتفاقية</span> <span class="must">إجباري</span>
+      <em>النوعان يُضبطان من <span class="path">Purchase → Configuration → Purchase Agreement Types</span>، ولكل نوع ثلاثة إعدادات تحكم سلوكه:
+      <br>· <b>Agreement Selection Type</b>: <b>Select only one RFQ (exclusive)</b> — عند تأكيد طلب واحد يُلغي أودو الباقي تلقائياً (للمناقصات). أو <b>Select multiple RFQ</b> — عدة طلبات معاً (للأوامر الإطارية).
+      <br>· <b>Lines</b>: هل يملأ أودو أصناف الاتفاقية في الطلبات المولَّدة تلقائياً أم يتركها فارغة.
+      <br>· <b>Quantities</b>: هل ينسخ الكميات أم يتركها للإدخال اليدوي.</em></dd>
+    <dt><span class="m">٥</span></dt><dd><span class="fn">Vendor</span> — <span class="ar">المورد</span><em><b>الفرق الجوهري بين النوعين:</b> في الأمر الإطاري تحدّد مورداً واحداً هنا. في المناقصة <b>تتركه فارغاً</b> لأن الهدف مقارنة موردين متعددين.</em></dd>
+    <dt><span class="m">٦</span></dt><dd><span class="fn">Agreement Deadline</span> — <span class="ar">الموعد النهائي</span><em>للمناقصة: آخر موعد لاستقبال العروض. للأمر الإطاري: تاريخ انتهاء صلاحية الأسعار المتفق عليها.</em></dd>
+    <dt><span class="m">٧</span></dt><dd><span class="fn">Delivery Date</span> — <span class="ar">تاريخ التسليم</span><em>ينتقل إلى <b>Expected Arrival</b> في كل طلب مولَّد.</em></dd>
+    <dt><span class="m">٨</span></dt><dd><span class="fn">Products</span> — <span class="ar">الأصناف</span>
+      <em>· <b>Quantity</b>: الكمية الإجمالية للاتفاقية.
+      <br>· <b>Unit Price</b>: السعر المتفق عليه — في الأمر الإطاري تكتبه وسيُفرَض على كل طلب مسحوب. في المناقصة تتركه صفراً لأن السعر هو ما ستطلبه من الموردين.
+      <br>· <b>Ordered</b>: كم سُحب فعلاً من الكمية. <b>هذا العمود هو رصيد الاتفاقية</b> — يخبرك متى استُنفدت.</em></dd>
+    <dt><span class="m">٩</span></dt><dd><span class="fn">Purchase Orders</span> — <span class="ar">الطلبات المولَّدة</span><em>كل الطلبات المسحوبة من هذه الاتفاقية بأسعارها وحالاتها. <b>هذه هي شاشة المقارنة</b> في المناقصة: افتحها بعد وصول العروض وقارن الإجماليات، ثم أكّد الفائز.</em></dd>
+  </dl>
+</div>
+
+<div class="note">
+  <span class="lbl">سير عمل المناقصة كاملاً</span>
+  <ol style="margin:6px 0 0;padding-inline-start:22px">
+    <li>أنشئ اتفاقية بنوع <b>Call for Tender</b> واترك المورد فارغاً.</li>
+    <li>أدخل الأصناف والكميات مرة واحدة، والأسعار صفراً.</li>
+    <li>اضغط <b>Validate</b>.</li>
+    <li>اضغط <b>New Quotation</b> مرة لكل مورد، واختر المورد في كل طلب، ثم <b>Send by Email</b>.</li>
+    <li>عند وصول العروض، أدخل أسعار كل مورد في طلبه وأرفق عرضه في الشاتر.</li>
+    <li>افتح تبويب <b>Purchase Orders</b> وقارن الإجماليات.</li>
+    <li>أكّد طلب الفائز — ومع النوع الحصري يُلغي أودو الباقي تلقائياً.</li>
+    <li>اضغط <b>Close</b> على الاتفاقية.</li>
+  </ol>
+</div>
+
+<h3 id="s2-11">٢.١١ شكل أمر الشراء الذي يصل المورد</h3>
+<p>ما يراه المورد ليس شاشتك بل ملف PDF مولَّد من زر <b>Print RFQ</b> أو مرفقاً بالبريد. من المفيد أن تعرف ما يظهر فيه وما لا يظهر:</p>
+
+<div class="shot">
+  <div class="shot-scroll"><div class="shot-in" style="min-width:560px">
+    <div style="background:var(--ui-bg);max-width:620px;margin:18px auto;padding:26px 30px;border:1px solid var(--ui-line);border-radius:4px;font-size:12px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px">
+        <div><div style="font-size:17px;font-weight:700;color:var(--ui-primary)">YourCompany</div>
+          <div style="color:var(--ui-label);font-size:11px;line-height:1.6">12 Tahrir St., Downtown<br>Cairo 11511, Egypt<br>Tax ID: 200-145-778</div></div>
+        <div style="text-align:right"><div style="font-size:11px;color:var(--ui-label);text-transform:uppercase;letter-spacing:.08em">Request for Quotation</div>
+          <div style="font-size:19px;font-weight:700;margin-top:2px">P00023</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:18px;font-size:11.5px">
+        <div><div style="color:var(--ui-label);text-transform:uppercase;font-size:10px;letter-spacing:.06em;margin-bottom:3px">Vendor</div>
+          <b>Al-Noor Trading Co.</b><br><span style="color:var(--ui-label)">15 El-Nasr St., Nasr City<br>Cairo 11765, Egypt</span></div>
+        <div style="text-align:right"><div style="color:var(--ui-label)">Order Deadline: <b style="color:var(--ui-text)">27/08/2026</b></div>
+          <div style="color:var(--ui-label)">Your Reference: <b style="color:var(--ui-text)">QT-2026-0891</b></div>
+          <div style="color:var(--ui-label)">Buyer: <b style="color:var(--ui-text)">Mohamed A.</b></div></div>
+      </div>
+      <table class="o-list" style="font-size:11.5px">
+        <thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Unit Price</th><th class="n">Taxes</th><th class="n">Amount</th></tr></thead>
+        <tbody>
+          <tr><td class="desc">A4 Copy Paper 80gsm</td><td class="n">20.00</td><td class="n">119.00</td><td class="n">14%</td><td class="n">2,380.00</td></tr>
+          <tr><td class="desc">Ballpoint Pen — Blue, 1.0mm</td><td class="n">300.00</td><td class="n">4.75</td><td class="n">14%</td><td class="n">1,425.00</td></tr>
+          <tr><td class="desc">Delivery to Nasr City branch</td><td class="n">1.00</td><td class="n">250.00</td><td class="n">14%</td><td class="n">250.00</td></tr>
+        </tbody>
+      </table>
+      <div class="o-tot"><table style="font-size:11.5px">
+        <tr><td>Untaxed Amount</td><td>4,055.00</td></tr>
+        <tr><td>VAT 14%</td><td>567.70</td></tr>
+        <tr class="grand"><td>Total</td><td>EGP 4,622.70</td></tr>
+      </table></div>
+      <div style="margin-top:18px;padding-top:12px;border-top:1px solid var(--ui-line);font-size:10.5px;color:var(--ui-label);line-height:1.6">
+        Payment Terms: 30 Days &nbsp;·&nbsp; Incoterm: CIF Alexandria Port<br>
+        Please confirm availability and pricing before the order deadline.
+      </div>
+    </div>
+  </div></div>
+</div>
+<p class="cap"><b>مستند</b> ملف PDF لطلب عرض السعر كما يصل المورد.</p>
+
+<div class="tw">
+<table>
+<caption>ماذا يظهر للمورد وماذا يبقى داخلياً</caption>
+<thead><tr><th>يظهر في المطبوع</th><th>لا يظهر — داخلي فقط</th></tr></thead>
+<tbody>
+<tr><td>وصف السطر (<b>Description</b>) لا اسم الصنف الداخلي</td><td>الكود الداخلي للصنف والفئة والتكلفة</td></tr>
+<tr><td>الكميات والأسعار والضرائب والإجمالي</td><td>ملاحظات <b>Log note</b> ومقارنة الموردين</td></tr>
+<tr><td>شروط الدفع وشرط التسليم</td><td>التوزيع التحليلي ومركز التكلفة</td></tr>
+<tr><td>أسطر <b>Add a note</b> و<b>Add a section</b></td><td>هامش الربح وسعر البيع</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note warn">
+  <span class="lbl">راجع الوصف قبل الإرسال</span>
+  <p>الحقل الذي يقرؤه المورد هو <b>Description</b> لا اسم الصنف. إن كان وصفك الداخلي مثل «ورق ٨٠ — مورد قديم — مراجعة» فسيصل هذا النص حرفياً إلى المورد. اقرأ عمود الوصف مرة قبل كل إرسال.</p>
+</div>
+
 </section>
 
 <section class="stage" id="s3">
@@ -1986,6 +2430,57 @@ table.o-list td.desc{white-space:normal;min-width:150px}
   </div>
 </div>
 
+
+<div class="shot">
+  <div class="shot-scroll"><div class="shot-in" style="min-width:480px">
+    <div class="o-modal" style="max-width:520px;margin:18px auto">
+      <div class="h">Return — WH/IN/00012 <span class="x">✕</span></div>
+      <div class="b" style="padding:0">
+        <div style="padding:12px 16px 6px">
+          <div class="f"><span class="k"><span class="m">١</span> Return Location</span><span class="v req">Partners/Vendors</span></div>
+        </div>
+        <table class="o-list">
+          <thead><tr><th>Product</th><th class="n"><span class="m">٢</span> Quantity</th><th>UoM</th><th class="c"><span class="m">٣</span></th></tr></thead>
+          <tbody>
+            <tr><td>[IT-LAP-14] Laptop 14" i5 16GB</td><td class="n" style="color:var(--ui-primary);font-weight:600">1.00</td><td>Units</td><td class="c" style="color:var(--ui-muted)">🗑</td></tr>
+            <tr style="opacity:.5"><td>[IT-DOC-USB] USB-C Docking Station</td><td class="n">0.00</td><td>Units</td><td class="c" style="color:var(--ui-muted)">🗑</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ft"><button class="btn p"><span class="m">٤</span> Return</button><button class="btn g">Discard</button></div>
+    </div>
+  </div></div>
+</div>
+<p class="cap"><b>شاشة</b> نافذة الإرجاع — لابتوب واحد معيب من أصل ستة، والسطر الثاني صُفِّرت كميته فلن يُرتجع.</p>
+
+<div class="legend">
+  <h5>حقول نافذة الإرجاع</h5>
+  <dl>
+    <dt><span class="m">١</span></dt><dd><span class="fn">Return Location</span> — <span class="ar">موقع الإرجاع</span> <span class="auto">تلقائي</span><em>يأتي <code>Partners/Vendors</code> أي «خارج الشركة إلى المورد». <b>لا تغيّره إلى موقع داخلي</b> — ذلك ينقل البضاعة بين مخازنك بدل إخراجها، فيبقى الرصيد كما هو ويصبح الإرجاع صورياً.</em></dd>
+    <dt><span class="m">٢</span></dt><dd><span class="fn">Quantity</span> — <span class="ar">الكمية المرتجعة</span> <span class="must">إجباري</span><em>تأتي بكامل الكمية المستلمة. <b>صفّر كل سطر لا ترتجعه</b> — الأسطر بكمية صفر تُتجاهَل. أدخل الكمية المعيبة فقط.</em></dd>
+    <dt><span class="m">٣</span></dt><dd><span class="ar">حذف السطر</span> <span class="opt">اختياري</span><em>بديل عن التصفير. النتيجة واحدة، والتصفير أوضح لأنه يُبقي السطر مرئياً أثناء المراجعة.</em></dd>
+    <dt><span class="m">٤</span></dt><dd><span class="fn">Return</span> — <span class="ar">إرجاع</span><em>ينشئ <b>إذن صرف جديداً</b> بالرقم <code>WH/OUT/00008</code> في حالة <b>Ready</b>، مرتبطاً بإذن الاستلام الأصلي. <b>البضاعة لم تخرج بعد</b> — يجب فتح الإذن الجديد والضغط على <b>Validate</b> ليخرج الرصيد فعلياً. نسيان هذه الخطوة الثانية هو الخطأ الأشيع في الإرجاع.</em></dd>
+  </dl>
+</div>
+
+<div class="tw">
+<table>
+<caption>الأثر الكامل للإرجاع — ثلاث خطوات مترابطة</caption>
+<thead><tr><th class="c">#</th><th>الخطوة</th><th>المستند</th><th>الأثر</th><th>من ينفّذها</th></tr></thead>
+<tbody>
+<tr><td class="c">١</td><td>إنشاء إذن الإرجاع</td><td class="en">WH/OUT/00008</td><td>لا شيء — إذن في حالة <b>Ready</b> فقط.</td><td><span class="role wh">المخزن</span></td></tr>
+<tr><td class="c">٢</td><td>تأكيد إذن الإرجاع</td><td class="en">WH/OUT/00008</td><td>ينقص الرصيد، وقيد عكسي على المخزون إن كان التقييم آلياً.</td><td><span class="role wh">المخزن</span></td></tr>
+<tr><td class="c">٣</td><td>إصدار إشعار دائن</td><td class="en">RBILL/2026/09/0004</td><td><b>تنقص المديونية للمورد.</b> بدونه تظل مديناً بقيمة بضاعة أعدتها.</td><td><span class="role acc">الحسابات</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note err">
+  <span class="lbl">الخطوة الثالثة ليست تلقائية</span>
+  <p>أودو <b>لا يُصدر إشعاراً دائناً تلقائياً</b> عند تأكيد الإرجاع المخزني. البضاعة تخرج من الرصيد بينما المديونية تبقى كاملة في دفاترك. اجعل الثلاث خطوات إجراءً واحداً لا يُجزَّأ: أرجِع ← أكّد ← أشعر. الشاشة والخطوات في <a href="#s5-10">٥.١٠</a>.</p>
+</div>
+
+
 <h3 id="s4-7">٤.٧ الأثر المخزني والمحاسبي للاستلام</h3>
 <p>عند الضغط على <b>Validate</b> يحدث شيئان: حركة مخزنية دائماً، وقيد محاسبي <b>فقط</b> إذا كان تقييم المخزون آلياً.</p>
 
@@ -2002,9 +2497,10 @@ table.o-list td.desc{white-space:normal;min-width:150px}
 
 <p>وعند ترحيل الفاتورة لاحقاً، يُقفَل الحساب الوسيط:</p>
 
+<p>القيد التالي هو الحالة النظيفة: سعر الفاتورة = سعر أمر الشراء، وسطر اللابتوب وحده. الحالة الواقعية باختلاف سعر تراها في <a href="#s5-6">٥.٦</a>.</p>
 <div class="tw">
 <table>
-<caption>القيد عند ترحيل فاتورة المورد</caption>
+<caption>القيد عند ترحيل فاتورة المورد — سطر اللابتوب فقط، بلا فرق سعر</caption>
 <thead><tr><th>الحساب</th><th class="c">مدين</th><th class="c">دائن</th><th>المعنى</th></tr></thead>
 <tbody>
 <tr><td><b>مخزون وارد وسيط</b> <span class="en">Stock Interim (Received)</span></td><td class="money">110,400.00</td><td class="money">—</td><td>إقفال الالتزام المؤقت.</td></tr>
@@ -2029,6 +2525,67 @@ table.o-list td.desc{white-space:normal;min-width:150px}
 <tr><td><b>Automated / آلي</b> + محاسبة قارية</td><td class="c"><b class="yes">نعم</b></td><td>عند الاستلام على المخزون، ويُقفَل عند الفاتورة.</td></tr>
 </tbody>
 </table>
+</div>
+
+
+<h3 id="s4-8">٤.٨ التحقق من الأثر — أين تقرأ ما حدث فعلاً</h3>
+<p>بعد التأكيد، لا تكتفِ بأن الحالة صارت <b>Done</b>. ثلاث شاشات تُظهر لك ما حدث فعلاً في الكمية والقيمة والقيد.</p>
+
+<div class="tw">
+<table>
+<caption>شاشات التحقق الثلاث</caption>
+<thead><tr><th>ماذا تريد أن تعرف</th><th>المسار</th><th>ما تجده</th></tr></thead>
+<tbody>
+<tr><td><b>هل تحرّكت الكمية؟</b></td><td><span class="path">Inventory → Reporting → Moves History</span></td><td>كل حركة: من أين إلى أين، الكمية، التاريخ، المستند المصدر.</td></tr>
+<tr><td><b>بكم قُيِّمت؟</b></td><td><span class="path">Inventory → Reporting → Valuation</span></td><td>طبقات التقييم: تكلفة الوحدة والقيمة الإجمالية لكل استلام.</td></tr>
+<tr><td><b>ما القيد الناتج؟</b></td><td>على الإذن ← <span class="mono">⚙ Action</span> ← <b>View Journal Entry</b></td><td>القيد المحاسبي إن كان التقييم آلياً.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="shot">
+  <div class="shot-scroll"><div class="shot-in">
+    <div class="o-cp">
+      <div class="o-crumb"><b>Stock Valuation</b></div>
+      <div class="o-search"><span class="facet"><b>Product</b><span>Laptop 14"</span></span><span class="ph">Search…</span></div>
+    </div>
+    <table class="o-list">
+      <thead><tr>
+        <th><span class="m">١</span> Date</th><th><span class="m">٢</span> Reference</th><th>Product</th>
+        <th class="n"><span class="m">٣</span> Quantity</th><th class="n"><span class="m">٤</span> Unit Value</th>
+        <th class="n"><span class="m">٥</span> Total Value</th><th class="n"><span class="m">٦</span> Remaining Qty</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>12/07/2026</td><td>WH/IN/00007</td><td>Laptop 14" i5 16GB</td><td class="n">4.00</td><td class="n">17,900.00</td><td class="n">71,600.00</td><td class="n">0.00</td></tr>
+        <tr><td>03/09/2026</td><td style="color:var(--ui-primary)">WH/IN/00012</td><td>Laptop 14" i5 16GB</td><td class="n">6.00</td><td class="n">18,400.00</td><td class="n">110,400.00</td><td class="n">6.00</td></tr>
+        <tr><td>06/09/2026</td><td>WH/OUT/00008</td><td>Laptop 14" i5 16GB</td><td class="n" style="color:#C0392B">-1.00</td><td class="n">18,400.00</td><td class="n" style="color:#C0392B">-18,400.00</td><td class="n">5.00</td></tr>
+        <tr><td>08/09/2026</td><td style="color:var(--ui-primary)">BILL/2026/09/0031</td><td>Laptop 14" i5 16GB</td><td class="n">0.00</td><td class="n">0.00</td><td class="n" style="color:#B0790C">+1,200.00</td><td class="n">5.00</td></tr>
+        <tr style="background:var(--ui-head);font-weight:600"><td colspan="4">Total</td><td class="n"></td><td class="n">164,800.00</td><td class="n">9.00</td></tr>
+      </tbody>
+    </table>
+  </div></div>
+</div>
+<p class="cap"><b>شاشة</b> تقرير تقييم المخزون لصنف واحد — أربع طبقات تحكي القصة كاملة.</p>
+
+<div class="legend">
+  <h5>قراءة تقرير التقييم سطراً سطراً</h5>
+  <dl>
+    <dt><span class="m">١</span></dt><dd><span class="fn">Date</span> — <span class="ar">التاريخ</span><em>لحظة تأكيد الحركة لا تاريخ المستند. لهذا قد يختلف عن تاريخ الفاتورة.</em></dd>
+    <dt><span class="m">٢</span></dt><dd><span class="fn">Reference</span> — <span class="ar">المرجع</span><em>المستند المسبّب. لاحظ أن السطر الأخير مرجعه <b>فاتورة</b> لا إذن استلام — وهذا مقصود، انظر <span class="m">٥</span>.</em></dd>
+    <dt><span class="m">٣</span></dt><dd><span class="fn">Quantity</span> — <span class="ar">الكمية</span><em>موجبة للداخل، سالبة للخارج. السطر الثالث <b>−١</b> هو اللابتوب المرتجع للمورد من <a href="#s4-6">٤.٦</a>.</em></dd>
+    <dt><span class="m">٤</span></dt><dd><span class="fn">Unit Value</span> — <span class="ar">قيمة الوحدة</span><em>التكلفة الفعلية للوحدة في هذه الطبقة. لاحظ اختلافها بين الاستلامين (١٧٬٩٠٠ ثم ١٨٬٤٠٠): <b>هذا هو جوهر FIFO</b> — كل شحنة تحتفظ بتكلفتها. مع AVCO كنت سترى متوسطاً موحّداً يعاد حسابه.</em></dd>
+    <dt><span class="m">٥</span></dt><dd><span class="fn">Total Value</span> — <span class="ar">القيمة الإجمالية</span>
+      <em>السطر الأخير هو الأهم في هذه الشاشة: <b>كمية صفر وقيمة ١٬٢٠٠+</b>. ما هذا؟
+      <br>إنه <b>تصحيح قيمة من الفاتورة</b>: أمر الشراء كان بسعر ١٨٬٤٠٠ وقُيِّم الاستلام به، ثم جاءت فاتورة المورد بسعر أعلى. أودو لا يعيد فتح الاستلام، بل يضيف <b>طبقة تصحيح بلا كمية</b> ترفع قيمة المخزون بالفارق.
+      <br>هذه الطبقة هي الدليل المرئي على ما شرحناه في <b>Price Difference Account</b> في <a href="#s1-8">١.٨</a>.</em></dd>
+    <dt><span class="m">٦</span></dt><dd><span class="fn">Remaining Qty</span> — <span class="ar">المتبقي</span><em>كم بقي من هذه الطبقة تحديداً دون صرف. الطبقة الأولى صفر أي استُهلكت بالكامل. <b>مجموع هذا العمود = رصيدك الحالي</b>، ومجموع عمود القيمة = ما يجب أن يساويه حساب تقييم المخزون في ميزان المراجعة.</em></dd>
+  </dl>
+</div>
+
+<div class="note ok">
+  <span class="lbl">مطابقة شهرية تكشف كل الأخطاء</span>
+  <p>في نهاية كل شهر قارن رقمين: <b>إجمالي تقرير التقييم</b> مقابل <b>رصيد حساب تقييم المخزون في ميزان المراجعة</b>. يجب أن يتطابقا بالقرش.</p>
+  <p>أي فارق له سبب واحد من ثلاثة: قيد يدوي رُحِّل مباشرة على حساب المخزون (وهو ممنوع)، أو صنف بفئة تقييمها يدوي مختلط بفئة آلية، أو حركة مخزنية بتاريخ يقع في فترة محاسبية مختلفة. هذه المطابقة الواحدة تكشف الثلاثة.</p>
 </div>
 
 <div class="note ok">
@@ -2152,17 +2709,17 @@ table.o-list td.desc{white-space:normal;min-width:150px}
           </tr></thead>
           <tbody>
             <tr><td class="drag">⠿</td><td>[IT-LAP-14] Laptop 14"</td><td class="desc">Laptop 14" i5 16GB</td>
-              <td>110300 Stock Interim</td><td>IT Dept 100%</td><td class="n">6.00</td><td>Units</td><td class="n">18,400.00</td><td>VAT 14%</td><td class="n">110,400.00</td></tr>
+              <td>110300 Stock Interim</td><td>IT Dept 100%</td><td class="n">6.00</td><td>Units</td><td class="n" style="color:#B0790C;font-weight:600">18,600.00</td><td>VAT 14%</td><td class="n">111,600.00</td></tr>
             <tr><td class="drag">⠿</td><td>[IT-DOC-USB] USB-C Dock</td><td class="desc">USB-C Docking Station</td>
               <td>110300 Stock Interim</td><td>IT Dept 100%</td><td class="n">4.00</td><td>Units</td><td class="n">2,150.00</td><td>VAT 14%</td><td class="n">8,600.00</td></tr>
             <tr class="add"><td></td><td colspan="9"><span>Add a line</span><span>Add a section</span><span>Add a note</span></td></tr>
           </tbody>
         </table>
         <div class="o-tot"><table>
-          <tr><td>Untaxed Amount</td><td>119,000.00</td></tr>
-          <tr><td>VAT 14%</td><td>16,660.00</td></tr>
-          <tr class="grand"><td>Total</td><td>135,660.00</td></tr>
-          <tr><td style="color:var(--ui-muted)">Amount Due</td><td style="color:var(--ui-muted)">135,660.00</td></tr>
+          <tr><td>Untaxed Amount</td><td>120,200.00</td></tr>
+          <tr><td>VAT 14%</td><td>16,828.00</td></tr>
+          <tr class="grand"><td>Total</td><td>137,028.00</td></tr>
+          <tr><td style="color:var(--ui-muted)">Amount Due</td><td style="color:var(--ui-muted)">137,028.00</td></tr>
         </table></div>
       </div>
     </div></div>
@@ -2174,7 +2731,7 @@ table.o-list td.desc{white-space:normal;min-width:150px}
     </div>
   </div></div>
 </div>
-<p class="cap"><b>شاشة</b> مسودة فاتورة مورد مُنشأة من أمر الشراء. لاحظ الكمية ٤ في السطر الثاني — أودو اقترح ما استُلم فعلاً لا ما طُلب.</p>
+<p class="cap"><b>شاشة</b> مسودة فاتورة مورد مُنشأة من أمر الشراء. فيها اختلافان مقصودان: الكمية ٤ في السطر الثاني لأن أودو اقترح ما استُلم فعلاً لا ما طُلب، وسعر اللابتوب ١٨٬٦٠٠ بدل ١٨٬٤٠٠ في أمر الشراء — ولهذا صار الحقل <span class="m">١٢</span> على <b>Exception</b>.</p>
 
 <div class="legend">
   <h5>حقول فاتورة المورد</h5>
@@ -2196,7 +2753,7 @@ table.o-list td.desc{white-space:normal;min-width:150px}
     <dt><span class="m">٩</span></dt><dd><span class="fn">Recipient Bank</span> — <span class="ar">الحساب البنكي للمستفيد</span><em>من بطاقة المورد. <b>راجعه قبل كل دفعة</b> — تغيير الحساب البنكي في رسالة بريد هو أشهر عمليات الاحتيال على أقسام الحسابات. تحقّق هاتفياً من أي تغيير.</em></dd>
     <dt><span class="m">١٠</span></dt><dd><span class="fn">Due Date</span> — <span class="ar">تاريخ الاستحقاق</span> <span class="auto">تلقائي</span><em>= <b>Bill Date</b> + شروط الدفع. هو أساس تقرير <b>Aged Payable</b> وقائمة المدفوعات المستحقة. لا تعدّله يدوياً إلا باتفاق موثّق مع المورد.</em></dd>
     <dt><span class="m">١١</span></dt><dd><span class="fn">Journal</span> — <span class="ar">دفتر اليومية</span> <span class="auto">تلقائي</span><em><b>Vendor Bills</b>. يحدّد التسلسل الرقمي وعملة الفاتورة. غيّره فقط عند تعدّد الدفاتر (عملات مختلفة مثلاً).</em></dd>
-    <dt><span class="m">١٢</span></dt><dd><span class="fn">Should Be Paid</span> — <span class="ar">هل تُدفع</span><em>ثمرة المطابقة الثلاثية. القيم: <b>Yes</b> (مطابِقة، ادفع)، <b>No</b> (لم تُستلم بعد)، <b>Exception ⚠</b> (اختلاف يستوجب المراجعة). في مثالنا اختلاف لأن الفاتورة على ٦ + ٤ بينما استُلم ٦ + ٤ لكن الأمر كان ٦ + ٦. التفاصيل في <a href="#s5-5">٥.٥</a>.</em></dd>
+    <dt><span class="m">١٢</span></dt><dd><span class="fn">Should Be Paid</span> — <span class="ar">هل تُدفع</span><em>ثمرة المطابقة الثلاثية. القيم: <b>Yes</b> (مطابِقة، ادفع)، <b>No</b> (لم تُستلم بعد)، <b>Exception ⚠</b> (اختلاف يستوجب المراجعة). في مثالنا سببان مجتمعان: كمية الدوكينج المفوترة ٤ مقابل ٦ في أمر الشراء، وسعر اللابتوب أعلى بـ٢٠٠ للوحدة. التفاصيل والتصرّف في <a href="#s5-5">٥.٥</a>.</em></dd>
     <dt><span class="m">١٣</span></dt><dd><span class="fn">Invoice Lines</span> — <span class="ar">سطور الفاتورة</span><em><b>طابقها سطراً سطراً مع ورقة المورد.</b> عدّل الكمية أو السعر ليطابق الفاتورة الفعلية — ولا تعدّل أمر الشراء ليطابق الفاتورة.</em></dd>
     <dt><span class="m">١٤</span></dt><dd><span class="fn">Account</span> — <span class="ar">الحساب</span> <span class="auto">تلقائي</span><em>حساب المصروف أو المخزون الوسيط. يأتي من بطاقة الصنف أو فئته. <b>راجعه دائماً</b> — حساب خاطئ هنا يعني تقريراً مالياً خاطئاً، والتصحيح بعد الترحيل مؤلم.</em></dd>
     <dt><span class="m">١٥</span></dt><dd><span class="fn">Analytic Distribution</span> — <span class="ar">التوزيع التحليلي</span> <span class="opt">اختياري</span><em>توزيع التكلفة على مشروع أو قسم أو مركز تكلفة، ويقبل نسباً (٦٠٪ لقسم و٤٠٪ لآخر). أساس تقارير ربحية المشاريع. إن لم تملأه هنا فلن تستطيع تحليل المصروف لاحقاً.</em></dd>
@@ -2310,15 +2867,22 @@ table.o-list td.desc{white-space:normal;min-width:150px}
         <tbody>
           <tr><td>110300 Stock Interim (Received)</td><td>Laptop 14" i5 16GB</td><td>Delta Paper Mills</td><td class="n">110,400.00</td><td class="n">0.00</td></tr>
           <tr><td>110300 Stock Interim (Received)</td><td>USB-C Docking Station</td><td>Delta Paper Mills</td><td class="n">8,600.00</td><td class="n">0.00</td></tr>
-          <tr><td>131000 VAT Input 14%</td><td>VAT 14%</td><td>Delta Paper Mills</td><td class="n">16,660.00</td><td class="n">0.00</td></tr>
-          <tr><td>211000 Accounts Payable</td><td>INV-DPM-2026-4417</td><td>Delta Paper Mills</td><td class="n">0.00</td><td class="n">135,660.00</td></tr>
-          <tr style="background:var(--ui-head);font-weight:600"><td colspan="3">Total</td><td class="n">135,660.00</td><td class="n">135,660.00</td></tr>
+          <tr style="background:color-mix(in srgb,#B0790C 9%,transparent)"><td>110200 Inventory</td><td>Price adjustment — Laptop (6 &times; 200)</td><td>Delta Paper Mills</td><td class="n">1,200.00</td><td class="n">0.00</td></tr>
+          <tr><td>131000 VAT Input 14%</td><td>VAT 14%</td><td>Delta Paper Mills</td><td class="n">16,828.00</td><td class="n">0.00</td></tr>
+          <tr><td>211000 Accounts Payable</td><td>INV-DPM-2026-4417</td><td>Delta Paper Mills</td><td class="n">0.00</td><td class="n">137,028.00</td></tr>
+          <tr style="background:var(--ui-head);font-weight:600"><td colspan="3">Total</td><td class="n">137,028.00</td><td class="n">137,028.00</td></tr>
         </tbody>
       </table>
     </div></div>
   </div></div>
 </div>
 <p class="cap"><b>شاشة</b> بنود القيد بعد الترحيل — من <b>Other Info</b> اضغط رابط <b>Journal Entry</b>، أو من قائمة <span class="mono">⚙ Action</span> اختر <b>View Journal Items</b>.</p>
+
+<div class="note">
+  <span class="lbl">السطر المظلَّل هو فرق السعر</span>
+  <p>الاستلام قُيِّم بسعر أمر الشراء ١٨٬٤٠٠، والفاتورة جاءت بـ١٨٬٦٠٠. أودو <b>لا يعيد فتح إذن الاستلام</b>، بل يضيف الفارق ٦ × ٢٠٠ = <b>١٬٢٠٠</b> مباشرة على قيمة المخزون لأن البضاعة ما زالت في الرف. هذا بالضبط هو سطر التصحيح بكمية صفر الذي رأيته في تقرير التقييم في <a href="#s4-8">٤.٨</a>.</p>
+  <p>لو كانت البضاعة قد بيعت بالكامل قبل وصول الفاتورة، لذهب الفارق إلى <b>Price Difference Account</b> الذي ضبطناه في <a href="#s1-8">١.٨</a> بدلاً من المخزون — لأنه لم يعد هناك مخزون ترفع قيمته.</p>
+</div>
 
 <div class="note">
   <span class="lbl">لماذا الحساب هنا «مخزون وسيط» وليس «مصروف»</span>
@@ -2341,7 +2905,7 @@ table.o-list td.desc{white-space:normal;min-width:150px}
           <div class="f"><span class="k"><span class="m">١</span> Journal</span><span class="v req">Bank — CIB EGP</span></div>
           <div class="f"><span class="k"><span class="m">٢</span> Payment Method</span><span class="v">Manual</span></div>
           <div class="f"><span class="k"><span class="m">٣</span> Recipient Bank</span><span class="v">CIB — EG38 0010 0152 …</span></div>
-          <div class="f"><span class="k"><span class="m">٤</span> Amount</span><span class="v req">135,660.00 EGP</span></div>
+          <div class="f"><span class="k"><span class="m">٤</span> Amount</span><span class="v req">137,028.00 EGP</span></div>
           <div class="f"><span class="k"><span class="m">٥</span> Payment Date</span><span class="v req">05/10/2026</span></div>
           <div class="f"><span class="k"><span class="m">٦</span> Memo</span><span class="v">INV-DPM-2026-4417</span></div>
         </div>
@@ -2385,6 +2949,211 @@ table.o-list td.desc{white-space:normal;min-width:150px}
 <div class="note err">
   <span class="lbl">لا تحذف فاتورة مرحَّلة أبداً</span>
   <p>الحذف يكسر تسلسل الترقيم المحاسبي، وهو مخالفة صريحة في أغلب الأنظمة الضريبية. أودو يمنعه في معظم التوطينات. التصحيح الوحيد المقبول هو <b>إشعار دائن</b> يعكس القيد ويترك أثراً كاملاً.</p>
+</div>
+
+
+<h3 id="s5-9">٥.٩ التكاليف المضافة — الشحن والجمارك والتأمين</h3>
+<p>وعدنا بها في <a href="#s1-9">١.٩</a> و<a href="#s5-8">٥.٨</a>. المشكلة التي تحلّها: اشتريت بضاعة بـ١١٩٬٠٠٠ ودفعت ٢٠٬٠٠٠ شحناً وجمارك. لو سجّلت الـ٢٠٬٠٠٠ مصروفاً منفصلاً <b>فتكلفة بضاعتك في الدفاتر أقل من الحقيقة</b>، وكل حساب ربحية بعدها خاطئ.</p>
+<p>التكاليف المضافة تُوزّع هذه المصاريف على تكلفة الأصناف نفسها. المسار: <span class="path">Inventory → Operations → Landed Costs</span>.</p>
+
+<div class="note warn">
+  <span class="lbl">شرطان قبل الاستخدام</span>
+  <p>(١) تفعيل <b>Landed Costs</b> في إعدادات المخزون. (٢) فئة الصنف بتقييم <b>Automated</b> — التكاليف المضافة <b>لا تعمل مع التقييم اليدوي</b> لأنه لا توجد طبقة تقييم تُعدَّل.</p>
+</div>
+
+<div class="shot">
+  <div class="shot-scroll"><div class="shot-in">
+    <div class="o-cp">
+      <div class="o-crumb">Landed Costs <span class="sep">/</span> <b>LC/2026/0004</b></div>
+      <div class="o-btns"><button class="btn"><span class="m">١</span> Compute</button><button class="btn p"><span class="m">٢</span> Validate</button></div>
+      <div class="o-status"><span class="on">Draft</span><span>Posted</span></div>
+    </div>
+    <div class="o-sheet"><div class="o-paper">
+      <div class="o-title">LC/2026/0004</div>
+      <div class="o-grid">
+        <div>
+          <div class="f"><span class="k"><span class="m">٣</span> Date</span><span class="v req">04/09/2026</span></div>
+          <div class="f"><span class="k"><span class="m">٤</span> Apply On</span><span class="v">Transfers</span></div>
+          <div class="f"><span class="k"><span class="m">٥</span> Transfers</span><span class="v link req">WH/IN/00012</span></div>
+        </div>
+        <div>
+          <div class="f"><span class="k"><span class="m">٦</span> Vendor Bill</span><span class="v link">BILL/2026/09/0033 — Cairo Freight</span></div>
+          <div class="f"><span class="k"><span class="m">٧</span> Journal</span><span class="v">Inventory Valuation</span></div>
+        </div>
+      </div>
+      <div class="o-tabs"><span class="on"><span class="m">٨</span> Additional Costs</span><span><span class="m">٩</span> Valuation Adjustments</span></div>
+      <div class="o-tabbody">
+        <table class="o-list">
+          <thead><tr><th class="drag"></th><th>Product</th><th class="desc">Description</th><th>Account</th><th><span class="m">١٠</span> Split Method</th><th class="n">Cost</th></tr></thead>
+          <tbody>
+            <tr><td class="drag">⠿</td><td>[SRV-FRT] Freight</td><td class="desc">Sea freight — Alexandria</td><td>110200 Inventory</td><td>By Current Cost</td><td class="n">8,000.00</td></tr>
+            <tr><td class="drag">⠿</td><td>[SRV-CUS] Customs Duty</td><td class="desc">Customs clearance</td><td>110200 Inventory</td><td>By Current Cost</td><td class="n">12,000.00</td></tr>
+            <tr class="add"><td></td><td colspan="5"><span>Add a line</span></td></tr>
+          </tbody>
+        </table>
+        <div class="o-tot"><table><tr class="grand"><td>Total</td><td>20,000.00</td></tr></table></div>
+      </div>
+      <div style="margin-top:14px">
+        <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ui-label);margin-bottom:6px">Valuation Adjustments — after Compute</div>
+        <table class="o-list">
+          <thead><tr><th>Product</th><th class="n">Quantity</th><th class="n"><span class="m">١١</span> Former Value</th><th class="n"><span class="m">١٢</span> Additional Cost</th><th class="n"><span class="m">١٣</span> New Value</th><th class="n">New Unit Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Laptop 14" i5 16GB</td><td class="n">6.00</td><td class="n">110,400.00</td><td class="n">18,554.62</td><td class="n">128,954.62</td><td class="n">21,492.44</td></tr>
+            <tr><td>USB-C Docking Station</td><td class="n">4.00</td><td class="n">8,600.00</td><td class="n">1,445.38</td><td class="n">10,045.38</td><td class="n">2,511.35</td></tr>
+            <tr style="background:var(--ui-head);font-weight:600"><td colspan="2">Total</td><td class="n">119,000.00</td><td class="n">20,000.00</td><td class="n">139,000.00</td><td class="n"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
+  </div></div>
+</div>
+<p class="cap"><b>شاشة</b> تكلفة مضافة بقيمة ٢٠٬٠٠٠ موزّعة بنسبة القيمة على صنفَي الشحنة.</p>
+
+<div class="legend">
+  <h5>حقول التكاليف المضافة</h5>
+  <dl>
+    <dt><span class="m">١</span></dt><dd><span class="fn">Compute</span> — <span class="ar">احسب</span><em>يوزّع المبالغ على الأصناف ويملأ تبويب <b>Valuation Adjustments</b>. <b>اضغطه وراجع النتيجة قبل التثبيت</b> — هنا تكتشف أن طريقة التوزيع خاطئة.</em></dd>
+    <dt><span class="m">٢</span></dt><dd><span class="fn">Validate</span> — <span class="ar">تثبيت</span><em>يرحّل التعديل نهائياً: ترتفع قيمة المخزون ويُنشأ قيد. <b>لا رجعة</b> — التصحيح يحتاج تكلفة مضافة عكسية بمبالغ سالبة.</em></dd>
+    <dt><span class="m">٣</span></dt><dd><span class="fn">Date</span> — <span class="ar">التاريخ</span><em>تاريخ ترحيل تعديل التقييم. اجعله داخل نفس الفترة المحاسبية للاستلام قدر الإمكان.</em></dd>
+    <dt><span class="m">٤</span></dt><dd><span class="fn">Apply On</span> — <span class="ar">التطبيق على</span><em><b>Transfers</b> للاستلامات (حالتنا)، أو <b>Manufacturing Orders</b> لأوامر التصنيع.</em></dd>
+    <dt><span class="m">٥</span></dt><dd><span class="fn">Transfers</span> — <span class="ar">الحركات</span> <span class="must">إجباري</span><em>إذن الاستلام المراد تحميله. <b>يقبل أكثر من إذن</b> — إذا كانت الحاوية تحوي ثلاث شحنات، اخترها كلها ووزّع الجمارك عليها مجتمعة. لا تظهر هنا إلا الأذون <b>المؤكَّدة</b>.</em></dd>
+    <dt><span class="m">٦</span></dt><dd><span class="fn">Vendor Bill</span> — <span class="ar">فاتورة المورد</span> <span class="opt">اختياري</span><em>فاتورة شركة الشحن أو التخليص. اربطها لتتبّع مصدر المبلغ. لاحظ أنها <b>فاتورة مستقلة من مورد آخر</b> — ليست فاتورة مورد البضاعة.</em></dd>
+    <dt><span class="m">٧</span></dt><dd><span class="fn">Journal</span> — <span class="ar">الدفتر</span><em>دفتر تقييم المخزون. راجع <a href="#s1-8">١.٨</a>.</em></dd>
+    <dt><span class="m">٨</span></dt><dd><span class="fn">Additional Costs</span> — <span class="ar">التكاليف الإضافية</span><em>سطر لكل نوع مصروف. يحتاج كل نوع <b>صنفاً من نوع Service</b> معلَّماً <b>Is a Landed Cost</b> في بطاقته. أنشئ مرة واحدة: شحن بحري، شحن جوي، جمارك، تأمين، تخليص، نولون داخلي.</em></dd>
+    <dt><span class="m">٩</span></dt><dd><span class="fn">Valuation Adjustments</span> — <span class="ar">تعديلات التقييم</span><em>نتيجة الحساب. للقراءة فقط، لكن يمكن تعديل مبلغ سطر يدوياً إن كان لديك توزيع تعاقدي مختلف.</em></dd>
+    <dt><span class="m">١٠</span></dt><dd><span class="fn">Split Method</span> — <span class="ar">طريقة التوزيع</span> <span class="must">إجباري</span>
+      <em>القرار الوحيد المهم في الشاشة. خمس طرق:
+      <br>· <b>By Current Cost / بالقيمة</b> — الأعدل والأشيع. الصنف الأغلى يحمل النصيب الأكبر. <b>استخدمه للجمارك والتأمين</b> لأنهما يُحسبان أصلاً على القيمة.
+      <br>· <b>By Quantity / بالكمية</b> — بالتساوي على كل وحدة. مناسب لشحنة أصناف متقاربة القيمة، وظالم جداً عند الخلط: كان سيحمّل كل لابتوب وكل «دوك» ٢٬٠٠٠ بالتساوي.
+      <br>· <b>By Weight / بالوزن</b> — الأدق <b>للشحن البحري والبري</b> لأن الناقل يسعّر بالوزن. يتطلب تعبئة حقل الوزن على بطاقات الأصناف.
+      <br>· <b>By Volume / بالحجم</b> — للشحن الجوي والبضائع الضخمة خفيفة الوزن.
+      <br>· <b>Equal / بالتساوي</b> — المبلغ ÷ عدد الأسطر. للرسوم الثابتة لكل بند مثل رسم فحص لكل صنف.
+      <br><b>يمكن اختلاف الطريقة لكل سطر:</b> الشحن بالوزن والجمارك بالقيمة في نفس المستند.</em></dd>
+    <dt><span class="m">١١</span></dt><dd><span class="fn">Former Value</span> — <span class="ar">القيمة قبل</span><em>قيمة الصنف في المخزون قبل التحميل — من الاستلام.</em></dd>
+    <dt><span class="m">١٢</span></dt><dd><span class="fn">Additional Cost</span> — <span class="ar">التكلفة المحمّلة</span><em>نصيب الصنف. للابتوبات: ١١٠٬٤٠٠ ÷ ١١٩٬٠٠٠ = ٩٢٫٧٧٪ × ٢٠٬٠٠٠ = <b>١٨٬٥٥٤٫٦٢</b>.</em></dd>
+    <dt><span class="m">١٣</span></dt><dd><span class="fn">New Value</span> — <span class="ar">القيمة بعد</span><em>القيمة الجديدة وتكلفة الوحدة المحدّثة. تكلفة اللابتوب ارتفعت من ١٨٬٤٠٠ إلى <b>٢١٬٤٩٢٫٤٤</b> — وهذا هو الرقم الذي يجب أن يُبنى عليه سعر البيع، لا سعر الفاتورة.</em></dd>
+  </dl>
+</div>
+
+<div class="tw">
+<table>
+<caption>القيد الناتج عن تثبيت التكلفة المضافة</caption>
+<thead><tr><th>الحساب</th><th class="c">مدين</th><th class="c">دائن</th><th>المعنى</th></tr></thead>
+<tbody>
+<tr><td><b>المخزون</b> <span class="en">Stock Valuation</span></td><td class="money">20,000.00</td><td class="money">—</td><td>ارتفعت قيمة البضاعة بالتكاليف الحقيقية.</td></tr>
+<tr><td><b>حساب التكلفة المضافة</b> <span class="en">Landed Cost Account</span></td><td class="money">—</td><td class="money">20,000.00</td><td>يُقفَل مقابل فاتورة شركة الشحن.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note err">
+  <span class="lbl">التوقيت يقرّر الدقة</span>
+  <p>حمّل التكاليف <b>قبل بيع البضاعة</b>. إذا بعت نصف الشحنة ثم حمّلت الجمارك، فالنصف المباع خرج بتكلفة ناقصة، ويصبح التصحيح قيداً يدوياً لتكلفة المبيعات. القاعدة العملية: <b>لا تُفرج عن شحنة مستوردة للبيع قبل تحميل تكاليفها</b>، أو حمّلها بمبلغ تقديري وعدّله لاحقاً بتكلفة مضافة تكميلية.</p>
+</div>
+
+<h3 id="s5-10">٥.١٠ إشعار الدائن</h3>
+<p>ذكرناه ست مرات كحل لكل تصحيح بعد الترحيل. هذه شاشته. المسار: افتح الفاتورة <b>المرحَّلة</b> واضغط <b>Credit Note</b>.</p>
+
+<div class="shot">
+  <div class="shot-scroll"><div class="shot-in" style="min-width:460px">
+    <div class="o-modal" style="max-width:500px;margin:18px auto">
+      <div class="h">Credit Note <span class="x">✕</span></div>
+      <div class="b">
+        <div class="f"><span class="k"><span class="m">١</span> Reason</span><span class="v">Return of 1 defective laptop — WH/OUT/00008</span></div>
+        <div class="f"><span class="k"><span class="m">٢</span> Reversal Date</span><span class="v req">06/09/2026</span></div>
+        <div class="f"><span class="k"><span class="m">٣</span> Journal</span><span class="v">Vendor Bills (EGP)</span></div>
+      </div>
+      <div class="ft"><button class="btn p"><span class="m">٤</span> Reverse</button><button class="btn g">Discard</button></div>
+    </div>
+  </div></div>
+</div>
+<p class="cap"><b>شاشة</b> نافذة إنشاء إشعار الدائن.</p>
+
+<div class="legend">
+  <h5>حقول نافذة الإشعار</h5>
+  <dl>
+    <dt><span class="m">١</span></dt><dd><span class="fn">Reason</span> — <span class="ar">السبب</span><em>يُطبع على الإشعار ويظهر في القيد. <b>اذكر رقم إذن الإرجاع</b> ليكتمل خيط التتبّع من الإشعار إلى الحركة المخزنية.</em></dd>
+    <dt><span class="m">٢</span></dt><dd><span class="fn">Reversal Date</span> — <span class="ar">تاريخ العكس</span> <span class="must">إجباري</span><em>تاريخ ترحيل الإشعار. <b>يجب أن يقع في فترة مفتوحة</b>. إن كانت فترة الفاتورة الأصلية مقفلة فهذا طبيعي ومقبول — الإشعار يُرحَّل في الفترة الحالية.</em></dd>
+    <dt><span class="m">٣</span></dt><dd><span class="fn">Journal</span> — <span class="ar">الدفتر</span> <span class="auto">تلقائي</span><em>نفس دفتر الفاتورة الأصلية. لا تغيّره.</em></dd>
+    <dt><span class="m">٤</span></dt><dd><span class="fn">Reverse</span> — <span class="ar">عكس</span><em>ينشئ <b>مسودة إشعار دائن</b> بنفس سطور الفاتورة وكمياتها كاملة، برقم مثل <code>RBILL/2026/09/0004</code>. <b>مسودة لا مرحَّل</b> — وهذا مقصود، لأنك ستعدّلها.</em></dd>
+  </dl>
+</div>
+
+<div class="step">
+  <div class="step-h"><span class="sn">٥.١٠</span><h4>إشعار جزئي — الحالة الأشيع</h4><span class="role acc">الحسابات</span></div>
+  <p>الإشعار يُنشأ بقيمة الفاتورة كاملة، لكنك غالباً ترتجع جزءاً فقط:</p>
+  <ol>
+    <li>افتح مسودة الإشعار <code>RBILL/2026/09/0004</code>.</li>
+    <li><b>عدّل الكميات</b> إلى المرتجع فقط: لابتوب واحد بدل ستة.</li>
+    <li><b>احذف الأسطر غير المرتجعة</b> بالكامل (سطر الدوكينج).</li>
+    <li>تحقّق أن الإجمالي = قيمة المرتجع + ضريبته <b>بسعر الفاتورة لا بسعر أمر الشراء</b>: ١٨٬٦٠٠ + ٢٬٦٠٤ = <b>٢١٬٢٠٤</b>.</li>
+    <li>ارفع مستند المورد المؤيّد للإشعار في الشاتر.</li>
+    <li>اضغط <b>Confirm</b>.</li>
+  </ol>
+
+  <h4>الخطوة التي يُنساها الجميع: التسوية</h4>
+  <p>الإشعار المرحَّل <b>لا يُخصم تلقائياً من الفاتورة</b>. الاثنان مفتوحان في حساب المورد حتى تسوّيهما:</p>
+  <ol>
+    <li>افتح الفاتورة الأصلية.</li>
+    <li>في تبويب <b>Other Info</b> ستجد قسم <b>Outstanding Credits / الأرصدة الدائنة المعلّقة</b>.</li>
+    <li>اضغط <b>Add</b> بجوار الإشعار — يُخصم مبلغه فوراً.</li>
+    <li>يصبح <b>Amount Due</b> على الفاتورة: ١٣٧٬٠٢٨ − ٢١٬٢٠٤ = <b>١١٥٬٨٢٤</b> — وهو ما ستدفعه فعلاً.</li>
+  </ol>
+  <div class="note err">
+    <span class="lbl">بدون التسوية</span>
+    <p>سيظهر في تقرير أعمار الدائنين <b>سطران</b>: فاتورة بـ١٣٧٬٠٢٨ وإشعار بـ٢١٬٢٠٤−. الصافي صحيح، لكن قائمة المدفوعات المستحقة ستقترح دفع الفاتورة كاملة. المطابقة مع كشف حساب المورد تصبح كابوساً بعد عشرة إشعارات غير مسوّاة.</p>
+  </div>
+</div>
+
+<h3 id="s5-11">٥.١١ إعداد الرفع بالبريد والرقمنة الآلية</h3>
+<p>الطريقتان الثالثة والرابعة في جدول <a href="#s5-1">٥.١</a> تحتاجان إعداداً مسبقاً. هذه خطواته.</p>
+
+<div class="step">
+  <div class="step-h"><span class="sn">٥.١١أ</span><h4>عنوان بريد يستقبل الفواتير</h4><span class="role mgr">مدير النظام</span></div>
+  <ol>
+    <li>اذهب إلى <span class="path">Accounting → Configuration → Journals</span> وافتح دفتر <b>Vendor Bills</b>.</li>
+    <li>في تبويب <b>Advanced Settings</b> ابحث عن حقل <b>Email Alias</b>.</li>
+    <li>اكتب اسماً مثل <code>bills</code> — سيصبح العنوان <code>bills@yourdomain.com</code>.</li>
+    <li>تأكد من ضبط <b>خادم البريد الوارد</b> في <span class="path">Settings → Technical → Incoming Mail Servers</span>، وأن نطاق البريد في <b>Alias Domain</b> صحيح.</li>
+    <li>أرسل رسالة تجريبية بمرفق PDF إلى العنوان وانتظر دقيقتين.</li>
+    <li>ستظهر <b>مسودة فاتورة</b> في قائمة الفواتير والمرفق بداخلها.</li>
+  </ol>
+  <div class="note">
+    <span class="lbl">كيف تستفيد منه عملياً</span>
+    <p>أرسل العنوان لمورديك المنتظمين واطلب منهم إرسال الفواتير عليه مباشرة. النتيجة: الفاتورة تدخل النظام كمسودة لحظة إرسالها، ولا تعتمد على أن يتذكّر أحد تحويلها. المحاسب يفتح قائمة المسودات صباحاً ويكملها.</p>
+  </div>
+</div>
+
+<div class="step">
+  <div class="step-h"><span class="sn">٥.١١ب</span><h4>الرقمنة الآلية لاستخراج البيانات</h4><span class="role mgr">مدير النظام</span></div>
+  <ol>
+    <li><span class="path">Accounting → Configuration → Settings</span> ثم قسم <b>Digitization</b>.</li>
+    <li>فعّل <b>Digitize vendor bills</b> واختر:
+      <ul>
+        <li><b>Process automatically</b> — كل ملف يُرفع يُعالَج فوراً ويستهلك رصيداً.</li>
+        <li><b>Process on demand</b> — تُعالَج فقط عند ضغط زر <b>Digitize</b> على المسودة. <b>ابدأ بهذا</b> لتتحكم في الاستهلاك.</li>
+      </ul>
+    </li>
+    <li>الخدمة مدفوعة برصيد <b>IAP credits</b> يُشترى من أودو. راقب الرصيد المتبقي في نفس الشاشة.</li>
+  </ol>
+  <div class="tw">
+  <table>
+  <caption>ما تستخرجه الرقمنة وما يجب مراجعته يدوياً</caption>
+  <thead><tr><th>الحقل</th><th>دقة الاستخراج</th><th>الإجراء</th></tr></thead>
+  <tbody>
+  <tr><td>اسم المورد ورقمه الضريبي</td><td>عالية</td><td>تحقّق أنه ربطه بالمورد الصحيح لا بمورد مشابه الاسم.</td></tr>
+  <tr><td>رقم الفاتورة وتاريخها</td><td>عالية</td><td>راجعهما — التاريخ بصيغة يوم/شهر قد يُقرأ شهر/يوم.</td></tr>
+  <tr><td>الإجمالي</td><td>عالية</td><td>طابقه مع الورقة.</td></tr>
+  <tr><td>سطور الأصناف</td><td>متوسطة</td><td><b>راجعها كلها.</b> لا يربطها بأصناف نظامك غالباً.</td></tr>
+  <tr><td>الضرائب</td><td>متوسطة</td><td><b>راجعها دائماً</b> — أكثر الحقول عرضة للخطأ.</td></tr>
+  <tr><td>الفواتير المكتوبة بالعربية أو الممسوحة بجودة رديئة</td><td>منخفضة</td><td>توقّع إدخالاً يدوياً كاملاً.</td></tr>
+  </tbody>
+  </table>
+  </div>
+  <div class="note warn">
+    <span class="lbl">الرقمنة توفّر الكتابة لا المراجعة</span>
+    <p>تعامل مع نتيجتها كمسودة كتبها متدرّب: توفّر ٧٠٪ من الطباعة، ولا تُعفيك من ١٠٠٪ من المراجعة. الأخطر ليس الحقل الفارغ — بل الحقل المملوء برقم قريب من الصحيح ويمرّ دون انتباه.</p>
+  </div>
 </div>
 
 <div class="note ok">
@@ -2435,10 +3204,297 @@ table.o-list td.desc{white-space:normal;min-width:150px}
 </table>
 </div>
 
+
+<h3 id="s6-3">٦.٣ تقرير تحليل المشتريات</h3>
+<p>من <span class="path">Purchase → Reporting → Purchase</span>. يفتح على عرض <b>محوري (Pivot)</b> — جدول تختار أنت صفوفه وأعمدته ومقاييسه.</p>
+
+<div class="shot">
+  <div class="shot-scroll"><div class="shot-in">
+    <div class="o-cp">
+      <div class="o-crumb"><b>Purchase Analysis</b></div>
+      <div class="o-btns"><button class="btn"><span class="m">١</span> Measures ▾</button><button class="btn g">⚙ Insert in Spreadsheet</button></div>
+      <div class="o-search"><span class="facet"><b>Order Date</b><span>2026</span></span><span class="facet"><b>Status</b><span>Purchase Order</span></span></div>
+      <div style="display:flex;gap:6px;color:var(--ui-muted);font-size:14px">📊 📈 ☰</div>
+    </div>
+    <table class="o-list">
+      <thead>
+        <tr><th rowspan="2" style="vertical-align:bottom"><span class="m">٢</span> Vendor</th>
+            <th colspan="2" class="c" style="text-align:center">August 2026</th>
+            <th colspan="2" class="c" style="text-align:center">September 2026</th>
+            <th colspan="2" class="c" style="text-align:center;background:var(--ui-primary);color:var(--ui-on-primary)">Total</th></tr>
+        <tr><th class="n"><span class="m">٣</span> Untaxed</th><th class="n">Qty Ordered</th>
+            <th class="n">Untaxed</th><th class="n">Qty Ordered</th>
+            <th class="n">Untaxed</th><th class="n"><span class="m">٤</span> Days to Confirm</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>▾ Delta Paper Mills</td><td class="n">123,300.00</td><td class="n">12.00</td><td class="n">4,300.00</td><td class="n">2.00</td><td class="n">127,600.00</td><td class="n">1.4</td></tr>
+        <tr style="color:var(--ui-label)"><td style="padding-inline-start:26px">Laptop 14" i5 16GB</td><td class="n">110,400.00</td><td class="n">6.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">110,400.00</td><td class="n">—</td></tr>
+        <tr style="color:var(--ui-label)"><td style="padding-inline-start:26px">USB-C Docking Station</td><td class="n">12,900.00</td><td class="n">6.00</td><td class="n">4,300.00</td><td class="n">2.00</td><td class="n">17,200.00</td><td class="n">—</td></tr>
+        <tr><td>▸ Al-Noor Trading Co.</td><td class="n">4,055.00</td><td class="n">321.00</td><td class="n">18,240.00</td><td class="n">460.00</td><td class="n">22,295.00</td><td class="n">0.2</td></tr>
+        <tr><td>▸ Cairo Steel Ltd.</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">88,300.00</td><td class="n">40.00</td><td class="n">88,300.00</td><td class="n">6.8</td></tr>
+        <tr style="background:var(--ui-head);font-weight:600"><td>Total</td><td class="n">127,355.00</td><td class="n">333.00</td><td class="n">110,840.00</td><td class="n">502.00</td><td class="n">238,195.00</td><td class="n">2.9</td></tr>
+      </tbody>
+    </table>
+  </div></div>
+</div>
+<p class="cap"><b>شاشة</b> تحليل المشتريات — الصفوف موردون موسّعون لأصنافهم، والأعمدة شهور.</p>
+
+<div class="legend">
+  <h5>كيف تقرأ التقرير المحوري وتطوّعه</h5>
+  <dl>
+    <dt><span class="m">١</span></dt><dd><span class="fn">Measures</span> — <span class="ar">المقاييس</span>
+      <em>ما يُحسب داخل الخلايا. اختر أكثر من واحد معاً. الأهم عملياً:
+      <br>· <b>Untaxed Total</b> — قيمة المشتريات دون ضريبة. <b>هذا هو رقم المقارنة الصحيح</b> لا الإجمالي.
+      <br>· <b>Qty Ordered / Received / Billed</b> — الفرق بينها يكشف التسريبات: طلبنا ١٢ ووصل ١٠ وفوترنا ١٢ يعني مشكلة.
+      <br>· <b>Days to Confirm</b> — انظر <span class="m">٤</span>.
+      <br>· <b>Order Count</b> — عدد الأوامر. اقسم القيمة عليه لتعرف متوسط حجم الطلبية.</em></dd>
+    <dt><span class="m">٢</span></dt><dd><span class="ar">الصفوف والأعمدة</span>
+      <em>اضغط <span class="mono">▾</span> بجوار أي صف لتوسيعه بمستوى آخر (مورد ← صنف ← مسؤول شراء). ثلاثة تجميعات تجيب على ثلاثة أسئلة إدارية:
+      <br>· <b>مورد ← صنف</b>: هل أشتري نفس الصنف من موردين متعددين بأسعار مختلفة؟
+      <br>· <b>صنف ← مورد</b>: من أرخص مورد لكل صنف؟
+      <br>· <b>مسؤول الشراء ← شهر</b>: توزيع العبء على الفريق.</em></dd>
+    <dt><span class="m">٣</span></dt><dd><span class="ar">خلايا القيم</span><em>اضغط أي رقم لتفتح قائمة الأوامر التي كوّنته. هذه أسرع طريقة للانتقال من رقم مريب إلى مستنداته.</em></dd>
+    <dt><span class="m">٤</span></dt><dd><span class="fn">Days to Confirm</span> — <span class="ar">أيام حتى التأكيد</span>
+      <em>المقياس الأهم في الشاشة ويمرّ عليه الجميع. متوسط المدة من إنشاء الطلب إلى تأكيده. <b>هو قياسك الحقيقي لسرعة دورة الاعتماد.</b>
+      <br>في المثال: ٦٫٨ يوم لأوامر <b>Cairo Steel</b> مقابل ٠٫٢ لـ<b>Al-Noor</b>. الفارق ليس في الموردين — بل في أن أوامر Cairo Steel كبيرة فتمرّ على الاعتماد، والصغيرة تُؤكَّد فوراً. رقم يتجاوز ٣ أيام باستمرار يعني أن خطوة الاعتماد صارت عنق زجاجة، والحل غالباً في <a href="#s3-4">٣.٤</a>.</em></dd>
+  </dl>
+</div>
+
+<h3 id="s6-4">٦.٤ تقرير أعمار الدائنين</h3>
+<p>من <span class="path">Accounting → Reporting → Aged Payable</span>. يجيب على سؤال واحد: <b>كم علينا، لمن، ومتى يستحق؟</b></p>
+
+<div class="shot">
+  <div class="shot-scroll"><div class="shot-in">
+    <div class="o-cp">
+      <div class="o-crumb"><b>Aged Payable</b> <span class="sep">·</span> as of 30/09/2026</div>
+      <div class="o-btns"><button class="btn g">PDF</button><button class="btn g">XLSX</button></div>
+    </div>
+    <table class="o-list">
+      <thead><tr>
+        <th>Partner</th><th class="n"><span class="m">١</span> Not Due</th><th class="n"><span class="m">٢</span> 1-30</th>
+        <th class="n">31-60</th><th class="n">61-90</th><th class="n"><span class="m">٣</span> 91-120</th>
+        <th class="n">Older</th><th class="n"><span class="m">٤</span> Total</th>
+      </tr></thead>
+      <tbody>
+        <tr><td>Delta Paper Mills</td><td class="n">4,902.00</td><td class="n">115,824.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">120,726.00</td></tr>
+        <tr><td>Al-Noor Trading Co.</td><td class="n">0.00</td><td class="n">4,622.70</td><td class="n">9,880.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">14,502.70</td></tr>
+        <tr><td>Cairo Freight Services</td><td class="n">0.00</td><td class="n">22,800.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">22,800.00</td></tr>
+        <tr><td>Nile Office Supplies</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n" style="color:#C0392B;font-weight:600">7,340.00</td><td class="n">0.00</td><td class="n">7,340.00</td></tr>
+        <tr style="background:var(--ui-head);font-weight:600"><td>Total</td><td class="n">4,902.00</td><td class="n">143,246.70</td><td class="n">9,880.00</td><td class="n">0.00</td><td class="n">7,340.00</td><td class="n">0.00</td><td class="n">165,368.70</td></tr>
+      </tbody>
+    </table>
+  </div></div>
+</div>
+<p class="cap"><b>شاشة</b> أعمار الدائنين — الأعمدة شرائح تأخير محسوبة من <b>تاريخ الاستحقاق</b>.</p>
+
+<div class="legend">
+  <h5>قراءة أعمار الدائنين</h5>
+  <dl>
+    <dt><span class="m">١</span></dt><dd><span class="fn">Not Due</span> — <span class="ar">غير مستحق</span><em>فواتير لم يحن موعدها بعد. <b>هذا هو العمود الصحي</b> — وجود مبالغ فيه يعني أنك تشتري بالأجل وتدفع في موعدك.</em></dd>
+    <dt><span class="m">٢</span></dt><dd><span class="fn">1-30</span> — <span class="ar">متأخر ١–٣٠ يوماً</span><em>تجاوز الاستحقاق بشهر. مقبول تشغيلياً إن كان سياسة دفع معتمدة، ومقلق إن كان سهواً.</em></dd>
+    <dt><span class="m">٣</span></dt><dd><span class="ar">الشرائح البعيدة</span>
+      <em><b>هنا تكمن المشاكل.</b> السطر الأحمر ٧٬٣٤٠ متأخر ٩١–١٢٠ يوماً له تفسيران فقط، وكلاهما يستوجب تدخلاً:
+      <br>· <b>نزاع مع المورد</b> لم يُحسم ولم يُوثَّق — أصدر إشعاراً دائناً أو ادفع.
+      <br>· <b>فاتورة سُجِّلت وأُهملت</b> — والمورد قد يكون أوقف التعامل معك دون أن يعلم أحد في المحاسبة.
+      <br>راجع هذه الشرائح شهرياً. المبلغ الصغير المتقادم يكلّف علاقة مورد أغلى منه بكثير.</em></dd>
+    <dt><span class="m">٤</span></dt><dd><span class="fn">Total</span> — <span class="ar">الإجمالي</span><em>يجب أن يساوي رصيد <b>حساب الدائنين</b> في ميزان المراجعة. أي فارق يعني قيداً يدوياً رُحِّل على الحساب دون شريك (Partner) — وهو خطأ شائع يجب تصحيحه.</em></dd>
+  </dl>
+</div>
+
 <div class="note">
   <span class="lbl">مؤشران يكفيان للمراقبة الأسبوعية</span>
   <p><b>(١) عدد الطلبات في To Approve وأقدمها عمراً</b> — يقيس سرعة الاعتماد.
   <br><b>(٢) رصيد حساب المخزون الوسيط</b> — يقيس انضباط دورة الفواتير. تضخّمه المستمر يعني فواتير ضائعة أو استلامات غير مفوترة.</p>
+</div>
+</section>
+
+
+
+<section class="stage" id="s7">
+  <div class="stage-tag"><span class="n">٧</span><span class="l">المرحلة السابعة</span><span class="bar"></span></div>
+  <h2>صفقة واحدة من أولها لآخرها</h2>
+  <p class="lede">كل ما سبق مفكّك إلى مراحل. هذا القسم يجمعه: صفقة واحدة حقيقية، بكل رقم وكل قيد وكل حالة، بالترتيب الزمني — ثم نتحقق أن كل شيء أقفل بالضبط.</p>
+
+<div class="note">
+  <span class="lbl">معطيات الصفقة</span>
+  <div class="kv" style="margin:8px 0 0">
+    <dt>المورد</dt><dd>Delta Paper Mills — شروط دفع ٣٠ يوماً</dd>
+    <dt>المطلوب</dt><dd>٦ لابتوب @ ١٨٬٤٠٠ &nbsp;+&nbsp; ٦ دوكينج @ ٢٬١٥٠</dd>
+    <dt>الإعدادات</dt><dd>اعتماد فوق ٥٬٠٠٠ · فوترة على المستلم · تقييم آلي AVCO · محاسبة أنجلوسكسونية</dd>
+    <dt>ما سيحدث</dt><dd>نقص في الاستلام، وزيادة سعر من المورد، وشحن وجمارك — أي أن الصفقة <b>لن تسير مثالية</b>، وهذا هو المقصود.</dd>
+  </div>
+</div>
+
+<h3 id="s7-1">٧.١ الخط الزمني الكامل</h3>
+
+<div class="tw">
+<table>
+<caption>ثلاثة وخمسون يوماً من الطلب حتى الإقفال</caption>
+<thead><tr><th>التاريخ</th><th>من</th><th>الحدث</th><th>المستند</th><th>الحالة بعده</th><th class="c">أثر مالي</th></tr></thead>
+<tbody>
+<tr><td class="en">27/08</td><td><span class="role buy">المشتريات</span></td><td>إنشاء طلب عرض سعر وإرساله بالبريد</td><td class="en">P00024</td><td class="en">RFQ Sent</td><td class="c"><span class="no">لا شيء</span></td></tr>
+<tr><td class="en">28/08</td><td><span class="role buy">المشتريات</span></td><td>ضغط <b>Confirm Order</b> — الإجمالي ١٤٠٬٥٦٢ تجاوز حد الـ٥٬٠٠٠</td><td class="en">P00024</td><td class="en">To Approve</td><td class="c"><span class="no">لا شيء</span></td></tr>
+<tr><td class="en">28/08</td><td><span class="role buy">المشتريات</span></td><td>جدولة نشاط اعتماد على المدير باستحقاق اليوم التالي</td><td>نشاط</td><td class="en">To Approve</td><td class="c"><span class="no">لا شيء</span></td></tr>
+<tr><td class="en">28/08</td><td><span class="role mgr">المدير</span></td><td>مراجعة واعتماد — <b>Approve Order</b></td><td class="en">P00024</td><td class="en">Purchase Order</td><td class="c"><span class="no">لا شيء</span></td></tr>
+<tr><td class="en">28/08</td><td>النظام</td><td>توليد إذن الاستلام تلقائياً بموعد ٠٣/٠٩</td><td class="en">WH/IN/00012</td><td class="en">Ready</td><td class="c"><span class="no">لا شيء</span></td></tr>
+<tr><td class="en">03/09</td><td><span class="role wh">المخزن</span></td><td>وصل ٦ لابتوب و<b>٤ دوكينج فقط</b> — تعديل الكمية وتأكيد</td><td class="en">WH/IN/00012</td><td class="en">Done</td><td class="c"><b class="yes">قيد أ</b></td></tr>
+<tr><td class="en">03/09</td><td><span class="role wh">المخزن</span></td><td>اختيار <b>Create Backorder</b> للدوكينج الناقص</td><td class="en">WH/IN/00012-001</td><td class="en">Ready</td><td class="c"><span class="no">لا شيء</span></td></tr>
+<tr><td class="en">04/09</td><td><span class="role acc">الحسابات</span></td><td>تحميل شحن ٨٬٠٠٠ وجمارك ١٢٬٠٠٠ على الشحنة</td><td class="en">LC/2026/0004</td><td class="en">Posted</td><td class="c"><b class="yes">قيد ب</b></td></tr>
+<tr><td class="en">05/09</td><td><span class="role acc">الحسابات</span></td><td>فاتورة المورد — <b>سعر اللابتوب ١٨٬٦٠٠ لا ١٨٬٤٠٠</b></td><td class="en">BILL/2026/09/0031</td><td class="en">Posted</td><td class="c"><b class="yes">قيد ج</b></td></tr>
+<tr><td class="en">17/09</td><td><span class="role wh">المخزن</span></td><td>وصل الدوكينج المتبقي وتأكيد الإذن المتبقي</td><td class="en">WH/IN/00012-001</td><td class="en">Done</td><td class="c"><b class="yes">قيد د</b></td></tr>
+<tr><td class="en">19/09</td><td><span class="role acc">الحسابات</span></td><td>فاتورة ثانية للدوكينج المتبقي</td><td class="en">BILL/2026/09/0048</td><td class="en">Posted</td><td class="c"><b class="yes">قيد هـ</b></td></tr>
+<tr><td class="en">05/10</td><td><span class="role acc">الخزينة</span></td><td>سداد الفاتورة الأولى في موعد استحقاقها</td><td class="en">BNK1/2026/0031</td><td class="en">Paid</td><td class="c"><b class="yes">قيد و</b></td></tr>
+<tr><td class="en">19/10</td><td><span class="role acc">الخزينة</span></td><td>سداد الفاتورة الثانية</td><td class="en">BNK1/2026/0037</td><td class="en">Paid</td><td class="c"><b class="yes">قيد ز</b></td></tr>
+<tr><td class="en">19/10</td><td><span class="role buy">المشتريات</span></td><td>التحقق من <b>Fully Billed</b> ثم <b>Lock</b></td><td class="en">P00024</td><td class="en">Locked</td><td class="c"><span class="no">لا شيء</span></td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="s7-2">٧.٢ القيود المحاسبية بالترتيب</h3>
+<p>لاحظ في العمود الأخير رصيد <b>حساب المخزون الوارد الوسيط</b> بعد كل قيد — هو المؤشر الذي يخبرك أين أنت من الدورة.</p>
+
+<div class="tw">
+<table>
+<caption>قيد أ — تأكيد الاستلام الجزئي (٠٣/٠٩)</caption>
+<thead><tr><th>الحساب</th><th class="c">مدين</th><th class="c">دائن</th><th>البيان</th></tr></thead>
+<tbody>
+<tr><td>110200 المخزون</td><td class="money">119,000.00</td><td class="money">—</td><td>٦ لابتوب ١١٠٬٤٠٠ + ٤ دوكينج ٨٬٦٠٠</td></tr>
+<tr><td>110300 مخزون وارد وسيط</td><td class="money">—</td><td class="money">119,000.00</td><td>بضاعة وصلت بلا فاتورة</td></tr>
+<tr style="background:var(--surface-2)"><td colspan="3"><b>رصيد الحساب الوسيط بعد القيد</b></td><td><b>١١٩٬٠٠٠ دائن</b> — يوجد التزام غير مفوتر</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tw">
+<table>
+<caption>قيد ب — تحميل الشحن والجمارك (٠٤/٠٩)</caption>
+<thead><tr><th>الحساب</th><th class="c">مدين</th><th class="c">دائن</th><th>البيان</th></tr></thead>
+<tbody>
+<tr><td>110200 المخزون</td><td class="money">20,000.00</td><td class="money">—</td><td>لابتوب ١٨٬٥٥٤٫٦٢ + دوكينج ١٬٤٤٥٫٣٨ بنسبة القيمة</td></tr>
+<tr><td>110500 تكاليف مضافة تحت التسوية</td><td class="money">—</td><td class="money">20,000.00</td><td>يُقفَل بفاتورة شركة الشحن</td></tr>
+<tr style="background:var(--surface-2)"><td colspan="3"><b>رصيد الحساب الوسيط بعد القيد</b></td><td><b>١١٩٬٠٠٠ دائن</b> — لم يتغيّر</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tw">
+<table>
+<caption>قيد ج — ترحيل فاتورة المورد الأولى (٠٥/٠٩)</caption>
+<thead><tr><th>الحساب</th><th class="c">مدين</th><th class="c">دائن</th><th>البيان</th></tr></thead>
+<tbody>
+<tr><td>110300 مخزون وارد وسيط</td><td class="money">119,000.00</td><td class="money">—</td><td>إقفال التزام الاستلام بقيمته الأصلية</td></tr>
+<tr><td>110200 المخزون</td><td class="money">1,200.00</td><td class="money">—</td><td><b>فرق السعر</b> ٦ × ٢٠٠ — البضاعة ما زالت في الرف</td></tr>
+<tr><td>131000 ضريبة قيمة مضافة</td><td class="money">16,828.00</td><td class="money">—</td><td>١٤٪ على ١٢٠٬٢٠٠</td></tr>
+<tr><td>211000 الدائنون</td><td class="money">—</td><td class="money">137,028.00</td><td>المديونية الفعلية</td></tr>
+<tr style="background:var(--surface-2)"><td colspan="3"><b>رصيد الحساب الوسيط بعد القيد</b></td><td><b class="yes">صفر</b> — أُقفل ما استُلم وفُوتر</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tw">
+<table>
+<caption>قيد د — استلام الإذن المتبقي (١٧/٠٩)</caption>
+<thead><tr><th>الحساب</th><th class="c">مدين</th><th class="c">دائن</th><th>البيان</th></tr></thead>
+<tbody>
+<tr><td>110200 المخزون</td><td class="money">4,300.00</td><td class="money">—</td><td>٢ دوكينج @ ٢٬١٥٠ — بلا نصيب من الشحن</td></tr>
+<tr><td>110300 مخزون وارد وسيط</td><td class="money">—</td><td class="money">4,300.00</td><td>التزام جديد غير مفوتر</td></tr>
+<tr style="background:var(--surface-2)"><td colspan="3"><b>رصيد الحساب الوسيط بعد القيد</b></td><td><b>٤٬٣٠٠ دائن</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tw">
+<table>
+<caption>قيد هـ — ترحيل الفاتورة الثانية (١٩/٠٩)</caption>
+<thead><tr><th>الحساب</th><th class="c">مدين</th><th class="c">دائن</th><th>البيان</th></tr></thead>
+<tbody>
+<tr><td>110300 مخزون وارد وسيط</td><td class="money">4,300.00</td><td class="money">—</td><td>إقفال التزام الدفعة الثانية</td></tr>
+<tr><td>131000 ضريبة قيمة مضافة</td><td class="money">602.00</td><td class="money">—</td><td>١٤٪ على ٤٬٣٠٠</td></tr>
+<tr><td>211000 الدائنون</td><td class="money">—</td><td class="money">4,902.00</td><td>مديونية الدفعة الثانية</td></tr>
+<tr style="background:var(--surface-2)"><td colspan="3"><b>رصيد الحساب الوسيط بعد القيد</b></td><td><b class="yes">صفر</b> — الدورة أقفلت مخزنياً</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tw">
+<table>
+<caption>قيدا و + ز — السداد (٠٥/١٠ و ١٩/١٠)</caption>
+<thead><tr><th>الحساب</th><th class="c">مدين</th><th class="c">دائن</th><th>البيان</th></tr></thead>
+<tbody>
+<tr><td>211000 الدائنون</td><td class="money">137,028.00</td><td class="money">—</td><td>سداد الفاتورة الأولى</td></tr>
+<tr><td>101100 البنك</td><td class="money">—</td><td class="money">137,028.00</td><td></td></tr>
+<tr><td>211000 الدائنون</td><td class="money">4,902.00</td><td class="money">—</td><td>سداد الفاتورة الثانية</td></tr>
+<tr><td>101100 البنك</td><td class="money">—</td><td class="money">4,902.00</td><td></td></tr>
+<tr style="background:var(--surface-2)"><td colspan="3"><b>رصيد المورد بعد القيدين</b></td><td><b class="yes">صفر</b> — الدورة أقفلت مالياً</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 id="s7-3">٧.٣ التحقق النهائي — أربع مطابقات يجب أن تنجح</h3>
+<p>هنا يظهر ما إذا كنت أدرت الدورة صحيحاً. كل مطابقة تكشف نوعاً مختلفاً من الخطأ:</p>
+
+<div class="tw">
+<table>
+<caption>المطابقة الأولى: الفاتورة مقابل أمر الشراء</caption>
+<thead><tr><th>البند</th><th class="c">القيمة</th><th>الملاحظة</th></tr></thead>
+<tbody>
+<tr><td>إجمالي أمر الشراء</td><td class="money">140,562.00</td><td>ما وافقنا عليه</td></tr>
+<tr><td>إجمالي الفاتورتين (١٣٧٬٠٢٨ + ٤٬٩٠٢)</td><td class="money">141,930.00</td><td>ما طُولبنا به</td></tr>
+<tr class="tot"><td><b>الفارق</b></td><td class="money"><b>1,368.00</b></td><td>= زيادة السعر ١٬٢٠٠ + ضريبتها ١٦٨</td></tr>
+</tbody>
+</table>
+</div>
+<p>الفارق <b>مفسَّر بالكامل</b>. لو ظهر فارق لا تستطيع تفسيره برقم محدد، فهناك خطأ إدخال في مكان ما — ابحث عنه قبل السداد لا بعده.</p>
+
+<div class="tw">
+<table>
+<caption>المطابقة الثانية: قيمة المخزون مقابل ما دفعناه</caption>
+<thead><tr><th>المصدر</th><th class="c">القيمة</th></tr></thead>
+<tbody>
+<tr><td>استلام أول (٦ لابتوب + ٤ دوكينج)</td><td class="money">119,000.00</td></tr>
+<tr><td>تكاليف مضافة (شحن + جمارك)</td><td class="money">20,000.00</td></tr>
+<tr><td>فرق سعر من الفاتورة</td><td class="money">1,200.00</td></tr>
+<tr><td>استلام ثانٍ (٢ دوكينج)</td><td class="money">4,300.00</td></tr>
+<tr class="tot"><td><b>قيمة المخزون الناتجة عن هذه الصفقة</b></td><td class="money"><b>144,500.00</b></td></tr>
+</tbody>
+</table>
+</div>
+<p>وهو ما يجب أن يظهر في <span class="path">Inventory → Reporting → Valuation</span> عند تصفية التقرير على مستندات هذه الصفقة.</p>
+
+<div class="tw">
+<table>
+<caption>المطابقة الثالثة: تكلفة الوحدة الحقيقية</caption>
+<thead><tr><th>الصنف</th><th class="c">سعر الفاتورة</th><th class="c">+ التكاليف المضافة</th><th class="c">التكلفة الحقيقية</th><th class="c">الفارق</th></tr></thead>
+<tbody>
+<tr><td>لابتوب ١٤"</td><td class="money">18,600.00</td><td class="money">3,092.44</td><td class="money"><b>21,692.44</b></td><td class="money">+16.6%</td></tr>
+<tr><td>دوكينج USB-C</td><td class="money">2,150.00</td><td class="money">240.90</td><td class="money"><b>2,390.90</b></td><td class="money">+11.2%</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note err">
+  <span class="lbl">هذه المطابقة وحدها تبرّر الدليل كله</span>
+  <p>من سعّر بيع اللابتوب على أساس ١٨٬٤٠٠ (سعر أمر الشراء) يظن أن هامشه ٢٠٪ بينما هو <b>٢٫٧٪ فقط</b> — لأن التكلفة الحقيقية ٢١٬٦٩٢٫٤٤ بعد الشحن والجمارك وفرق السعر.</p>
+  <p>الفارق ٣٬٢٩٢ للوحدة × ٦ وحدات = <b>١٩٬٧٥٢</b> ربح متوهَّم في صفقة واحدة. ضبط <b>Landed Costs</b> و<b>Price Difference Account</b> ليس رفاهية محاسبية — هو الفرق بين أن تعرف ربحك وأن تظنه.</p>
+</div>
+
+<div class="tw">
+<table>
+<caption>المطابقة الرابعة: إقفال الحساب الوسيط</caption>
+<thead><tr><th>اللحظة</th><th class="c">رصيد المخزون الوارد الوسيط</th><th>التفسير</th></tr></thead>
+<tbody>
+<tr><td class="en">03/09 بعد الاستلام الأول</td><td class="money">119,000.00</td><td>بضاعة وصلت ولم تُفوتَر</td></tr>
+<tr><td class="en">05/09 بعد الفاتورة الأولى</td><td class="money">0.00</td><td>أُقفل</td></tr>
+<tr><td class="en">17/09 بعد الاستلام الثاني</td><td class="money">4,300.00</td><td>التزام جديد</td></tr>
+<tr><td class="en">19/09 بعد الفاتورة الثانية</td><td class="money">0.00</td><td>أُقفل نهائياً</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note ok">
+  <span class="lbl">القاعدة المستخلصة</span>
+  <p>رصيد الحساب الوسيط يجب أن <b>يعود إلى الصفر مع كل صفقة مكتملة</b>. رصيد باقٍ فيه في نهاية الشهر ليس خطأ بالضرورة — قد تكون بضاعة وصلت وفاتورتها في الطريق. لكن رصيداً <b>يتراكم شهراً بعد شهر ولا ينزل</b> يعني فواتير موردين لم تُسجَّل، أي أن مصروفاتك في القوائم أقل من الحقيقة وأرباحك متضخّمة.</p>
+  <p>افتح <span class="path">Accounting → Reporting → General Ledger</span> على هذا الحساب آخر كل شهر، وتتبّع كل سطر دائن قديم حتى تجد فاتورته. هذه نصف ساعة شهرياً تمنع مفاجأة إقفال السنة.</p>
 </div>
 </section>
 
@@ -2652,6 +3708,163 @@ table.o-list td.desc{white-space:normal;min-width:150px}
 
 <a class="toplink" href="#how">↑ العودة إلى أعلى الدليل</a>
 </section>
+
+
+<section class="stage" id="a5">
+  <div class="stage-tag"><span class="n">هـ</span><span class="l">ملحق</span><span class="bar"></span></div>
+  <h2>قائمة اللقطات — إن أردت استبدال الشاشات بصور حقيقية</h2>
+  <p class="lede">الشاشات في هذا الدليل مبنيّة لا ملتقطة. إن أردت وضع صور من نظامكم مكانها، هذه قائمة بما يجب التقاطه بالضبط: ٢٧ لقطة، لكل واحدة مسارها والحالة المطلوبة وما يجب أن يظهر فيها.</p>
+
+<h3 id="a5-1">هـ.١ قبل أن تبدأ التصوير</h3>
+<div class="tw">
+<table>
+<caption>إعدادات تضمن لقطات صالحة للاستخدام</caption>
+<thead><tr><th>البند</th><th>الإعداد المطلوب</th><th>لماذا</th></tr></thead>
+<tbody>
+<tr><td><b>عرض النافذة</b></td><td>١٤٤٠ بكسل فأكثر</td><td>أضيق من ذلك يُخفي أعمدة ويُطوي الأزرار في قائمة <span class="mono">⋮</span>، فتختفي عناصر يشير إليها الشرح.</td></tr>
+<tr><td><b>تكبير المتصفح</b></td><td>١٠٠٪ بالضبط</td><td>التكبير يقصّ الشاشة، والتصغير يجعل النص غير مقروء عند الطباعة.</td></tr>
+<tr><td><b>لغة الواجهة</b></td><td>واحدة ثابتة عبر كل اللقطات</td><td>خلط لقطات إنجليزية وعربية في دليل واحد يربك القارئ. اختر لغة والتزم بها.</td></tr>
+<tr><td><b>قاعدة البيانات</b></td><td>تجريبية أو نسخة من الإنتاج</td><td>لا تصوّر بيانات موردين حقيقيين إن كان الدليل سيخرج خارج الشركة.</td></tr>
+<tr><td><b>حدود اللقطة</b></td><td>من شريط التنقّل العلوي حتى نهاية المحتوى</td><td>الشرح يشير إلى المسار وشريط الحالة والأزرار — قصّها يُفقد الأرقام معناها.</td></tr>
+<tr><td><b>الصيغة</b></td><td>PNG لا JPG</td><td>JPG يضبّب النصوص الصغيرة وأرقام الجداول.</td></tr>
+<tr><td><b>التسمية</b></td><td>برمز اللقطة: <code>L-07-rfq-new.png</code></td><td>يتيح استبدالاً آلياً دون لبس.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note warn">
+  <span class="lbl">ما يجب إخفاؤه قبل الإرسال</span>
+  <p>أرقام الحسابات البنكية، البطاقات الضريبية الحقيقية، أسماء وبيانات الموظفين، وأي أسعار تعاقدية سرّية. أسهل طريقة: أنشئ مورداً وصنفاً وهميين بأسماء محايدة ونفّذ الدورة عليهما — تحصل على لقطات نظيفة بلا تعديل لاحق.</p>
+</div>
+
+<h3 id="a5-2">هـ.٢ اللقطات السبع والعشرون</h3>
+<div class="tw">
+<table>
+<caption>ما يُلتقَط، من أين، وبأي حالة</caption>
+<thead><tr><th class="c">الرمز</th><th>الشاشة</th><th>المسار</th><th>الحالة المطلوبة عند التصوير</th></tr></thead>
+<tbody>
+<tr><td class="c mono">L-01</td><td>إعدادات المشتريات</td><td class="en">Purchase → Configuration → Settings</td><td>مع تفعيل <b>Purchase Order Approval</b> وظهور حقل الحد الأدنى.</td></tr>
+<tr><td class="c mono">L-02</td><td>بطاقة المورد</td><td class="en">Purchase → Orders → Vendors</td><td>مورد مكتمل البيانات، وتبويب <b>Sales &amp; Purchase</b> مفتوح.</td></tr>
+<tr><td class="c mono">L-03</td><td>بطاقة الصنف</td><td class="en">Purchase → Products → Products</td><td>تبويب <b>Purchase</b> مفتوح، وفيه سطران أو أكثر لقائمة أسعار الموردين.</td></tr>
+<tr><td class="c mono">L-04</td><td>فئة الصنف</td><td class="en">Inventory → Configuration → Product Categories</td><td>فئة بتقييم <b>Automated</b> لتظهر حقول الحسابات الستة.</td></tr>
+<tr><td class="c mono">L-05</td><td>إعدادات المخزون</td><td class="en">Inventory → Configuration → Settings</td><td>أقسام Warehouse و Traceability و Products و Valuation ظاهرة معاً.</td></tr>
+<tr><td class="c mono">L-06</td><td>طلب عرض سعر جديد</td><td class="en">Purchase → Orders → RFQ → New</td><td><b>قبل الحفظ</b> — العنوان <b>New</b> والحالة <b>RFQ</b>، مع ٣ أسطر أصناف على الأقل.</td></tr>
+<tr><td class="c mono">L-07</td><td>تبويب المعلومات الأخرى</td><td>نفس الطلب</td><td>تبويب <b>Other Information</b> مفتوح وحقوله مملوءة.</td></tr>
+<tr><td class="c mono">L-08</td><td>نافذة إرسال البريد</td><td>على الطلب ← <b>Send by Email</b></td><td>النافذة مفتوحة ونص الرسالة والمرفق ظاهران.</td></tr>
+<tr><td class="c mono">L-09</td><td>لوحة إعادة التخزين</td><td class="en">Inventory → Operations → Replenishment</td><td>صنف أو اثنان تحت الحد الأدنى ليظهر زر <b>Order Once</b>.</td></tr>
+<tr><td class="c mono">L-10</td><td>اتفاقية شراء</td><td class="en">Purchase → Orders → Purchase Agreements</td><td>اتفاقية في حالة <b>Ongoing</b> وقد وُلِّد منها طلبان على الأقل.</td></tr>
+<tr><td class="c mono">L-11</td><td>أمر الشراء المطبوع</td><td>على الطلب ← <b>Print RFQ</b></td><td>الصفحة الأولى من ملف PDF كاملة.</td></tr>
+<tr><td class="c mono">L-12</td><td>أمر بانتظار الاعتماد</td><td>أمر بمبلغ يتجاوز حد الاعتماد</td><td>الحالة <b>To Approve</b> وزر <b>Approve Order</b> ظاهر — <b>صوّر بحساب المدير</b> وإلا لن يظهر الزر.</td></tr>
+<tr><td class="c mono">L-13</td><td>نافذة جدولة نشاط</td><td>الشاتر ← <b>Activities</b></td><td>النافذة مملوءة بنوع النشاط والمسؤول وتاريخ الاستحقاق والملاحظة.</td></tr>
+<tr><td class="c mono">L-14</td><td>قائمة أوامر الشراء</td><td class="en">Purchase → Orders → Purchase Orders</td><td>عرض قائمة، <b>قائمة الفلاتر مفتوحة</b>، والتجميع حسب <b>Status</b>.</td></tr>
+<tr><td class="c mono">L-15</td><td>الشاتر</td><td>أسفل أي أمر شراء</td><td>فيه نشاط معلّق + تعليق بشري + سطر تتبّع آلي + مرفق.</td></tr>
+<tr><td class="c mono">L-16</td><td>إذن الاستلام</td><td class="en">Inventory → Operations → Receipts</td><td>الحالة <b>Ready</b>، و<b>سطر بكمية أقل من المطلوب</b> ليوضّح الاستلام الجزئي.</td></tr>
+<tr><td class="c mono">L-17</td><td>نافذة الإذن المتبقي</td><td>عند <b>Validate</b> بكمية ناقصة</td><td>النافذة بأزرارها الثلاثة.</td></tr>
+<tr><td class="c mono">L-18</td><td>العمليات التفصيلية</td><td>أيقونة <span class="mono">≣</span> على سطر صنف متتبَّع</td><td>عدة أرقام تسلسلية أو دفعات مُدخلة.</td></tr>
+<tr><td class="c mono">L-19</td><td>نافذة الإرجاع</td><td>إذن استلام <b>Done</b> ← <b>Return</b></td><td>سطر بكمية مرتجعة وسطر مصفَّر.</td></tr>
+<tr><td class="c mono">L-20</td><td>تقرير تقييم المخزون</td><td class="en">Inventory → Reporting → Valuation</td><td>مفلتر على صنف واحد له عدة طبقات مختلفة التكلفة.</td></tr>
+<tr><td class="c mono">L-21</td><td>مسودة فاتورة مورد</td><td>على أمر الشراء ← <b>Create Bill</b></td><td>الحالة <b>Draft</b>، وحقل <b>Should Be Paid</b> ظاهر.</td></tr>
+<tr><td class="c mono">L-22</td><td>بنود القيد</td><td>فاتورة مرحَّلة ← <b>Journal Entry</b></td><td>كل السطور والإجماليان المتساويان ظاهران.</td></tr>
+<tr><td class="c mono">L-23</td><td>نافذة تسجيل الدفع</td><td>فاتورة <b>Posted</b> ← <b>Register Payment</b></td><td>النافذة مملوءة.</td></tr>
+<tr><td class="c mono">L-24</td><td>تكلفة مضافة</td><td class="en">Inventory → Operations → Landed Costs</td><td><b>بعد الضغط على Compute</b> ليظهر تبويب <b>Valuation Adjustments</b> ممتلئاً.</td></tr>
+<tr><td class="c mono">L-25</td><td>نافذة إشعار الدائن</td><td>فاتورة مرحَّلة ← <b>Credit Note</b></td><td>النافذة بحقولها الثلاثة.</td></tr>
+<tr><td class="c mono">L-26</td><td>تحليل المشتريات</td><td class="en">Purchase → Reporting → Purchase</td><td>عرض محوري، صفوف موردين موسّعة لصنف، وأعمدة شهور.</td></tr>
+<tr><td class="c mono">L-27</td><td>أعمار الدائنين</td><td class="en">Accounting → Reporting → Aged Payable</td><td>عدة موردين وقيم موزّعة على أكثر من شريحة تأخير.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+  <span class="lbl">ترتيب مقترح للتصوير — دورة واحدة تعطيك ٢٠ لقطة</span>
+  <p>بدل التنقّل العشوائي، نفّذ صفقة تجريبية واحدة كاملة وصوّر أثناءها بالترتيب: <b>L-01</b> إلى <b>L-05</b> مرة واحدة من الإعدادات، ثم صفقة واحدة تعطيك <b>L-06 → L-08</b>، ثم <b>L-12 → L-17</b>، ثم <b>L-21 → L-25</b>. الباقي (<b>L-09</b>، <b>L-10</b>، <b>L-18</b>، <b>L-19</b>، <b>L-20</b>، <b>L-26</b>، <b>L-27</b>) لقطات مستقلة.</p>
+  <p><b>اجعل الصفقة التجريبية غير مثالية عمداً</b>: اطلب ٦ واستلم ٤، ودع سعر الفاتورة يختلف عن أمر الشراء. اللقطات الناتجة تعلّم أكثر بكثير من صفقة سارت على ما يرام.</p>
+</div>
+
+<div class="note ok">
+  <span class="lbl">ماذا يحدث بعد أن ترسلها</span>
+  <p>ستحلّ كل صورة محل الشاشة المبنيّة المقابلة لها، مع الإبقاء على <b>الأرقام الإرشادية وقوائم الشرح كما هي</b> — لأنها مرتبطة بالحقول لا بالصورة. إن اختلفت شاشتك عن المبنيّة (موديول إضافي، حقل مخصص، ترتيب مختلف) فسيُعدَّل الشرح ليطابق ما تصوّره فعلاً.</p>
+</div>
+</section>
+
+
+<section class="stage" id="a6">
+  <div class="stage-tag"><span class="n">و</span><span class="l">ملحق</span><span class="bar"></span></div>
+  <h2>خريطة القوائم الكاملة</h2>
+  <p class="lede">كل مسار ورد في الدليل، مجموعاً في مكان واحد. اطبع هذه الصفحة وحدها إن كنت تبحث عن شاشة بعينها.</p>
+
+<div class="tw">
+<table>
+<caption>تطبيق المشتريات</caption>
+<thead><tr><th>المسار</th><th>ماذا تجد</th><th>القسم</th></tr></thead>
+<tbody>
+<tr><td class="en">Purchase → Orders → Requests for Quotation</td><td>طلبات عروض الأسعار وإنشاء طلب جديد</td><td><a href="#s2-1">٢.١</a></td></tr>
+<tr><td class="en">Purchase → Orders → Purchase Orders</td><td>الأوامر المؤكَّدة، وفلتر <b>To Approve</b></td><td><a href="#s3-5">٣.٥</a></td></tr>
+<tr><td class="en">Purchase → Orders → Purchase Agreements</td><td>الأوامر الإطارية والمناقصات</td><td><a href="#s2-10">٢.١٠</a></td></tr>
+<tr><td class="en">Purchase → Orders → Vendors</td><td>بطاقات الموردين</td><td><a href="#s1-4">١.٤</a></td></tr>
+<tr><td class="en">Purchase → Products → Products</td><td>بطاقات الأصناف وقوائم أسعار الموردين</td><td><a href="#s1-5">١.٥</a></td></tr>
+<tr><td class="en">Purchase → Reporting → Purchase</td><td>تحليل المشتريات المحوري</td><td><a href="#s6-3">٦.٣</a></td></tr>
+<tr><td class="en">Purchase → Configuration → Settings</td><td>الاعتماد، سياسة الفوترة، المطابقة الثلاثية</td><td><a href="#s1-2">١.٢</a></td></tr>
+<tr><td class="en">Purchase → Configuration → Purchase Agreement Types</td><td>ضبط سلوك الأوامر الإطارية والمناقصات</td><td><a href="#s2-10">٢.١٠</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tw">
+<table>
+<caption>تطبيق المخزون</caption>
+<thead><tr><th>المسار</th><th>ماذا تجد</th><th>القسم</th></tr></thead>
+<tbody>
+<tr><td class="en">Inventory → Overview</td><td>لوحة العمليات وبطاقة <b>Receipts</b></td><td><a href="#s4-1">٤.١</a></td></tr>
+<tr><td class="en">Inventory → Operations → Receipts</td><td>أذون الاستلام وفلاتر <b>Ready</b> و<b>Late</b></td><td><a href="#s4-1">٤.١</a></td></tr>
+<tr><td class="en">Inventory → Operations → Replenishment</td><td>قواعد إعادة الطلب واقتراحات الشراء</td><td><a href="#s2-9">٢.٩</a></td></tr>
+<tr><td class="en">Inventory → Operations → Landed Costs</td><td>تحميل الشحن والجمارك على التكلفة</td><td><a href="#s5-9">٥.٩</a></td></tr>
+<tr><td class="en">Inventory → Operations → Physical Inventory</td><td>تسويات الجرد</td><td><a href="#a1">أ</a></td></tr>
+<tr><td class="en">Inventory → Reporting → Valuation</td><td>طبقات تقييم المخزون وتكلفة كل استلام</td><td><a href="#s4-8">٤.٨</a></td></tr>
+<tr><td class="en">Inventory → Reporting → Moves History</td><td>كل حركة مخزنية بتفاصيلها</td><td><a href="#s4-8">٤.٨</a></td></tr>
+<tr><td class="en">Inventory → Configuration → Settings</td><td>المواقع، التتبّع، الوحدات، التكاليف المضافة</td><td><a href="#s1-9">١.٩</a></td></tr>
+<tr><td class="en">Inventory → Configuration → Warehouses</td><td>خطوات الاستلام (١ / ٢ / ٣)</td><td><a href="#s1-7">١.٧</a></td></tr>
+<tr><td class="en">Inventory → Configuration → Product Categories</td><td>طريقة التكلفة والتقييم وحسابات المخزون</td><td><a href="#s1-8">١.٨</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tw">
+<table>
+<caption>تطبيق المحاسبة</caption>
+<thead><tr><th>المسار</th><th>ماذا تجد</th><th>القسم</th></tr></thead>
+<tbody>
+<tr><td class="en">Accounting → Vendors → Bills</td><td>فواتير الموردين، وزر <b>Upload</b> للرفع</td><td><a href="#s5-1">٥.١</a></td></tr>
+<tr><td class="en">Accounting → Vendors → Refunds</td><td>إشعارات الدائن</td><td><a href="#s5-10">٥.١٠</a></td></tr>
+<tr><td class="en">Accounting → Vendors → Payments</td><td>المدفوعات المسجّلة</td><td><a href="#s5-7">٥.٧</a></td></tr>
+<tr><td class="en">Accounting → Reporting → Aged Payable</td><td>أعمار الدائنين حسب شرائح التأخير</td><td><a href="#s6-4">٦.٤</a></td></tr>
+<tr><td class="en">Accounting → Reporting → General Ledger</td><td>حركة أي حساب — لمتابعة المخزون الوسيط</td><td><a href="#s7-3">٧.٣</a></td></tr>
+<tr><td class="en">Accounting → Reporting → Trial Balance</td><td>ميزان المراجعة للمطابقات الشهرية</td><td><a href="#s4-8">٤.٨</a></td></tr>
+<tr><td class="en">Accounting → Configuration → Journals</td><td>الدفاتر، وعنوان البريد المستعار للفواتير</td><td><a href="#s5-11">٥.١١</a></td></tr>
+<tr><td class="en">Accounting → Configuration → Taxes</td><td>ضرائب الشراء</td><td><a href="#s1-6">١.٦</a></td></tr>
+<tr><td class="en">Accounting → Configuration → Payment Terms</td><td>شروط الدفع وحساب الاستحقاق</td><td><a href="#s1-6">١.٦</a></td></tr>
+<tr><td class="en">Accounting → Configuration → Settings</td><td>الرقمنة الآلية وتعدّد العملات والفترات المقفلة</td><td><a href="#s5-11">٥.١١</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="tw">
+<table>
+<caption>الإعدادات العامة والتقنية</caption>
+<thead><tr><th>المسار</th><th>ماذا تجد</th><th>القسم</th></tr></thead>
+<tbody>
+<tr><td class="en">Settings → Users &amp; Companies → Users</td><td>صلاحيات المشتريات والمخزون والمحاسبة</td><td><a href="#s1-3">١.٣</a></td></tr>
+<tr><td class="en">Settings → Technical → Sequences</td><td>صيغة أرقام المستندات</td><td><a href="#s1-10">١.١٠</a></td></tr>
+<tr><td class="en">Settings → Technical → Activity Types</td><td>إنشاء نوع نشاط مخصص للاعتماد</td><td><a href="#s3-4">٣.٤</a></td></tr>
+<tr><td class="en">Settings → Technical → Email Templates</td><td>قوالب رسائل إرسال أوامر الشراء</td><td><a href="#s2-7">٢.٧</a></td></tr>
+<tr><td class="en">Settings → Technical → Outgoing Mail Servers</td><td>خادم البريد الصادر — سبب فشل الإرسال</td><td><a href="#s2-7">٢.٧</a></td></tr>
+<tr><td class="en">Settings → Technical → Incoming Mail Servers</td><td>استقبال فواتير الموردين بالبريد</td><td><a href="#s5-11">٥.١١</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<a class="toplink" href="#how">↑ العودة إلى أعلى الدليل</a>
+</section>
+
 
 </main>
 </div>
